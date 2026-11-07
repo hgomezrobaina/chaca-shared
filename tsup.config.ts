@@ -1,4 +1,4 @@
-import { Options } from "tsup";
+import { Options } from "tsup"
 
 /**
  * Base compartida por los cinco paquetes. Cada `packages/*\/tsup.config.ts` la
@@ -17,4 +17,4 @@ export const sharedTsupOptions: Options = {
   platform: "neutral",
   format: ["cjs", "esm"],
   clean: true,
-};
+}

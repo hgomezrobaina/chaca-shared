@@ -1,7 +1,7 @@
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import importPlugin from "eslint-plugin-import";
-import prettierRecommended from "eslint-plugin-prettier/recommended";
+import js from "@eslint/js"
+import tseslint from "typescript-eslint"
+import importPlugin from "eslint-plugin-import"
+import prettierRecommended from "eslint-plugin-prettier/recommended"
 
 // Imita chaca/eslint.config.mjs, con una diferencia a propósito: aquí
 // "@typescript-eslint/no-explicit-any" se queda en "error" (la regla de
@@ -45,4 +45,4 @@ export default tseslint.config(
       eqeqeq: "error",
     },
   },
-);
+)
