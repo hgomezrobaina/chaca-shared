@@ -9,7 +9,7 @@ import {
 } from "../index"
 
 /** Un valor del tipo que no es, para cada tipo que valida este paquete (todos salvo NUMBER). */
-function wrongValue(type: ArgumentType): string | number | boolean | Date {
+function wrongValue(type: ArgumentType): string | number | boolean {
   if (type === ArgumentType.Text || type === ArgumentType.Select) {
     return 1
   }
@@ -18,7 +18,9 @@ function wrongValue(type: ArgumentType): string | number | boolean | Date {
     return "not-a-boolean"
   }
 
-  return "not-a-date"
+  // DATE acepta un `Date` real o un string (como `chaca`, ver `module-arguments.ts`), así que lo
+  // que está mal para ese tipo es cualquier otra cosa, no un string.
+  return 1234
 }
 
 function correctValue(config: ArgumentConfig): string | boolean | Date {
@@ -67,6 +69,17 @@ describe("ModuleArgumentsValidator", () => {
 
           expect(result.errors).toBeNull()
         })
+
+        if (argument.config.type === ArgumentType.Date) {
+          it(`acepta ${where} como string (así llega por HTTP: JSON no tiene Date)`, () => {
+            const result = validator.execute({
+              module: module,
+              values: { [argument.name]: "2024-01-01" },
+            })
+
+            expect(result.errors).toBeNull()
+          })
+        }
       }
     }
   }

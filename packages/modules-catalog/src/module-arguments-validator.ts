@@ -61,7 +61,7 @@ export class ModuleArgumentsValidator {
     }
 
     if (config.type === ArgumentType.Date) {
-      return value instanceof Date
+      return value instanceof Date || typeof value === "string"
     }
 
     return typeof value === "string" && config.values.includes(value)

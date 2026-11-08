@@ -43,10 +43,19 @@ export class ModuleArguments {
     return typeof value === "boolean" ? value : undefined
   }
 
+  /**
+   * Un argumento `DATE` llega como `Date` cuando lo construye código del mismo proceso, o como
+   * string cuando viene de JSON (HTTP no tiene un tipo `Date`) — imita `chaca`, que acepta las dos
+   * formas (`ArgDate = Date | string`, `chaca/src/modules/date/index.ts:351-358`).
+   */
   date(name: string): Date | undefined {
     const value = this.values[name]
 
-    return value instanceof Date ? value : undefined
+    if (value instanceof Date) {
+      return value
+    }
+
+    return typeof value === "string" ? new Date(value) : undefined
   }
 
   select(name: string): string | undefined {
