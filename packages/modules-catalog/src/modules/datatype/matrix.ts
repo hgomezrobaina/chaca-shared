@@ -43,8 +43,8 @@ export class Matrix extends Module {
           name: "x_size",
           label: { en: "columns", es: "columnas" },
           description: {
-            en: "Number of rows for the matrix",
-            es: "Cantidad de filas para la matriz",
+            en: "Number of columns for the matrix",
+            es: "Cantidad de columnas para la matriz",
           },
           config: { type: ArgumentType.Number },
         }),
@@ -52,8 +52,8 @@ export class Matrix extends Module {
           name: "y_size",
           label: { en: "rows", es: "filas" },
           description: {
-            en: "Number of columns for the matrix",
-            es: "Cantidad de columnas de la matriz",
+            en: "Number of rows for the matrix",
+            es: "Cantidad de filas de la matriz",
           },
           config: { type: ArgumentType.Number },
         }),

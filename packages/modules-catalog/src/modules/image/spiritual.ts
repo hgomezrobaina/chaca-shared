@@ -6,9 +6,9 @@ import { ModuleValue } from "../../module-value"
 export class Spiritual extends Module {
   constructor() {
     super({
-      name: "Apiritual",
+      name: "Spiritual",
       id: "spiritual",
-      method: "spirituality",
+      method: "spiritual",
     })
   }
 
