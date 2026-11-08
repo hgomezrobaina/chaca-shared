@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -33,7 +33,7 @@ export class FirstName extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.person.firstName({
-      language: args.select("language") as "en" | "es" | undefined,
+      language: args.select("language") as Language | undefined,
       sex: args.select("sex") as "male" | "female" | undefined,
     })
   }

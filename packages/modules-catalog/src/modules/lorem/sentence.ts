@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -12,6 +12,15 @@ export class Sentence extends Module {
       id: "sentence",
       method: "sentence",
       args: [
+        new ModuleArgument({
+          name: "language",
+          label: { en: "language", es: "idioma" },
+          description: {
+            en: "Language to draw the vocabulary from",
+            es: "Idioma del que se toma el vocabulario",
+          },
+          config: { type: ArgumentType.Select, values: ["en", "es"], default: "'en'" },
+        }),
         new ModuleArgument({
           name: "wordsMin",
           label: { en: "min words", es: "mín. de palabras" },
@@ -36,6 +45,7 @@ export class Sentence extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.lorem.sentence({
+      language: args.select("language") as Language | undefined,
       wordsMin: args.number("wordsMin"),
       wordsMax: args.number("wordsMax"),
     })

@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -19,7 +19,7 @@ export class Preposition extends Module {
             en: "Language the word belongs to",
             es: "Idioma al que pertenece la palabra",
           },
-          config: { type: ArgumentType.Select, values: ["es", "en"] },
+          config: { type: ArgumentType.Select, values: ["es", "en"], default: "'en'" },
         }),
       ],
     })
@@ -27,7 +27,7 @@ export class Preposition extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.word.preposition({
-      language: args.select("language") as "es" | "en" | undefined,
+      language: args.select("language") as Language | undefined,
     })
   }
 }

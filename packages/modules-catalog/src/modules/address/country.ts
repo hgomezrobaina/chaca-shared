@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -12,6 +12,15 @@ export class Country extends Module {
       id: "country",
       method: "country",
       args: [
+        new ModuleArgument({
+          name: "language",
+          label: { en: "language", es: "idioma" },
+          description: {
+            en: "Language to generate the country name in",
+            es: "Idioma en el que generar el nombre del país",
+          },
+          config: { type: ArgumentType.Select, values: ["en", "es"], default: "'en'" },
+        }),
         new ModuleArgument({
           name: "continent",
           label: { en: "continent", es: "continente" },
@@ -35,6 +44,7 @@ export class Country extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.address.country({
+      language: args.select("language") as Language | undefined,
       continent: args.select("continent") as
         | "Asia"
         | "Africa"

@@ -34,7 +34,7 @@ export class ModuleArgument {
   }
 
   /**
-   * Se deriva, no se escribe: los 130 argumentos del catálogo cumplen este patrón sin excepción
+   * Se deriva, no se escribe: los 200 argumentos del catálogo cumplen este patrón sin excepción
    * (verificado uno por uno). Es el id que viaja en la API y en el estado del playground.
    */
   id({ section, module }: IdProps): string {

@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -12,6 +12,15 @@ export class TimeAgo extends Module {
       id: "time_ago",
       method: "timeAgo",
       args: [
+        new ModuleArgument({
+          name: "language",
+          label: { en: "language", es: "idioma" },
+          description: {
+            en: "Language to generate the phrase in",
+            es: "Idioma en el que generar la frase",
+          },
+          config: { type: ArgumentType.Select, values: ["en", "es"], default: "'en'" },
+        }),
         new ModuleArgument({
           name: "unit",
           label: { en: "unit", es: "unidad" },
@@ -27,6 +36,7 @@ export class TimeAgo extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.date.timeAgo({
+      language: args.select("language") as Language | undefined,
       unit: args.select("unit") as
         "years" | "seconds" | "minutes" | "days" | "hours" | "months" | undefined,
     })

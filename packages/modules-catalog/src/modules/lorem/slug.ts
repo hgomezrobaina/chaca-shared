@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -13,6 +13,15 @@ export class Slug extends Module {
       method: "slug",
       args: [
         new ModuleArgument({
+          name: "language",
+          label: { en: "language", es: "idioma" },
+          description: {
+            en: "Language to draw the vocabulary from",
+            es: "Idioma del que se toma el vocabulario",
+          },
+          config: { type: ArgumentType.Select, values: ["en", "es"], default: "'en'" },
+        }),
+        new ModuleArgument({
           name: "wordCount",
           label: { en: "words count", es: "cantidad de palabras" },
           description: {
@@ -26,6 +35,9 @@ export class Slug extends Module {
   }
 
   generate(args: ModuleArguments): ModuleValue {
-    return modules.lorem.slug({ wordCount: args.number("wordCount") })
+    return modules.lorem.slug({
+      language: args.select("language") as Language | undefined,
+      wordCount: args.number("wordCount"),
+    })
   }
 }

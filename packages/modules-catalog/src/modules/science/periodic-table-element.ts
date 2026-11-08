@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -13,10 +13,19 @@ export class PeriodicTableElement extends Module {
       method: "periodicTableElement",
       args: [
         new ModuleArgument({
+          name: "language",
+          label: { en: "language", es: "idioma" },
+          description: {
+            en: "Language to generate the element name in",
+            es: "Idioma en el que generar el nombre del elemento",
+          },
+          config: { type: ArgumentType.Select, values: ["en", "es"], default: "'en'" },
+        }),
+        new ModuleArgument({
           name: "type",
           label: { en: "type", es: "tipo" },
           description: { en: "Format of the element", es: "Formato del elemento" },
-          config: { type: ArgumentType.Select, values: ["symbol", "name"] },
+          config: { type: ArgumentType.Select, values: ["symbol", "name"], default: "'name'" },
         }),
       ],
     })
@@ -24,6 +33,7 @@ export class PeriodicTableElement extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.science.periodicTableElement({
+      language: args.select("language") as Language | undefined,
       type: args.select("type") as "symbol" | "name" | undefined,
     })
   }

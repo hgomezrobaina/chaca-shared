@@ -1,4 +1,4 @@
-import { modules } from "chaca"
+import { Language, modules } from "chaca"
 import { ArgumentType } from "../../argument-type"
 import { ModuleArgument } from "../../module-argument"
 import { Module } from "../../module"
@@ -19,13 +19,13 @@ export class Conjuction extends Module {
             en: "Language the word belongs to",
             es: "Idioma al que pertenece la palabra",
           },
-          config: { type: ArgumentType.Select, values: ["es", "en"] },
+          config: { type: ArgumentType.Select, values: ["es", "en"], default: "'en'" },
         }),
       ],
     })
   }
 
   generate(args: ModuleArguments): ModuleValue {
-    return modules.word.conjuction({ language: args.select("language") as "es" | "en" | undefined })
+    return modules.word.conjuction({ language: args.select("language") as Language | undefined })
   }
 }
