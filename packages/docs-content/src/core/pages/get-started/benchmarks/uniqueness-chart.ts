@@ -1,17 +1,10 @@
 import {
   BarChart,
-  BarChartGroup,
-  CHACA_LABEL,
-  CHANCE_LABEL,
   DataTable,
-  FAKER_LABEL,
-  FALSO_LABEL,
-  InlineCode,
   SCALE_NOTE,
-  TableCell,
-  Text,
-  buildMeasurementSeries,
   TranslationConfig,
+  buildOperationGroup,
+  buildOperationTableRow,
 } from "@chacajs/content-model"
 
 interface UniquenessRow {
@@ -60,39 +53,12 @@ const OPERATIONS: UniquenessRow[] = [
   },
 ]
 
-function toGroup(operation: UniquenessRow): BarChartGroup {
-  return new BarChartGroup({
-    key: operation.key,
-    label: operation.label,
-    series: [
-      buildMeasurementSeries({ key: "chaca", label: CHACA_LABEL, measurement: operation.chaca }),
-      buildMeasurementSeries({ key: "faker", label: FAKER_LABEL, measurement: operation.faker }),
-      buildMeasurementSeries({
-        key: "chance",
-        label: CHANCE_LABEL,
-        measurement: operation.chance,
-      }),
-      buildMeasurementSeries({ key: "falso", label: FALSO_LABEL, measurement: operation.falso }),
-    ],
-  })
-}
-
-function toTableRow(operation: UniquenessRow): TableCell[] {
-  return [
-    new TableCell([new Text(operation.label)]),
-    new TableCell([new InlineCode(operation.chaca)]),
-    new TableCell([new InlineCode(operation.faker)]),
-    new TableCell([new InlineCode(operation.chance)]),
-    new TableCell([new InlineCode(operation.falso)]),
-  ]
-}
-
 export const UNIQUENESS_CHART_BLOCK = new BarChart({
   key: "uniqueness",
   caption: { en: "Uniqueness over 10,000 calls", es: "Unicidad en 10 000 llamadas" },
   note: SCALE_NOTE,
   groups: OPERATIONS.map((operation) => {
-    return toGroup(operation)
+    return buildOperationGroup(operation)
   }),
   table: new DataTable({
     headers: [
@@ -103,7 +69,7 @@ export const UNIQUENESS_CHART_BLOCK = new BarChart({
       { en: "falso", es: "falso" },
     ],
     rows: OPERATIONS.map((operation) => {
-      return toTableRow(operation)
+      return buildOperationTableRow(operation)
     }),
   }),
 })
