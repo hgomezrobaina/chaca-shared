@@ -12,8 +12,8 @@ interface Props {
  * `chaca-web-server`, sin tocar (P-20 de pendientes.md).
  */
 export class InvalidModuleArgumentError extends ContentError {
-  private readonly argument: string
-  private readonly expected: ArgumentType
+  readonly argument: string
+  readonly expected: ArgumentType
 
   constructor({ argument, expected }: Props) {
     super()
