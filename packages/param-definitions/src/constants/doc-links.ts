@@ -1,7 +1,7 @@
 import { LinkTarget } from "@chacajs/content-model"
 
 /**
- * El párametro `SEPARATE` enlaza a las páginas de `schema` y `dataset` de la documentación. No se
+ * El parámetro `SEPARATE` enlaza a las páginas de `schema` y `dataset` de la documentación. No se
  * importan `SCHEMA`/`DATASET` de `@chacajs/docs-content` para eso: `docs-content` depende de
  * `param-definitions` (lee sus definiciones para las páginas de export), así que lo contrario
  * crearía un ciclo entre paquetes — el mismo ciclo que `chaca-web` ya tenía entre `docs` y
