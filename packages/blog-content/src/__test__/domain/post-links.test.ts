@@ -1,6 +1,6 @@
 import { ContentWalker } from "@chacajs/content-model"
 import { describe, expect, it } from "vitest"
-import { buildDocContext, DOCS } from "@chacajs/docs-content"
+import { DOCS, FAKE_DOC_CONTEXT } from "@chacajs/docs-content"
 import { BlogContext } from "../../core/blog-context"
 import { BLOG_POSTS } from "../../constants/blog-posts"
 import { FAKE_AUTHOR_IMAGE, FAKE_RELEASE_NOTES_VIDEO } from "../../testing/blog-context-fixtures"
@@ -45,7 +45,7 @@ describe("post links", () => {
         }).find((page) => {
           return page.redirect === link.target.redirect
         })
-        const ids = (target?.headings(buildDocContext()) ?? []).map((heading) => {
+        const ids = (target?.headings(FAKE_DOC_CONTEXT) ?? []).map((heading) => {
           return heading.id
         })
 

@@ -1,28 +1,48 @@
 import { describe, expect, it } from "vitest"
+import { Heading, HeadingLevel } from "@chacajs/content-model"
 import { DOCS } from "../../constants/docs"
+import { DocSection } from "../../core/base/doc-section"
 import { BuildDocSearchIndex } from "../../use-cases/build-doc-search-index"
-import { buildDocContext, buildHeading, buildPage, buildSection } from "../../testing/doc-builders"
+import { FAKE_DOC_CONTEXT, StubPage } from "../../testing/doc-fixtures"
 
 describe("BuildDocSearchIndex", () => {
   it("emits an entry for a page with no headings", () => {
-    const section = buildSection({ url: "guides", pages: [buildPage("intro")] })
+    const section = new DocSection({
+      url: "guides",
+      title: { en: "Section guides", es: "Sección guides" },
+      pages: [new StubPage("intro")],
+    })
     const useCase = new BuildDocSearchIndex()
 
     expect(
-      useCase.execute({ sections: [section], context: buildDocContext(), language: "en" }),
+      useCase.execute({ sections: [section], context: FAKE_DOC_CONTEXT, language: "en" }),
     ).toEqual([
       { title: "Page intro", location: "Section guides > Page intro", url: "/docs/guides/intro" },
     ])
   })
 
   it("emits an entry per heading, located under its page and linked by anchor", () => {
-    const page = buildPage("person", [buildHeading("first_name"), buildHeading("last_name")])
-    const section = buildSection({ url: "modules", pages: [page] })
+    const firstName = new Heading({
+      level: HeadingLevel.Two,
+      id: "first_name",
+      title: { en: "Title first_name", es: "Título first_name" },
+    })
+    const lastName = new Heading({
+      level: HeadingLevel.Two,
+      id: "last_name",
+      title: { en: "Title last_name", es: "Título last_name" },
+    })
+    const page = new StubPage("person", [firstName, lastName])
+    const section = new DocSection({
+      url: "modules",
+      title: { en: "Section modules", es: "Sección modules" },
+      pages: [page],
+    })
     const useCase = new BuildDocSearchIndex()
 
     const items = useCase.execute({
       sections: [section],
-      context: buildDocContext(),
+      context: FAKE_DOC_CONTEXT,
       language: "en",
     })
 
@@ -35,15 +55,24 @@ describe("BuildDocSearchIndex", () => {
   })
 
   it("answers in the requested language", () => {
-    const section = buildSection({
+    const section = new DocSection({
       url: "modules",
-      pages: [buildPage("person", [buildHeading("first_name")])],
+      title: { en: "Section modules", es: "Sección modules" },
+      pages: [
+        new StubPage("person", [
+          new Heading({
+            level: HeadingLevel.Two,
+            id: "first_name",
+            title: { en: "Title first_name", es: "Título first_name" },
+          }),
+        ]),
+      ],
     })
     const useCase = new BuildDocSearchIndex()
 
     const items = useCase.execute({
       sections: [section],
-      context: buildDocContext(),
+      context: FAKE_DOC_CONTEXT,
       language: "es",
     })
 
@@ -54,7 +83,7 @@ describe("BuildDocSearchIndex", () => {
   it("indexes every real page of the documentation", () => {
     const useCase = new BuildDocSearchIndex()
 
-    const items = useCase.execute({ sections: DOCS, context: buildDocContext(), language: "en" })
+    const items = useCase.execute({ sections: DOCS, context: FAKE_DOC_CONTEXT, language: "en" })
     const pageUrls = items.filter((item) => {
       return !item.url.includes("#")
     })

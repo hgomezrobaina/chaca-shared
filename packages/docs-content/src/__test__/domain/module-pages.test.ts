@@ -4,7 +4,7 @@ import { MODULES_SECTION } from "../../constants/docs"
 import { ModulePage } from "../../core/pages/modules/module-page"
 import { ApiPlayground } from "../../core/content/api-playground"
 import { TryResult } from "../../core/content/try-result"
-import { buildDocContext } from "../../testing/doc-builders"
+import { FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
 
 const MODULE_PAGES: ModulePage[] = []
 
@@ -78,7 +78,7 @@ describe("module pages", () => {
     const overview = MODULES_SECTION.pages[0]
 
     expect(overview.slug).toBe("overview")
-    const ids = overview.headings(buildDocContext()).map((heading) => {
+    const ids = overview.headings(FAKE_DOC_CONTEXT).map((heading) => {
       return heading.id
     })
 

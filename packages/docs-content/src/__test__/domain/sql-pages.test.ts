@@ -3,7 +3,7 @@ import { DataTable, DocBlock } from "@chacajs/content-model"
 import { MYSQL, POSTGRES, SQLITE } from "../../core/pages/export/export-section"
 import { DatasetSample } from "../../core/content/dataset-sample"
 import { SqlPage } from "../../core/pages/export/sql-page"
-import { buildDocContext } from "../../testing/doc-builders"
+import { FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
 
 const SQL_PAGES: SqlPage[] = [POSTGRES, MYSQL, SQLITE]
 
@@ -45,7 +45,7 @@ describe("sql pages", () => {
 
   it("share the same headings", () => {
     const ids = SQL_PAGES.map((page) => {
-      return page.headings(buildDocContext()).map((heading) => {
+      return page.headings(FAKE_DOC_CONTEXT).map((heading) => {
         return heading.id
       })
     })

@@ -3,7 +3,7 @@ import { CodeExample, Heading, ParamsTable } from "@chacajs/content-model"
 import { GET_STARTED_SECTION } from "../../constants/docs"
 import { UTILS } from "../../core/pages/get-started/utils"
 import { COMMAND_LINE } from "../../core/pages/get-started/command-line"
-import { buildDocContext } from "../../testing/doc-builders"
+import { FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
 
 describe("get started pages", () => {
   it("are the introduction, usage, command line, utils and benchmarks pages in that order", () => {
@@ -58,7 +58,7 @@ describe("get started pages", () => {
       "mysql",
       "sqlite",
     ]
-    const ids = COMMAND_LINE.headings(buildDocContext()).map((heading) => {
+    const ids = COMMAND_LINE.headings(FAKE_DOC_CONTEXT).map((heading) => {
       return heading.id
     })
 

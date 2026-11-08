@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { ContentWalker } from "@chacajs/content-model"
 import { DOCS } from "../../constants/docs"
-import { buildDocContext, FAKE_CONTACT_US } from "../../testing/doc-builders"
+import { FAKE_CONTACT_US, FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
 
 describe("page links", () => {
   const redirects = DOCS.flatMap((section) => {
@@ -14,7 +14,7 @@ describe("page links", () => {
     for (const section of DOCS) {
       for (const page of section.pages) {
         const walker = new ContentWalker()
-        walker.walkBlocks(page.content(buildDocContext()).blocks)
+        walker.walkBlocks(page.content(FAKE_DOC_CONTEXT).blocks)
 
         for (const link of walker.links) {
           if (link.target === FAKE_CONTACT_US) {
@@ -33,7 +33,7 @@ describe("page links", () => {
     for (const section of DOCS) {
       for (const page of section.pages) {
         const walker = new ContentWalker()
-        walker.walkBlocks(page.content(buildDocContext()).blocks)
+        walker.walkBlocks(page.content(FAKE_DOC_CONTEXT).blocks)
 
         for (const link of walker.links) {
           if (link.anchor === null) {
@@ -45,7 +45,7 @@ describe("page links", () => {
           }).find((p) => {
             return p.redirect === link.target.redirect
           })
-          const ids = (target?.headings(buildDocContext()) ?? []).map((heading) => {
+          const ids = (target?.headings(FAKE_DOC_CONTEXT) ?? []).map((heading) => {
             return heading.id
           })
 

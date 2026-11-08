@@ -52,10 +52,4 @@ export { CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM } from "./constants/function-
 // Dobles de prueba, igual que `ContentWalker` en `@chacajs/content-model`: `chaca-web` los
 // necesita para sus propios tests (`blog/__test__/domain/post-links.test.ts` distingue el enlace
 // de "contáctanos" de uno a una página real comparándolo con `FAKE_CONTACT_US`).
-export {
-  buildDocContext,
-  buildHeading,
-  buildPage,
-  buildSection,
-  FAKE_CONTACT_US,
-} from "./testing/doc-builders"
+export { StubPage, FAKE_CONTACT_US, FAKE_DOC_CONTEXT } from "./testing/doc-fixtures"

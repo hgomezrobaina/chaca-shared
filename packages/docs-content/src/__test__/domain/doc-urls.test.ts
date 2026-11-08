@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { DOCS } from "../../constants/docs"
-import { buildDocContext } from "../../testing/doc-builders"
+import { FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
 import { EXPECTED_DOC_ANCHORS } from "../doubles/expected-doc-anchors"
 
 describe("doc urls and anchors", () => {
   it("keeps the url and the anchors of every page exactly as they were", () => {
-    const context = buildDocContext()
+    const context = FAKE_DOC_CONTEXT
 
     const found = DOCS.flatMap((section) => {
       return section.pages.map((page) => {
