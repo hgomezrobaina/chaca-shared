@@ -96,4 +96,23 @@ describe("ModuleArgumentsValidator", () => {
 
     expect(result.errors).toBeNull()
   })
+
+  /**
+   * El bug: un borde HTTP real puede omitir la bolsa entera de argumentos, no solo un argumento
+   * suelto (`USER_PRODUCT_DATASET` en `@chacajs/docs-content`, por ejemplo, no declara `params` en
+   * sus campos de módulo). Sin este caso, `values[argument.name]` revienta contra `undefined`.
+   * Encontrado el 2026-11-08 al correr la sección 12 de principio a fin contra el backend real.
+   */
+  it("no revienta si falta la bolsa entera de argumentos", () => {
+    const section = MODULES[0]
+    const module = section.options.find((option) => option.args.length > 0)
+
+    if (!module) {
+      throw new Error("no hay ningún módulo con argumentos en la primera sección")
+    }
+
+    const result = validator.execute({ module: module })
+
+    expect(result.errors).toBeNull()
+  })
 })

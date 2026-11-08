@@ -8,7 +8,7 @@ import { InvalidModuleArgumentError } from "./errors/invalid-module-argument-err
 
 interface Props {
   module: Module
-  values: ModuleArgumentValues
+  values?: ModuleArgumentValues
 }
 
 /**
@@ -17,10 +17,11 @@ interface Props {
  * en `chaca-web-server`, para no arbitrar con él sobre el mismo argumento con dos códigos
  * distintos (P-20 de pendientes.md).
  *
- * Un argumento ausente no se valida: el método de `chaca` aplica su propio valor por defecto.
+ * Un argumento ausente no se valida: el método de `chaca` aplica su propio valor por defecto. Lo
+ * mismo vale si la bolsa entera de argumentos no llega — un borde HTTP real puede omitirla.
  */
 export class ModuleArgumentsValidator {
-  execute({ module, values }: Props): ArgumentsValidation {
+  execute({ module, values = {} }: Props): ArgumentsValidation {
     const errors: InvalidModuleArgumentError[] = []
 
     for (const argument of module.args) {
