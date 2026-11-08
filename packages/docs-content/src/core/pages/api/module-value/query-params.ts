@@ -22,7 +22,7 @@ const params: Param[] = [
       }),
       new Text({ es: " de la sección en la que se encuentra el ", en: " in which " }),
       new PageLink({ target: () => OVERVIEW, text: [new Text({ es: "módulo", en: "module" })] }),
-      new Text({ es: " a elegir", en: " es located" }),
+      new Text({ es: " a elegir", en: " is located" }),
     ],
     params: [],
     required: true,

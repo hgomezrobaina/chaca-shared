@@ -104,7 +104,7 @@ export class RefPage extends DocPage {
       }),
       new Paragraph([
         new Text({
-          es: "Un ejemplo del uso para este tipo de campos se ve reflejado en la relación entre usuarios y productios en el contexto de un Ecommerce. Donde 1 usuario puede crear varios productos.",
+          es: "Un ejemplo del uso para este tipo de campos se ve reflejado en la relación entre usuarios y productos en el contexto de un Ecommerce. Donde 1 usuario puede crear varios productos.",
           en: "An example of the use of this field types is reflected in the relationship between users and products on a ecommerce context, where 1 user can create several products.",
         }),
       ]),

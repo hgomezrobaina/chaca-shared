@@ -62,7 +62,7 @@ export class OverviewPage extends DocPage {
     return new DocContent([
       new Paragraph([
         new Text({
-          es: "Nuestra API está creada a partir de REST, con URLs orientadas a los recursos a obtener, usa respuestas HTTP estandarizados y devuelve respuestas en formato ",
+          es: "Nuestra API está creada a partir de REST, con URLs orientadas a los recursos a obtener, usa respuestas HTTP estandarizadas y devuelve respuestas en formato ",
           en: "Our API is built on REST, with URLs oriented to the resources to be obtained, it uses standardized HTTP responses and returns ",
         }),
         new ExternalUrl({ url: JSON_URL, text: { es: "JSON", en: "JSON" } }),
@@ -70,7 +70,7 @@ export class OverviewPage extends DocPage {
       ]),
       new Paragraph([
         new Text({
-          es: "Con nuestra API REST se puede explotar las siguientes functionalidades expuestas en la librería solamente con una llamada HTTP desde una aplicación web:",
+          es: "Con nuestra API REST se puede explotar las siguientes funcionalidades expuestas en la librería solamente con una llamada HTTP desde una aplicación web:",
           en: "With our REST API you can exploit the following functionalities exposed in the library with just one HTTP call from a web application:",
         }),
       ]),
@@ -84,7 +84,7 @@ export class OverviewPage extends DocPage {
       ]),
       new Paragraph([
         new Text({
-          es: "Por otro lado, REST representa una abreviatura de Representational State Transfer. Esto es un patrón arquitectónico que describe como sistemas distribuidos pueden exportar interfaces consistentes. Cuando las personas utilizan el término API REST, suelen referirse a una API accesible mediante el protocolo HTTP con unas URLs predefinidas.",
+          es: "Por otro lado, REST representa una abreviatura de Representational State Transfer. Esto es un patrón arquitectónico que describe cómo sistemas distribuidos pueden exportar interfaces consistentes. Cuando las personas utilizan el término API REST, suelen referirse a una API accesible mediante el protocolo HTTP con unas URLs predefinidas.",
           en: "On the other hand, REST stands for Representational State Transfer. This is an architectural pattern that describes how distributed systems can export consistent interfaces. When people use the term REST API, they usually mean an API that is accessible via the HTTP protocol with predefined URLs.",
         }),
       ]),
@@ -138,7 +138,7 @@ export class OverviewPage extends DocPage {
       RATE_LIMIT,
       new Paragraph([
         new Text({
-          es: "La cantidad de peticiones HTTP que puede realizar un usuario poseen un valor máximo que no puede ser superado durante un período de tiempo. Cuando se excede este límite, la petición a la API falla y devuelve un código de estado ",
+          es: "La cantidad de peticiones HTTP que puede realizar un usuario posee un valor máximo que no puede ser superado durante un período de tiempo. Cuando se excede este límite, la petición a la API falla y devuelve un código de estado ",
           en: "The number of HTTP requests that a user can make has a maximum value that cannot be exceeded during a period of time. When this limit is exceeded, the request to the API fails and returns a status code ",
         }),
         new InlineCode("429"),

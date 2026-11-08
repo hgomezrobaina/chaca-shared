@@ -59,7 +59,7 @@ export class IntroductionPage extends DocPage {
       slug: "introduction",
       title: { en: "Introduction", es: "Introducción" },
       description: {
-        es: "Aprende a como crear datos mock y exportarlos a cualquier formato de archivo con Chaca",
+        es: "Aprende a crear datos mock y exportarlos a cualquier formato de archivo con Chaca",
         en: "Learn how to create mock data and export it to any file format with Chaca",
       },
     })
@@ -131,7 +131,7 @@ export class IntroductionPage extends DocPage {
         }),
       ]),
       new BulletList([
-        new ListEntry({ nodes: [new Text({ es: "Test unitarios", en: "Unit tests" })] }),
+        new ListEntry({ nodes: [new Text({ es: "Tests unitarios", en: "Unit tests" })] }),
         new ListEntry({ nodes: [new Text({ es: "E2E tests", en: "E2E tests" })] }),
         new ListEntry({ nodes: [new Text({ es: "Construcción de demos", en: "Building demos" })] }),
       ]),
@@ -183,7 +183,7 @@ export class IntroductionPage extends DocPage {
         }),
         new ListEntry({
           nodes: [
-            new ExternalUrl({ url: UNPLASH_LINK, text: { es: "Unplash", en: "Unsplash" } }),
+            new ExternalUrl({ url: UNPLASH_LINK, text: { es: "Unsplash", en: "Unsplash" } }),
             new Text({ es: ", ", en: ", " }),
             new ExternalUrl({
               url: LOREM_PICSUM_LINK,
@@ -200,7 +200,7 @@ export class IntroductionPage extends DocPage {
       ]),
       new Paragraph([
         new Text({
-          es: "Chaca constituye un software que unifica todas este tipo de herramientas permitiendo a su vez la creación de datos relacionales y exportarlos en diferentes formatos de archivo.",
+          es: "Chaca constituye un software que unifica todo este tipo de herramientas permitiendo a su vez la creación de datos relacionales y exportarlos en diferentes formatos de archivo.",
           en: "Chaca brings all these types of tools together while also enabling the creation of relational data and exporting it in different file formats.",
         }),
       ]),
@@ -228,7 +228,7 @@ export class IntroductionPage extends DocPage {
         blocks: [
           new Paragraph([
             new Text({
-              es: "Si usas Chaca dentro de tu proyecto web es recomendable que lo tengas como una dependencia de desarrollo, ya que un paquete pesado que puede provocar una ralentización en la carga de una web en producción",
+              es: "Si usas Chaca dentro de tu proyecto web es recomendable que lo tengas como una dependencia de desarrollo, ya que es un paquete pesado que puede provocar una ralentización en la carga de una web en producción.",
               en: "If you use Chaca in your web project, it is recommended to keep it as a development dependency, as it is a heavy package that could slow down loading times in production.",
             }),
           ]),

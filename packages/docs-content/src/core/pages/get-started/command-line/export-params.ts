@@ -55,7 +55,7 @@ export const COMMAND_EXPORT_PARAMS: Param[] = [
         }),
         new PageLink({ target: () => DATASET, text: [new Text({ es: "dataset", en: "dataset" })] }),
         new Text({
-          es: " este paámetro no se tendrá en cuenta",
+          es: " este parámetro no se tendrá en cuenta",
           en: " is exported, this parameter will not be taken",
         }),
       ]),

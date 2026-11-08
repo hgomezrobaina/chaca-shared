@@ -38,7 +38,7 @@ export class ProbabilityPage extends DocPage {
       slug: "probability",
       title: { en: "Probability", es: "Probability" },
       description: {
-        es: "Aprende a utilizar el campo probability para devolver devolver valores dependiendo su probabilidad de elección",
+        es: "Aprende a utilizar el campo probability para devolver valores dependiendo su probabilidad de elección",
         en: "Learn how to use the probability field to return values depending on a choice probability",
       },
     })

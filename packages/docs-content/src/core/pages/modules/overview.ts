@@ -214,7 +214,7 @@ axios.post(
             }),
             new InlineCode("constants"),
             new Text({
-              es: " que contienen las constantes utilizadas para generar los valores.",
+              es: " que contiene las constantes utilizadas para generar los valores.",
               en: " property that contains the constants used to generate the values.",
             }),
           ]),
@@ -254,7 +254,7 @@ axios.post(
 
       new Paragraph([
         new Text({
-          es: "A continuación se monstrará la diferencia a la hora de generar un valor del módulo ",
+          es: "A continuación se mostrará la diferencia a la hora de generar un valor del módulo ",
           en: "Below we will show the difference between generate a value from the module ",
         }),
         new PageLink({
@@ -294,7 +294,7 @@ axios.post(
         new Text({ es: " de este módulo es ", en: " of this module is " }),
         new InlineCode("first_name"),
         new Text({
-          es: ", distinto al nombre de su método la librería (",
+          es: ", distinto al nombre de su método en la librería (",
           en: ", which is different from the name of its library method (",
         }),
         new InlineCode("person.firstName"),

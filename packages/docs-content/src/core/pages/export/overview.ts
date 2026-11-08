@@ -65,7 +65,7 @@ export class OverviewPage extends DocPage {
       EXPORT_TITLE,
       new Paragraph([
         new Text({
-          es: "Este método constituye un método asícrono el cual devuelve un arreglo con la ruta de todos los archivos creados.",
+          es: "Este método constituye un método asíncrono el cual devuelve un arreglo con la ruta de todos los archivos creados.",
           en: "This method is an asynchronous method which returns an array with the path of all files created.",
         }),
       ]),

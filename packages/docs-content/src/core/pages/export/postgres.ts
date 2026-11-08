@@ -3,6 +3,6 @@ import { POSTGRES_DIALECT } from "./sql-dialect"
 
 export const POSTGRES = new SqlPage({
   slug: "postgres",
-  title: "PostgresSQL",
+  title: "PostgreSQL",
   dialect: POSTGRES_DIALECT,
 })

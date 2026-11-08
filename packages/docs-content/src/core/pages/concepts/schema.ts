@@ -231,7 +231,7 @@ export class SchemaPage extends DocPage {
       ]),
       new Paragraph([
         new Text({
-          es: "Para este caso se supone que es necesario la información que indique si un usuario es considerado joven dentro de la aplicación, siendo el límite de juventud ",
+          es: "Para este caso se supone que es necesaria la información que indique si un usuario es considerado joven dentro de la aplicación, siendo el límite de juventud ",
           en: "For this case, it is assumed that information is needed to indicate whether a user is considered young on the application, with the youth limit being ",
         }),
         new InlineCode("35"),

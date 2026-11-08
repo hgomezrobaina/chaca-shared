@@ -46,7 +46,7 @@ export class DatasetStorePage extends DocPage {
     return new DocContent([
       new Paragraph([
         new Text({
-          es: "En ciertos un campo definido de un ",
+          es: "En ciertos casos un campo definido de un ",
           en: "In certain cases, a defined field of a ",
         }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),

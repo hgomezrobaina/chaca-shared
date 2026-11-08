@@ -109,7 +109,7 @@ export class DatasetPage extends DocPage {
           es: [
             new Literal("Los "),
             new InlineCode("Dataset"),
-            new Literal(" contituyen un conjunto de n cantidad de "),
+            new Literal(" constituyen un conjunto de n cantidad de "),
             new PageLink({ target: SCHEMA, text: [new Literal("schemas")] }),
             new Literal(
               " que pueden o no estar relacionados entre sí. Estos son similares al modelado de una base de datos de cualquier software en desarrollo.",
@@ -444,7 +444,7 @@ export class DatasetPage extends DocPage {
         }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({
-          es: " (si alguno de los campos tiene tiene relación con otro dentro del mismo ",
+          es: " (si alguno de los campos tiene relación con otro dentro del mismo ",
           en: " (if any of the fields are related to another field in the same ",
         }),
         new InlineCode("Dataset"),
@@ -531,15 +531,15 @@ export class DatasetPage extends DocPage {
       new Paragraph([
         new Text({ es: "En caso de que en el ", en: "If the " }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
-        new Text({ es: " que se encuentra en la la pila ", en: " that is in the stack " }),
+        new Text({ es: " que se encuentra en la pila ", en: " that is in the stack " }),
         new Bold([new Text({ es: "En proceso", en: "In process" })]),
         new Text({
-          es: " se halle un campo que depende de los datos otro ",
+          es: " se halle un campo que depende de los datos de otro ",
           en: " contains a field that depends on the data of another ",
         }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({
-          es: " este pasa directamente al inicio de a la pila ",
+          es: " este pasa directamente al inicio de la pila ",
           en: ", it goes directly to the beginning of the stack ",
         }),
         new Bold([new Text({ es: "En espera", en: "Waiting" })]),

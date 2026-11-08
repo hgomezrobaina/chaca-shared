@@ -169,7 +169,7 @@ export class CommandLinePage extends DocPage {
         new Text({ es: ".", en: " executable." }),
       ]),
       new Warning({
-        title: { es: "Cofigurar commonjs", en: "Configure commonjs" },
+        title: { es: "Configurar commonjs", en: "Configure commonjs" },
         blocks: [
           new Paragraph([
             new Text({ es: "En tu archivo ", en: "In your " }),
@@ -231,7 +231,7 @@ export class CommandLinePage extends DocPage {
         blocks: [
           new Paragraph([
             new Text({
-              es: "Si deseas conocer las tranformaciones que ocurren para cada uno de los formatos hasta llegar al resultado final lo mejor es revisar la ",
+              es: "Si deseas conocer las transformaciones que ocurren para cada uno de los formatos hasta llegar al resultado final lo mejor es revisar la ",
               en: "If you want to understand the transformations applied for each format until reaching the final result, it's best to review the ",
             }),
             new PageLink({
@@ -244,7 +244,7 @@ export class CommandLinePage extends DocPage {
       }),
       new Paragraph([
         new Text({
-          es: "Al exportar los datos cada uno de los formatos presenta un comando individual y parámetros específicos para trasnformar el resultado a generar. Pero todos estos tienen los siguientes parámetros en común.",
+          es: "Al exportar los datos cada uno de los formatos presenta un comando individual y parámetros específicos para transformar el resultado a generar. Pero todos estos tienen los siguientes parámetros en común.",
           en: "When exporting data, each format has its own command and specific parameters for transforming the output. However, they all share the following common parameters.",
         }),
       ]),

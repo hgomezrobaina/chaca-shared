@@ -23,7 +23,7 @@ export const PASCAL_CASE_BLOCKS = UtilMethodBuilder.build({
   intro: [
     new Paragraph([
       new Text({
-        es: "Transforma en cualquier cadena de texto en la sintáxis ",
+        es: "Transforma en cualquier cadena de texto en la sintaxis ",
         en: "Transforms any text string into ",
       }),
       new ExternalUrl({ url: REFERENCE_URL, text: { es: "PascalCase", en: "PascalCase" } }),

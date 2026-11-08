@@ -131,7 +131,7 @@ export class SchemaFieldPage extends DocPage {
               text: [new Text({ es: "tipos de campos", en: "available field types" })],
             }),
             new Text({
-              es: " disponibles para saber cuales puedes configurar.",
+              es: " disponibles para saber cuáles puedes configurar.",
               en: " to find out which ones you can configure.",
             }),
           ]),

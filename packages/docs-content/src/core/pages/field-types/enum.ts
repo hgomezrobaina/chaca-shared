@@ -33,7 +33,7 @@ export class EnumPage extends DocPage {
     return new DocContent([
       new Paragraph([
         new Text({
-          es: "Si el un campo tiene una cantidad limitada de valores que puede asumir se puede utilizar el campo ",
+          es: "Si un campo tiene una cantidad limitada de valores que puede asumir se puede utilizar el campo ",
           en: "If a field value has a limited number of values that it can take, you can use the ",
         }),
         new InlineCode("enum"),

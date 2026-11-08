@@ -29,7 +29,7 @@ chaca.utils.replaceSymbols('#####', { banned: ["3", "7", "8"] }) // '91220'
 const params: Param[] = [
   {
     name: "text",
-    description: [new Text({ es: "Cadena de texto a tranformar", en: "String to transform" })],
+    description: [new Text({ es: "Cadena de texto a transformar", en: "String to transform" })],
     params: [],
     required: true,
     types: [CommonType.String],
@@ -80,7 +80,7 @@ export const REPLACE_SYMBOLS_BLOCKS = UtilMethodBuilder.build({
   intro: [
     new Paragraph([
       new Text({
-        es: "En una cadena de texto remplaza los siguientes símbolos por unos valores específicos:",
+        es: "En una cadena de texto reemplaza los siguientes símbolos por unos valores específicos:",
         en: "In a text string, replace the following symbols with specific values:",
       }),
     ]),
@@ -89,7 +89,7 @@ export const REPLACE_SYMBOLS_BLOCKS = UtilMethodBuilder.build({
         nodes: [
           new InlineCode("#"),
           new Text({
-            es: ": es remplazado por un número entre 0 - 9.",
+            es: ": es reemplazado por un número entre 0 - 9.",
             en: ": replaced by a number between 0 - 9.",
           }),
         ],
@@ -98,7 +98,7 @@ export const REPLACE_SYMBOLS_BLOCKS = UtilMethodBuilder.build({
         nodes: [
           new InlineCode("?"),
           new Text({
-            es: ": es remplazado por una letra mayúscula entre A - Z.",
+            es: ": es reemplazado por una letra mayúscula entre A - Z.",
             en: ": replaced by an uppercase letter between A - Z.",
           }),
         ],
@@ -107,7 +107,7 @@ export const REPLACE_SYMBOLS_BLOCKS = UtilMethodBuilder.build({
         nodes: [
           new InlineCode("$"),
           new Text({
-            es: ": es remplazado por una letra minúscula entre a - z.",
+            es: ": es reemplazado por una letra minúscula entre a - z.",
             en: ": replaced by a lowercase letter between a - z.",
           }),
         ],
@@ -116,7 +116,7 @@ export const REPLACE_SYMBOLS_BLOCKS = UtilMethodBuilder.build({
         nodes: [
           new InlineCode("*"),
           new Text({
-            es: ": es remplazado por una letra o un número de forma aleatoria.",
+            es: ": es reemplazado por una letra o un número de forma aleatoria.",
             en: ": replaced by either a letter or a number at random.",
           }),
         ],

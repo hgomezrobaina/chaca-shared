@@ -61,7 +61,7 @@ export class KeyPage extends DocPage {
         blocks: [
           new Paragraph([
             new Text({
-              es: "Si este tipo de campo devolve un valor ",
+              es: "Si este tipo de campo devuelve un valor ",
               en: "If this field type returns a ",
             }),
             new InlineCode("null"),
@@ -73,7 +73,7 @@ export class KeyPage extends DocPage {
         ],
       }),
       new Tip({
-        title: { es: "Exportar a Postgresql", en: "Export to Postgresql" },
+        title: { es: "Exportar a PostgreSQL", en: "Export to PostgreSQL" },
         blocks: [
           new Paragraph([
             new Text({
@@ -84,7 +84,7 @@ export class KeyPage extends DocPage {
             new Text({ es: " en formato ", en: " in " }),
             new PageLink({
               target: POSTGRES,
-              text: [new Text({ es: "Postgresql", en: "Postgresql" })],
+              text: [new Text({ es: "PostgreSQL", en: "PostgreSQL" })],
             }),
             new Text({
               es: ", estos campos se verán reflejados en la definición de las tablas como ",

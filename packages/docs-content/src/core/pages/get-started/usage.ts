@@ -102,7 +102,7 @@ export class UsagePage extends DocPage {
       SCHEMA_DATA,
       new Paragraph([
         new Text({
-          es: "Aparte de valores simples y primitivos, Chaca provee la forma de crear objetos complejos de datos más parecidos a la información existentes en aplicaciones reales. Esto se hace a través de la definición de ",
+          es: "Aparte de valores simples y primitivos, Chaca provee la forma de crear objetos complejos de datos más parecidos a la información existente en aplicaciones reales. Esto se hace a través de la definición de ",
           en: "In addition to simple and primitive values, Chaca provides a way to create complex data objects more similar to the information found in real-world applications. This is done by defining ",
         }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schemas", en: "schemas" })] }),
@@ -238,7 +238,7 @@ export class UsagePage extends DocPage {
         new InlineCode("Post"),
         new Text({ es: " dentro de un ", en: " inside a " }),
         new PageLink({ target: DATASET, text: [new Text({ es: "Dataset", en: "Dataset" })] }),
-        new Text({ es: ", relaciónandolos utilizando un ", en: ", linking them using a " }),
+        new Text({ es: ", relacionándolos utilizando un ", en: ", linking them using a " }),
         new PageLink({
           target: REF,
           text: [new Text({ es: "campo referencia", en: "reference field" })],
@@ -309,7 +309,7 @@ export class UsagePage extends DocPage {
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({ es: " o ", en: " or " }),
         new PageLink({ target: DATASET, text: [new Text({ es: "dataset", en: "dataset" })] }),
-        new Text({ es: " a la sintáxis de uno de los ", en: "into the syntax of one of the " }),
+        new Text({ es: " a la sintaxis de uno de los ", en: "into the syntax of one of the " }),
         new PageLink({
           target: OVERVIEW,
           text: [new Text({ es: "formatos definidos", en: "defined formats" })],

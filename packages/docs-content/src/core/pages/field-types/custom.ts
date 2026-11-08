@@ -22,7 +22,7 @@ export class CustomPage extends DocPage {
       slug: "custom",
       title: { en: "Custom", es: "Custom" },
       description: {
-        es: "Aprende como usar el campo custom para generar valores dentro de schemas",
+        es: "Aprende a utilizar el campo custom para generar valores dentro de schemas",
         en: "Learn how to use the custom field to generate values in schemas",
       },
     })
