@@ -43,6 +43,9 @@ export default tseslint.config(
       "no-console": "error",
       "require-await": "error",
       eqeqeq: "error",
+      // `Module.generate(args)` es una firma uniforme para los 165 módulos del catálogo; 112 no
+      // usan `args` porque no aceptan argumentos, y no son una variable sin usar olvidada.
+      "@typescript-eslint/no-unused-vars": ["error", { args: "none" }],
     },
   },
 )

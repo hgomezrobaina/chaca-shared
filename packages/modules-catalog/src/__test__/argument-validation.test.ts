@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest"
+import {
+  ArgumentConfig,
+  ArgumentType,
+  InvalidModuleArgumentError,
+  MODULES,
+  Module,
+  ModuleArgumentsValidator,
+} from "../index"
+
+/** Un valor del tipo que no es, para cada tipo que valida este paquete (todos salvo NUMBER). */
+function wrongValue(type: ArgumentType): string | number | boolean | Date {
+  if (type === ArgumentType.Text || type === ArgumentType.Select) {
+    return 1
+  }
+
+  if (type === ArgumentType.Boolean) {
+    return "not-a-boolean"
+  }
+
+  return "not-a-date"
+}
+
+function correctValue(config: ArgumentConfig): string | boolean | Date {
+  if (config.type === ArgumentType.Select) {
+    return config.values[0]
+  }
+
+  if (config.type === ArgumentType.Boolean) {
+    return true
+  }
+
+  if (config.type === ArgumentType.Date) {
+    return new Date("2024-01-01")
+  }
+
+  return "x"
+}
+
+const validator = new ModuleArgumentsValidator()
+
+describe("ModuleArgumentsValidator", () => {
+  for (const section of MODULES) {
+    for (const module of section.options as Module[]) {
+      for (const argument of module.args) {
+        if (argument.config.type === ArgumentType.Number) {
+          continue
+        }
+
+        const where = `${section.id}.${module.id}.${argument.name}`
+
+        it(`rechaza ${where} con el tipo equivocado`, () => {
+          const result = validator.execute({
+            module: module,
+            values: { [argument.name]: wrongValue(argument.config.type) },
+          })
+
+          expect(result.errors).not.toBeNull()
+          expect(result.errors?.[0]).toBeInstanceOf(InvalidModuleArgumentError)
+        })
+
+        it(`acepta ${where} con el tipo correcto`, () => {
+          const result = validator.execute({
+            module: module,
+            values: { [argument.name]: correctValue(argument.config) },
+          })
+
+          expect(result.errors).toBeNull()
+        })
+      }
+    }
+  }
+
+  it("no valida un argumento ausente", () => {
+    const section = MODULES[0]
+    const module = section.options.find((option) => option.args.length > 0)
+
+    if (!module) {
+      throw new Error("no hay ningún módulo con argumentos en la primera sección")
+    }
+
+    const result = validator.execute({ module: module, values: {} })
+
+    expect(result.errors).toBeNull()
+  })
+})
