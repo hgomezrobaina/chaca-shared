@@ -1,0 +1,7 @@
+export const NODE_LINK = "https://nodejs.org/en"
+export const UNPLASH_LINK = "https://unsplash.com/developers"
+export const LOREM_PICSUM_LINK = "https://picsum.photos/"
+export const FALSO_LINK = "https://ngneat.github.io/falso/"
+export const FAKER_LINK = "https://next.fakerjs.dev/"
+export const MOCKAROO_LINK = "https://www.mockaroo.com/"
+export const SHAZAM_LINK = "https://www.shazam.com/shazamkit"

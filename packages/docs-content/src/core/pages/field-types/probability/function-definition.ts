@@ -1,0 +1,16 @@
+import { CodeExample, CodeLanguage } from "@chacajs/content-model"
+
+const code = `
+{
+    chance({ currentFields, store }: ChanceFunctionProps): number | Promise<number>
+}
+`
+
+export const FUNCTION_DEFINITION_BLOCK = new CodeExample({
+  title: {
+    en: "Chance definition as function",
+    es: "Definición del valor de probabilidad como función",
+  },
+  code: code,
+  language: CodeLanguage.Typescript,
+})
