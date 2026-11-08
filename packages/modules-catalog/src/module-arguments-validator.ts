@@ -62,7 +62,11 @@ export class ModuleArgumentsValidator {
     }
 
     if (config.type === ArgumentType.Date) {
-      return value instanceof Date || typeof value === "string"
+      if (value instanceof Date) {
+        return !isNaN(value.getTime())
+      }
+
+      return typeof value === "string" && !isNaN(new Date(value).getTime())
     }
 
     return typeof value === "string" && config.values.includes(value)

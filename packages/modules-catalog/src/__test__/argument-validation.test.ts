@@ -79,6 +79,16 @@ describe("ModuleArgumentsValidator", () => {
 
             expect(result.errors).toBeNull()
           })
+
+          it(`rechaza ${where} con un string que no es una fecha`, () => {
+            const result = validator.execute({
+              module: module,
+              values: { [argument.name]: "not-a-date" },
+            })
+
+            expect(result.errors).not.toBeNull()
+            expect(result.errors?.[0]).toBeInstanceOf(InvalidModuleArgumentError)
+          })
         }
       }
     }
