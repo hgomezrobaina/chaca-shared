@@ -11,6 +11,10 @@ export { COMMON_TYPES } from "./common-types"
 // Enlaces del proyecto
 export { CHACA_LINKS } from "./links"
 
+// Utilidad de prueba compartida: la usan también los tests de `@chacajs/docs-content` y
+// `@chacajs/blog-content` para recorrer un árbol de bloques (ver `chaca-web/.../page-translations.test.ts`)
+export { ContentWalker } from "./testing/content-walker"
+
 // Errores
 export { ContentError } from "./content-error"
 export { UnsupportedBlockError } from "./errors/unsupported-block-error"
@@ -35,6 +39,23 @@ export { DocBlock } from "./content/blocks/doc-block"
 export { BarChart } from "./content/blocks/bar-chart"
 export { BarChartGroup } from "./content/blocks/bar-chart-group"
 export { BarChartSeries } from "./content/blocks/bar-chart-series"
+
+// Comparativa de rendimiento: compartida por la página de benchmarks (docs-content) y el post
+// `benchmarks-vs-faker` (blog-content), por eso vive aquí y no en ninguno de los dos
+export { buildMeasurementSeries } from "./content/blocks/bar-chart/build-measurement-series"
+export {
+  buildOperationGroup,
+  buildOperationTableRow,
+} from "./content/blocks/bar-chart/build-operation-chart-row"
+export type { OperationRow } from "./content/blocks/bar-chart/published-operations"
+export { OPERATIONS } from "./content/blocks/bar-chart/published-operations"
+export {
+  CHACA_LABEL,
+  FAKER_LABEL,
+  CHANCE_LABEL,
+  FALSO_LABEL,
+} from "./content/blocks/bar-chart/library-labels"
+export { SCALE_NOTE } from "./content/blocks/bar-chart/scale-note"
 export { BulletList } from "./content/blocks/bullet-list"
 export { CodeExample } from "./content/blocks/code-example"
 export { CodeLanguage } from "./content/blocks/code-language"
