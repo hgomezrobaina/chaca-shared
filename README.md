@@ -51,4 +51,13 @@ cd packages/blog-content && npm publish --access public
 ```
 
 Antes de publicar, reemplazar en cada consumidor (`chaca-web`, `chaca-web-server`, `chaca-videos`)
-el `file:` por la versión publicada.
+el `file:` por la versión publicada (`^1.0.0`), en su `package.json`:
+
+| Consumidor | Dependencias `file:` a reemplazar |
+|---|---|
+| `chaca-web` | `@chacajs/blog-content`, `@chacajs/content-model`, `@chacajs/docs-content`, `@chacajs/modules-catalog`, `@chacajs/param-definitions` |
+| `chaca-web-server` | `@chacajs/content-model`, `@chacajs/modules-catalog` |
+| `chaca-videos` | `@chacajs/blog-content`, `@chacajs/content-model` |
+
+Después de editar cada `package.json`, `npm install` en ese repo para que el lockfile deje de
+apuntar a la ruta local.
