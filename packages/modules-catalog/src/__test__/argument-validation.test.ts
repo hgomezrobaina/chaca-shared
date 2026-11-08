@@ -51,7 +51,7 @@ describe("ModuleArgumentsValidator", () => {
 
         const where = `${section.id}.${module.id}.${argument.name}`
 
-        it(`rechaza ${where} con el tipo equivocado`, () => {
+        it(`rejects ${where} with the wrong type`, () => {
           const result = validator.execute({
             module: module,
             values: { [argument.name]: wrongValue(argument.config.type) },
@@ -61,7 +61,7 @@ describe("ModuleArgumentsValidator", () => {
           expect(result.errors?.[0]).toBeInstanceOf(InvalidModuleArgumentError)
         })
 
-        it(`acepta ${where} con el tipo correcto`, () => {
+        it(`accepts ${where} with the correct type`, () => {
           const result = validator.execute({
             module: module,
             values: { [argument.name]: correctValue(argument.config) },
@@ -71,7 +71,7 @@ describe("ModuleArgumentsValidator", () => {
         })
 
         if (argument.config.type === ArgumentType.Date) {
-          it(`acepta ${where} como string (así llega por HTTP: JSON no tiene Date)`, () => {
+          it(`accepts ${where} as a string (that's how it arrives over HTTP: JSON has no Date)`, () => {
             const result = validator.execute({
               module: module,
               values: { [argument.name]: "2024-01-01" },
@@ -80,7 +80,7 @@ describe("ModuleArgumentsValidator", () => {
             expect(result.errors).toBeNull()
           })
 
-          it(`rechaza ${where} con un string que no es una fecha`, () => {
+          it(`rejects ${where} with a string that is not a date`, () => {
             const result = validator.execute({
               module: module,
               values: { [argument.name]: "not-a-date" },
@@ -94,7 +94,7 @@ describe("ModuleArgumentsValidator", () => {
     }
   }
 
-  it("no valida un argumento ausente", () => {
+  it("does not validate an absent argument", () => {
     const section = MODULES[0]
     const module = section.options.find((option) => option.args.length > 0)
 
@@ -113,7 +113,7 @@ describe("ModuleArgumentsValidator", () => {
    * sus campos de módulo). Sin este caso, `values[argument.name]` revienta contra `undefined`.
    * Encontrado el 2026-11-08 al correr la sección 12 de principio a fin contra el backend real.
    */
-  it("no revienta si falta la bolsa entera de argumentos", () => {
+  it("does not crash if the entire argument bag is missing", () => {
     const section = MODULES[0]
     const module = section.options.find((option) => option.args.length > 0)
 

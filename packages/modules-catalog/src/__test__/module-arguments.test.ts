@@ -171,8 +171,8 @@ const EXPECTED_ARGUMENTS: { section: string; module: string; name: string; type:
     { section: "word", module: "verb", name: "language", type: ArgumentType.Select },
   ]
 
-describe("los argumentos del catálogo", () => {
-  it(`son los 130 esperados, con su tipo`, () => {
+describe("the catalog's arguments", () => {
+  it(`are the 130 expected ones, with their type`, () => {
     const found = MODULES.flatMap((section) => {
       return section.options.flatMap((module) => {
         return module.args.map((argument) => {
@@ -195,7 +195,7 @@ describe("los argumentos del catálogo", () => {
     expect(found).toEqual(EXPECTED_ARGUMENTS)
   })
 
-  it("cada id() de argumento sale 'sección.módulo.argumento'", () => {
+  it("every argument id() comes out as 'section.module.argument'", () => {
     for (const section of MODULES) {
       for (const module of section.options) {
         for (const argument of module.args) {
@@ -207,7 +207,7 @@ describe("los argumentos del catálogo", () => {
     }
   })
 
-  it("toda etiqueta y descripción están en los dos idiomas", () => {
+  it("every label and description are in both languages", () => {
     for (const section of MODULES) {
       for (const module of section.options) {
         for (const argument of module.args) {

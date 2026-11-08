@@ -32,10 +32,10 @@ function sampleValue(config: ArgumentConfig): string | number | boolean | Date {
   return config.integer === true ? Math.round(value) : value
 }
 
-describe("generate() de los 165 módulos", () => {
+describe("generate() of the 165 modules", () => {
   for (const section of MODULES) {
     for (const module of section.options) {
-      it(`${section.id}.${module.id} genera un valor sin lanzar`, () => {
+      it(`${section.id}.${module.id} generates a value without throwing`, () => {
         const values: ModuleArgumentValues = {}
 
         for (const argument of module.args) {

@@ -7,7 +7,7 @@ import { MODULES, ModuleArguments } from "../index"
  * caracteres, el valor por defecto, sin ningún aviso. Fijado donde no pueda volver.
  */
 describe("internet.password", () => {
-  it("declara el argumento 'length', no 'len'", () => {
+  it("declares the 'length' argument, not 'len'", () => {
     const section = MODULES.find((candidate) => candidate.id === "internet")
     const password = section?.options.find((candidate) => candidate.id === "password")
     const argumentNames = password?.args.map((argument) => argument.name)
@@ -16,7 +16,7 @@ describe("internet.password", () => {
     expect(argumentNames).not.toContain("len")
   })
 
-  it("respeta la longitud pedida", () => {
+  it("respects the requested length", () => {
     const section = MODULES.find((candidate) => candidate.id === "internet")
     const password = section?.options.find((candidate) => candidate.id === "password")
 

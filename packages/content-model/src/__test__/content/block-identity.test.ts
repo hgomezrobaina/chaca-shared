@@ -9,8 +9,8 @@ import { Heading, HeadingLevel } from "../../index"
  * nunca por una ruta interna — para que un futuro cambio en `tsup.config.ts` o en `exports` que
  * reintroduzca esa duplicación se note aquí antes que en un renderer en blanco.
  */
-describe("identidad de los bloques a través del barrel", () => {
-  it("un bloque construido desde el barrel sigue siendo instanceof su clase, importada del mismo barrel", () => {
+describe("block identity through the barrel", () => {
+  it("a block built from the barrel is still instanceof its class, imported from the same barrel", () => {
     const heading = new Heading({ level: HeadingLevel.Two, id: "x", title: { en: "x", es: "x" } })
 
     expect(heading).toBeInstanceOf(Heading)

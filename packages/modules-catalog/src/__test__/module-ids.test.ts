@@ -194,12 +194,12 @@ const EXPECTED_MODULE_IDS: { section: string; id: string }[] = [
   { section: "word", id: "verb" },
 ]
 
-describe("el catálogo de módulos", () => {
-  it(`tiene las 17 secciones esperadas, en orden`, () => {
+describe("the modules catalog", () => {
+  it(`has the 17 expected sections, in order`, () => {
     expect(MODULES.map((section) => section.id)).toEqual(EXPECTED_SECTIONS)
   })
 
-  it(`tiene los 165 ids de módulo esperados`, () => {
+  it(`has the 165 expected module ids`, () => {
     const found = MODULES.flatMap((section) => {
       return section.options.map((module) => {
         return { section: section.id, id: module.id }

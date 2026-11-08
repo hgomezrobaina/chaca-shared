@@ -34,9 +34,9 @@ function dependencyNames(packageJsonPath: string): string[] {
   ]
 }
 
-describe("ningún paquete depende de un framework de UI", () => {
+describe("no package depends on a UI framework", () => {
   for (const name of packageNames()) {
-    it(`@chacajs/${name} no declara react, router, tailwind ni editor`, () => {
+    it(`@chacajs/${name} does not declare react, router, tailwind or an editor`, () => {
       const dependencies = dependencyNames(resolve(PACKAGES_DIR, name, "package.json"))
       const found = dependencies.filter((dependency) => FORBIDDEN.includes(dependency))
 
