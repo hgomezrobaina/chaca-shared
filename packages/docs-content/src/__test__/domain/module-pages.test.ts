@@ -51,13 +51,19 @@ describe("module pages", () => {
           return
         }
 
-        const next = blocks[index + 1]
-        const playground = blocks.slice(index + 1).find((b) => {
-          return b instanceof ApiPlayground
+        const playgroundIndex = blocks.findIndex((candidate, candidateIndex) => {
+          return candidateIndex > index && candidate instanceof ApiPlayground
+        })
+        const playground = blocks[playgroundIndex]
+        // Entre el encabezado y su ApiPlayground puede haber otros bloques además de la
+        // ParamsTable -distribution.ts, por ejemplo, mete un párrafo de intro- así que se busca
+        // en todo ese tramo, no solo en el bloque inmediatamente siguiente.
+        const hasParamsTable = blocks.slice(index + 1, playgroundIndex).some((candidate) => {
+          return candidate instanceof ParamsTable
         })
 
         expect(playground instanceof ApiPlayground && playground.bodyEnabled, page.url).toBe(
-          next instanceof ParamsTable,
+          hasParamsTable,
         )
       })
     }
