@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const BANNED: Param = {
   name: "banned",
@@ -10,5 +10,5 @@ export const BANNED: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.STRING, COMMON_TYPES.ARRAY_STRING],
+  types: [CommonType.String, CommonType.ArrayString],
 }

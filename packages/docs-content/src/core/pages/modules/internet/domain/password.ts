@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const PASSWORD_CODE = `
 modules.internet.password() // '89G1wJuBLbGziIs'
@@ -14,7 +14,7 @@ export const PASSWORD_PARAMS: Param[] = [
     description: [new Text({ es: "Longitud de la contraseña a generar", en: "Password length" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
     default: "15",
   },
   {
@@ -27,7 +27,7 @@ export const PASSWORD_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
   },
   {
     name: "prefix",
@@ -39,7 +39,7 @@ export const PASSWORD_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "''",
   },
   {
@@ -52,7 +52,7 @@ export const PASSWORD_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.REG_EXP],
+    types: [CommonType.RegExp],
     default: "/w/",
   },
 ]

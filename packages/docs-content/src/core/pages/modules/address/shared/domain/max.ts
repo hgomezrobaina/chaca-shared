@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const MAX = (def: number): Param => {
   return {
@@ -10,7 +10,7 @@ export const MAX = (def: number): Param => {
       }),
     ],
     params: [],
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
     required: false,
     default: `${def}`,
   }

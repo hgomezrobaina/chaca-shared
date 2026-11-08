@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineCode, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, Text } from "@chacajs/content-model"
 import { COMMON_PARAMS } from "./common-params"
 
 export function sqlParams(format: string) {
@@ -26,7 +26,7 @@ export function sqlParams(format: string) {
     params: [],
     required: false,
     default: "true",
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
   }
 
   const UNIQUES: Param = {
@@ -42,7 +42,7 @@ export function sqlParams(format: string) {
     default: "[]",
     params: [],
     required: false,
-    types: [COMMON_TYPES.ARRAY_STRING],
+    types: [CommonType.ArrayString],
   }
 
   const NULLS: Param = {
@@ -58,7 +58,7 @@ export function sqlParams(format: string) {
     default: "[]",
     params: [],
     required: false,
-    types: [COMMON_TYPES.ARRAY_STRING],
+    types: [CommonType.ArrayString],
   }
 
   const KEYS: Param = {
@@ -74,7 +74,7 @@ export function sqlParams(format: string) {
     default: "[]",
     params: [],
     required: false,
-    types: [COMMON_TYPES.ARRAY_STRING],
+    types: [CommonType.ArrayString],
   }
 
   const REFS: Param = {
@@ -94,7 +94,7 @@ export function sqlParams(format: string) {
         ],
         required: true,
         params: [],
-        types: [COMMON_TYPES.STRING],
+        types: [CommonType.String],
       },
       {
         name: "ref",
@@ -106,7 +106,7 @@ export function sqlParams(format: string) {
         ],
         params: [],
         required: true,
-        types: [COMMON_TYPES.STRING],
+        types: [CommonType.String],
       },
     ],
     required: false,

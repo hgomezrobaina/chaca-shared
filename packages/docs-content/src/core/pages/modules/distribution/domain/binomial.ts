@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const BINOMIAL_CODE = `
 modules.distribution.binomial() // 1
@@ -17,7 +17,7 @@ export const BINOMIAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "1",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "probability",
@@ -30,6 +30,6 @@ export const BINOMIAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "0.5",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 
 const params: Param[] = [
   {
@@ -20,7 +20,7 @@ const params: Param[] = [
         ],
         params: [],
         required: true,
-        types: [COMMON_TYPES.STRING],
+        types: [CommonType.String],
       },
       {
         name: "schema",
@@ -39,7 +39,7 @@ const params: Param[] = [
         ],
         params: [],
         required: true,
-        types: [COMMON_TYPES.NUMBER, "DatasetSchemaCountFunction"],
+        types: [CommonType.Number, "DatasetSchemaCountFunction"],
       },
     ],
     required: true,

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, PageLink, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, PageLink, Param, ParamsTable, Text } from "@chacajs/content-model"
 import { BODY as SCHEMA_OBJECT_BODY, SCHEMA_OBJECT } from "../schema-object"
 import { SCHEMA } from "../../concepts/concepts-section"
 
@@ -29,7 +29,7 @@ const params: Param[] = [
       new Text({ es: "Cantidad de documentos a generar", en: "Count of documents to generate" }),
     ],
     required: true,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
     params: [],
   },
 ]

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 
 const params: Param[] = [
   {
@@ -30,7 +30,7 @@ const params: Param[] = [
         params: [],
         default: "false",
         required: false,
-        types: [COMMON_TYPES.BOOLEAN],
+        types: [CommonType.Boolean],
       },
     ],
     required: false,

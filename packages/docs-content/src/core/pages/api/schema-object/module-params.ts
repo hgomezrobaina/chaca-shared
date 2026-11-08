@@ -1,11 +1,4 @@
-import {
-  COMMON_TYPES,
-  InlineCode,
-  PageLink,
-  Param,
-  ParamsTable,
-  Text,
-} from "@chacajs/content-model"
+import { CommonType, InlineCode, PageLink, Param, ParamsTable, Text } from "@chacajs/content-model"
 import { API_ID } from "../../modules/overview"
 import { OVERVIEW } from "../../modules/modules-section"
 import { API_PARAMS } from "../../../../constants/api-params"
@@ -36,7 +29,7 @@ const params: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   ...COMMON_PARAMS,
   IS_KEY_PARAM,

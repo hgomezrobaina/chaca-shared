@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const COMMON_PARAMS: Param[] = [
   {
@@ -6,13 +6,13 @@ export const COMMON_PARAMS: Param[] = [
     description: [new Text({ es: "Ancho de la imagen en píxeles", en: "Image width in pixels" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "height",
     description: [new Text({ es: "Altura de la imagen en píxeles", en: "Image height in pixels" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

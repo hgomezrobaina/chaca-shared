@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 import { API_PARAMS } from "../../../../constants/api-params"
 
 const { TYPE, COMMON_PARAMS } = API_PARAMS
@@ -37,7 +37,7 @@ const params: Param[] = [
         params: [],
         required: false,
         default: "0",
-        types: [COMMON_TYPES.NUMBER],
+        types: [CommonType.Number],
       },
       {
         name: "max",
@@ -49,12 +49,12 @@ const params: Param[] = [
         ],
         params: [],
         required: false,
-        types: [COMMON_TYPES.NUMBER],
+        types: [CommonType.Number],
         default: "values.length",
       },
     ],
     required: true,
-    types: [COMMON_TYPES.NUMBER, "{ min: number, max: number }"],
+    types: [CommonType.Number, "{ min: number, max: number }"],
   },
   ...COMMON_PARAMS,
 ]

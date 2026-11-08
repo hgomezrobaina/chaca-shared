@@ -1,5 +1,5 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { COMMON_TYPES } from "@chacajs/content-model"
+import { CommonType } from "@chacajs/content-model"
 import { CSV_PARAMS } from "@chacajs/param-definitions"
 
 const {
@@ -24,7 +24,7 @@ export const CSV_PARAMS_BLOCK = CliParamsBuilder.build([
     params: [],
     required: false,
     default: "false",
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
   },
   {
     name: "trimHeaders",
@@ -32,6 +32,6 @@ export const CSV_PARAMS_BLOCK = CliParamsBuilder.build([
     params: [],
     required: false,
     default: "false",
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
   },
 ])

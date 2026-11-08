@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const LOG_NORMAL_CODE = `
 modules.distribution.logNormal() // 1.284
@@ -17,7 +17,7 @@ export const LOG_NORMAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "0",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "standardDeviation",
@@ -30,6 +30,6 @@ export const LOG_NORMAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "1",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

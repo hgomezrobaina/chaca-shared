@@ -6,7 +6,7 @@ export type { Languages, TranslationConfig, Translation, TranslationInput } from
 
 // Parámetros y tipos comunes de contenido
 export type { Param } from "./param"
-export { COMMON_TYPES } from "./common-types"
+export { CommonType } from "./common-types"
 
 // Enlaces del proyecto
 export { CHACA_LINKS } from "./links"

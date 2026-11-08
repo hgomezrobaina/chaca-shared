@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineNode, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineNode, Param, Text } from "@chacajs/content-model"
 import { COMMON_PARAMS } from "./common-params"
 
 const { ZIP_PARAM, EXT } = COMMON_PARAMS
@@ -7,7 +7,7 @@ const EXPAND_NESTED_OBJECTS: Param = {
   name: "expandNestedObjects",
   required: false,
   default: "true",
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
   description: [
     new Text({
       es: "Las propiedades de los objetos anidados deben ser convertidos en columnas CSV",
@@ -27,7 +27,7 @@ const UNWIND_ARRAYS: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
   default: "false",
 }
 
@@ -41,14 +41,14 @@ const SORT_HEADER: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
   default: "false",
 }
 
 const EXPAND_ARRAY_OBJECTS: Param = {
   name: "expandArrayObjects",
   default: "false",
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
   params: [],
   description: [
     new Text({
@@ -84,7 +84,7 @@ const EXCLUDE_KEYS: Param = {
   params: [],
   required: false,
   default: "[]",
-  types: [COMMON_TYPES.ARRAY_STRING],
+  types: [CommonType.ArrayString],
 }
 
 const TRIM: Param = {
@@ -100,7 +100,7 @@ const TRIM: Param = {
     {
       description: TRIM_FIELDS_DESC,
       name: "field",
-      types: [COMMON_TYPES.BOOLEAN],
+      types: [CommonType.Boolean],
       default: "false",
       params: [],
       required: false,
@@ -108,7 +108,7 @@ const TRIM: Param = {
     {
       description: TRIM_HEADERS_DESC,
       name: "header",
-      types: [COMMON_TYPES.BOOLEAN],
+      types: [CommonType.Boolean],
       default: "false",
       params: [],
       required: false,
@@ -138,7 +138,7 @@ const DELIMITERS: Param = {
       params: [],
       required: false,
       default: "','",
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
     {
       name: "eol",
@@ -151,7 +151,7 @@ const DELIMITERS: Param = {
       params: [],
       required: false,
       default: "\\n",
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
     {
       name: "wrap",
@@ -164,7 +164,7 @@ const DELIMITERS: Param = {
       params: [],
       required: false,
       default: '"',
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
   ],
   required: false,
@@ -197,7 +197,7 @@ const KEYS: Param = {
       description: [new Text({ es: "Ruta del campo", en: "Field route" })],
       params: [],
       required: true,
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
     {
       name: "title",
@@ -209,7 +209,7 @@ const KEYS: Param = {
       ],
       params: [],
       required: true,
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
   ],
   required: false,

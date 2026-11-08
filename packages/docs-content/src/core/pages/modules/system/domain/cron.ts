@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const CRON_CODE = `
 modules.system.cron() // '45 23 * * 6'
@@ -19,7 +19,7 @@ export const CRON_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
     default: "false",
   },
   {
@@ -32,7 +32,7 @@ export const CRON_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
     default: "false",
   },
 ]

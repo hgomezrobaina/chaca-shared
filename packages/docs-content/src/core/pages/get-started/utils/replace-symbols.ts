@@ -1,6 +1,6 @@
 import {
   BulletList,
-  COMMON_TYPES,
+  CommonType,
   Heading,
   HeadingLevel,
   InlineCode,
@@ -32,7 +32,7 @@ const params: Param[] = [
     description: [new Text({ es: "Cadena de texto a tranformar", en: "String to transform" })],
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "props",
@@ -55,7 +55,7 @@ const params: Param[] = [
         params: [],
         required: false,
         default: "[]",
-        types: [COMMON_TYPES.ARRAY_STRING],
+        types: [CommonType.ArrayString],
       },
       {
         name: "symbols",

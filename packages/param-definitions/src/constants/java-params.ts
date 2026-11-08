@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { COMMON_PARAMS } from "./common-params"
 
 const { DECLARATION_ONLY, ZIP_PARAM, SKIP_INVALID, INDENT, EXT } = COMMON_PARAMS
@@ -19,7 +19,7 @@ const PACKAGE: Param = {
   params: [],
   required: false,
   default: "chaca.data",
-  types: [COMMON_TYPES.STRING],
+  types: [CommonType.String],
 }
 
 export const JAVA_PARAMS = {

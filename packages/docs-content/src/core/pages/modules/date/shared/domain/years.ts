@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const YEARS: Param = {
   name: "years",
@@ -10,5 +10,5 @@ export const YEARS: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.NUMBER],
+  types: [CommonType.Number],
 }

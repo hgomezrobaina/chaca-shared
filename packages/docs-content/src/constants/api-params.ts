@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineCode, PageLink, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, PageLink, Param, Text } from "@chacajs/content-model"
 import { NULL_FIELDS, ARRAY_FIELDS } from "../core/pages/concepts/schema-field"
 import { EXPORT_FORMATS } from "./export-formats"
 import { SCHEMA, SCHEMA_FIELD } from "../core/pages/concepts/concepts-section"
@@ -12,7 +12,7 @@ const COUNT_PARAM: Param = {
   ],
   params: [],
   required: true,
-  types: [COMMON_TYPES.NUMBER],
+  types: [CommonType.Number],
 }
 
 const FILENAME_PARAM: Param = {
@@ -20,7 +20,7 @@ const FILENAME_PARAM: Param = {
   description: [new Text({ es: "Nombre del archivo a generar", en: "Name of the generated file" })],
   params: [],
   required: true,
-  types: [COMMON_TYPES.STRING],
+  types: [CommonType.String],
 }
 
 const FORMAT_PARAM: Param = {
@@ -66,7 +66,7 @@ const COMMON_PARAMS_LIST: Param[] = [
           }),
         ],
         params: [],
-        types: [COMMON_TYPES.NUMBER],
+        types: [CommonType.Number],
         required: false,
         default: "0",
       },
@@ -79,13 +79,13 @@ const COMMON_PARAMS_LIST: Param[] = [
           }),
         ],
         params: [],
-        types: [COMMON_TYPES.NUMBER],
+        types: [CommonType.Number],
         required: false,
         default: "10",
       },
     ],
     required: false,
-    types: [COMMON_TYPES.NUMBER, "{ min: number, max: number }", COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Number, "{ min: number, max: number }", CommonType.Boolean],
   },
   {
     name: "possibleNull",
@@ -107,7 +107,7 @@ const COMMON_PARAMS_LIST: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.BOOLEAN, COMMON_TYPES.NUMBER],
+    types: [CommonType.Boolean, CommonType.Number],
   },
 ]
 
@@ -120,7 +120,7 @@ const IS_KEY_PARAM: Param = {
     new PageLink({ target: () => SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
   ],
   params: [],
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
   required: false,
   default: "false",
 }

@@ -1,5 +1,5 @@
 import {
-  COMMON_TYPES,
+  CommonType,
   Literal,
   Localized,
   PageLink,
@@ -26,7 +26,7 @@ const params: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "module",
@@ -56,7 +56,7 @@ const params: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
 ]
 

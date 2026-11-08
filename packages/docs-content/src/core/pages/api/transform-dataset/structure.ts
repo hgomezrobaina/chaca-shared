@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 
 const params: Param[] = [
   {
@@ -6,14 +6,14 @@ const params: Param[] = [
     description: [new Text({ es: "Nombre del archivo", en: "File name" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "code",
     description: [new Text({ es: "Código generado", en: "Generated code" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
 ]
 

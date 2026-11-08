@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const NORMAL_CODE = `
 modules.distribution.normal() // -0.3451
@@ -12,7 +12,7 @@ export const NORMAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "0",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "standardDeviation",
@@ -25,6 +25,6 @@ export const NORMAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "1",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Heading, HeadingLevel, Paragraph, Param, Text } from "@chacajs/content-model"
+import { CommonType, Heading, HeadingLevel, Paragraph, Param, Text } from "@chacajs/content-model"
 import { UtilMethodBuilder } from "./util-method-builder"
 
 export const SUM_DATE_RANGE = new Heading({
@@ -14,7 +14,7 @@ const params: Param[] = [
     description: [new Text({ es: "Fecha de referencia", en: "Reference date" })],
     params: [],
     required: true,
-    types: [COMMON_TYPES.DATE],
+    types: [CommonType.Date],
   },
   {
     name: "range",
@@ -28,7 +28,7 @@ const params: Param[] = [
     description: [new Text({ es: "Cantidad de tiempo a añadir", en: "Amount of time to add" })],
     params: [],
     required: true,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]
 

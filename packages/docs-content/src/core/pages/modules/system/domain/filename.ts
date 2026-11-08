@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const FILENAME_CODE = `
 modules.system.filename() // 'academy.png'
@@ -11,6 +11,6 @@ export const FILENAME_PARAMS: Param[] = [
     description: [new Text({ es: "Extensión del archivo", en: "File extension" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
 ]

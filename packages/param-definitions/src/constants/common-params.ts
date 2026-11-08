@@ -1,5 +1,5 @@
 import {
-  COMMON_TYPES,
+  CommonType,
   InlineCode,
   PageLink,
   Param,
@@ -25,7 +25,7 @@ const ZIP_PARAM: Param = {
     new Text({ es: "", en: " property" }),
   ],
   params: [],
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
   default: "false",
 }
 
@@ -40,7 +40,7 @@ const INDENT: Param = {
   ],
   default: "3",
   params: [],
-  types: [COMMON_TYPES.NUMBER],
+  types: [CommonType.Number],
 }
 
 const SEPARATE: Param = {
@@ -58,7 +58,7 @@ const SEPARATE: Param = {
   params: [],
   required: false,
   default: "false",
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
 }
 
 const DECLARATION_ONLY: (d: TranslationConfig<string>) => Param = (
@@ -70,7 +70,7 @@ const DECLARATION_ONLY: (d: TranslationConfig<string>) => Param = (
     params: [],
     required: false,
     default: "false",
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
   }
 }
 
@@ -87,7 +87,7 @@ const SKIP_INVALID: Param = {
   params: [],
   required: false,
   default: "false",
-  types: [COMMON_TYPES.BOOLEAN],
+  types: [CommonType.Boolean],
 }
 
 function EXT(ext: string): Param {

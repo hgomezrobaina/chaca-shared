@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const USERNAME_CODE = `
 modules.internet.username() // 'juan527134'
@@ -11,13 +11,13 @@ export const USERNAME_PARAMS: Param[] = [
     description: [new Text({ es: "Nombre del usuario", en: "User first name" })],
     required: false,
     params: [],
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "lastName",
     description: [new Text({ es: "Apellido del usuario", en: "User last name" })],
     required: false,
     params: [],
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
 ]

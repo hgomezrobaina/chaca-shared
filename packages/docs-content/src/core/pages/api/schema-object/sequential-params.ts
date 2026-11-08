@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 import { API_PARAMS } from "../../../../constants/api-params"
 
 const { TYPE } = API_PARAMS
@@ -24,7 +24,7 @@ const params: Param[] = [
           }),
         ],
         params: [],
-        types: [COMMON_TYPES.BOOLEAN],
+        types: [CommonType.Boolean],
         default: "false",
       },
     ],

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const VIN_CODE = `
 modules.vehicle.vin() // '1HGBH41JXMN109186'
@@ -16,6 +16,6 @@ export const VIN_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

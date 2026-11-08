@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const PRECISION: Param = {
   name: "precision",
@@ -10,6 +10,6 @@ export const PRECISION: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.NUMBER],
+  types: [CommonType.Number],
   default: "4",
 }

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const AMOUNT_CODE = `
 modules.finance.amount()// '$6170.87'
@@ -17,7 +17,7 @@ export const AMOUNT_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "max",
@@ -29,7 +29,7 @@ export const AMOUNT_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "precision",
@@ -41,7 +41,7 @@ export const AMOUNT_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "symbol",
@@ -53,7 +53,7 @@ export const AMOUNT_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "$",
   },
 ]

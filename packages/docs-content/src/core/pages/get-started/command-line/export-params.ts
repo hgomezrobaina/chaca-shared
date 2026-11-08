@@ -1,4 +1,4 @@
-import { Bold, COMMON_TYPES, PageLink, Param, Text } from "@chacajs/content-model"
+import { Bold, CommonType, PageLink, Param, Text } from "@chacajs/content-model"
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
 import { DATASET } from "../../concepts/concepts-section"
 
@@ -13,7 +13,7 @@ export const COMMAND_EXPORT_PARAMS: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     alias: "c",
   },
   {
@@ -23,7 +23,7 @@ export const COMMAND_EXPORT_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "'data'",
     alias: "n",
   },
@@ -37,7 +37,7 @@ export const COMMAND_EXPORT_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "''",
     alias: "o",
   },
@@ -63,7 +63,7 @@ export const COMMAND_EXPORT_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "50",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]
 

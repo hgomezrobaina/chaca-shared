@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
 
 const params: Param[] = [
   {
@@ -14,7 +14,7 @@ const params: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "config",

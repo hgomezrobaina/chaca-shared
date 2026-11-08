@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const EXPONENTIAL_CODE = `
 modules.distribution.exponential() // 0.891
@@ -17,6 +17,6 @@ export const EXPONENTIAL_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "1",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

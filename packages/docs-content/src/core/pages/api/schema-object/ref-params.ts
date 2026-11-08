@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
 import { FIELD_PARAM_DESCRIPTION, UNIQUE_PARAM_DESCRIPTION } from "../../../../constants/ref-params"
 import { API_PARAMS } from "../../../../constants/api-params"
 
@@ -10,14 +10,14 @@ const params: Param[] = [
     description: FIELD_PARAM_DESCRIPTION,
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "unique",
     default: "false",
     description: UNIQUE_PARAM_DESCRIPTION,
     params: [],
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
     required: false,
   },
   {
@@ -33,7 +33,7 @@ const params: Param[] = [
     params: [],
     required: false,
     default: "false",
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
   },
   ...COMMON_PARAMS,
 ]

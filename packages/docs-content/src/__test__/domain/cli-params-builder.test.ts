@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param } from "@chacajs/content-model"
+import { CommonType, Param } from "@chacajs/content-model"
 import { describe, expect, it } from "vitest"
 import { CliParamsBuilder } from "../../helpers/cli-params-builder"
 
@@ -9,7 +9,7 @@ function buildParam(name: string, alias?: string): Param {
     description: [],
     required: false,
     params: [],
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   }
 }
 

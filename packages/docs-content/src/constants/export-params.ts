@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { EXPORT_FORMATS } from "./export-formats"
 
 export const DUMP_CONFIG_PARAM: Param = {
@@ -15,7 +15,7 @@ export const DUMP_CONFIG_PARAM: Param = {
       ],
       params: [],
       required: true,
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
     {
       name: "format",
@@ -47,14 +47,14 @@ export const FILE_CONFIG_PARAM: Param = {
       ],
       params: [],
       required: true,
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
     {
       name: "location",
       params: [],
       required: true,
       description: [new Text({ es: "Carpeta de destino", en: "Destination folder" })],
-      types: [COMMON_TYPES.STRING],
+      types: [CommonType.String],
     },
     {
       name: "format",

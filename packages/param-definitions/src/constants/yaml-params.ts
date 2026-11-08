@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineCode, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, Text } from "@chacajs/content-model"
 import { COMMON_PARAMS } from "./common-params"
 
 const { EXT, ZIP_PARAM, SEPARATE, INDENT } = COMMON_PARAMS
@@ -12,7 +12,7 @@ const LINE_WIDTH: Param = {
     }),
   ],
   params: [],
-  types: [COMMON_TYPES.NUMBER],
+  types: [CommonType.Number],
   default: "80",
   required: false,
 }
@@ -30,7 +30,7 @@ const SORT_KEYS: Param = {
   params: [],
   required: false,
   default: "false",
-  types: ["(a, b) => number", COMMON_TYPES.BOOLEAN],
+  types: ["(a, b) => number", CommonType.Boolean],
 }
 
 export const YAML_PARAMS = { LINE_WIDTH, SORT_KEYS, EXT: EXT("yaml"), ZIP_PARAM, SEPARATE, INDENT }

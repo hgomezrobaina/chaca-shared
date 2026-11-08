@@ -1,4 +1,4 @@
-import { COMMON_TYPES, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
 import { FIELD_PARAM_DESCRIPTION, UNIQUE_PARAM_DESCRIPTION } from "../../../../constants/ref-params"
 
 const where = "RefFieldWhere = (props: RefFieldWhereProps) => boolean | Promise<boolean>"
@@ -9,7 +9,7 @@ const params: Param[] = [
     description: FIELD_PARAM_DESCRIPTION,
     params: [],
     required: true,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "config",
@@ -25,7 +25,7 @@ const params: Param[] = [
         description: UNIQUE_PARAM_DESCRIPTION,
         required: false,
         params: [],
-        types: [COMMON_TYPES.BOOLEAN],
+        types: [CommonType.Boolean],
         default: "false",
       },
       {

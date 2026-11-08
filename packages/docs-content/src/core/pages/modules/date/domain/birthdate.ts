@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { REF_DATE } from "../shared/domain/ref-date"
 
 export const BIRTHDATE_CODE = `
@@ -19,7 +19,7 @@ export const BIRTHDATE_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "max",
@@ -31,7 +31,7 @@ export const BIRTHDATE_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "mode",

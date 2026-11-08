@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const EMAIL_CODE = `
 modules.internet.email() // 'juan527120@gmail.com'
@@ -16,7 +16,7 @@ export const EMAIL_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "lastName",
@@ -28,13 +28,13 @@ export const EMAIL_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
   {
     name: "provider",
     description: [new Text({ es: "Proveedor del email", en: "Email provider" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
 ]

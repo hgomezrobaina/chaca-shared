@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Heading, HeadingLevel, Paragraph, Param, Text } from "@chacajs/content-model"
+import { CommonType, Heading, HeadingLevel, Paragraph, Param, Text } from "@chacajs/content-model"
 import { UtilMethodBuilder } from "./util-method-builder"
 
 export const MULTIPLE = new Heading({
@@ -34,7 +34,7 @@ const params: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]
 

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { BANNED } from "../shared/domain/banned"
 import { PREFIX } from "../shared/domain/prefix"
 import { LENGTH } from "../shared/domain/length"
@@ -21,7 +21,7 @@ export const NUMERIC_PARAMS: Param[] = [
         en: "The string may have 1 or more zeros at the beginning",
       }),
     ],
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
     params: [],
     required: false,
   },

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { MIN } from "../shared/domain/min"
 import { MAX } from "../shared/domain/max"
 import { PRECISION } from "../shared/domain/precision"
@@ -9,14 +9,14 @@ export const MATRIX_PARAMS: Param[] = [
     params: [],
     description: [new Text({ es: "Cantidad de filas para la matriz", en: "Rows count" })],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "y_size",
     params: [],
     description: [new Text({ es: "Cantidad de columnas de la matriz", en: "Columns count" })],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   MIN,
   MAX,

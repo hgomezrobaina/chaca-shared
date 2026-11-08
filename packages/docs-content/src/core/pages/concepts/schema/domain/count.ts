@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const COUNT_PARAM: Param = {
   name: "count",
@@ -7,5 +7,5 @@ export const COUNT_PARAM: Param = {
   ],
   params: [],
   required: true,
-  types: [COMMON_TYPES.NUMBER],
+  types: [CommonType.Number],
 }

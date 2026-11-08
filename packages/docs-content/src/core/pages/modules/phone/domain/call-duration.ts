@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const CALL_DURATION_CODE = `
 modules.phone.callDuration({ min: 10, max: 30 }) // '27:30'
@@ -16,7 +16,7 @@ export const CALL_DURATION_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "max",
@@ -28,6 +28,6 @@ export const CALL_DURATION_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

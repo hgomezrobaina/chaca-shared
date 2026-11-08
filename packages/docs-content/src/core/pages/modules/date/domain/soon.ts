@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { REF_DATE } from "../shared/domain/ref-date"
 
 export const SOON_PARAMS: Param[] = [
@@ -12,7 +12,7 @@ export const SOON_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   REF_DATE,
 ]

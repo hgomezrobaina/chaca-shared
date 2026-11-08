@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export function INCLUDE_ALPHA(def: string): Param {
   return {
@@ -11,7 +11,7 @@ export function INCLUDE_ALPHA(def: string): Param {
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.BOOLEAN],
+    types: [CommonType.Boolean],
     default: def,
   }
 }

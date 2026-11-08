@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const NANOID_CODE = `
 modules.id.nanoid() // 'ptL0KpX_yRMI98JFr6B3n'
@@ -12,6 +12,6 @@ export const NANOID_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "20",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

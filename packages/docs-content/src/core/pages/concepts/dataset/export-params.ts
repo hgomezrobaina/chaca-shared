@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 
 const params: Param[] = [
   {
@@ -17,7 +17,7 @@ const params: Param[] = [
         ],
         params: [],
         required: true,
-        types: [COMMON_TYPES.STRING],
+        types: [CommonType.String],
       },
       {
         name: "format",
@@ -38,7 +38,7 @@ const params: Param[] = [
         ],
         params: [],
         required: true,
-        types: [COMMON_TYPES.STRING],
+        types: [CommonType.String],
       },
       {
         name: "verbose",
@@ -51,7 +51,7 @@ const params: Param[] = [
             en: "Show dataset creation progress in console",
           }),
         ],
-        types: [COMMON_TYPES.BOOLEAN],
+        types: [CommonType.Boolean],
       },
     ],
     required: true,

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const GEOMETRIC_CODE = `
 modules.distribution.geometric() // 2
@@ -17,6 +17,6 @@ export const GEOMETRIC_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "0.5",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

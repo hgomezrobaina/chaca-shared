@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const UNIFORM_CODE = `
 modules.distribution.uniform() // 0.6137
@@ -17,7 +17,7 @@ export const UNIFORM_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "0",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "max",
@@ -30,6 +30,6 @@ export const UNIFORM_PARAMS: Param[] = [
     params: [],
     required: false,
     default: "1",
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

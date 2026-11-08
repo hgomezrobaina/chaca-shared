@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const PARAGRAPHS_CODE = `
 modules.lorem.paragraphs()
@@ -10,7 +10,7 @@ export const PARAGRAPHS_PARAMS: Param[] = [
     description: [new Text({ es: "Cantidad de párrafos a generar", en: "Paragraphs count" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
     default: "3",
   },
   {
@@ -18,7 +18,7 @@ export const PARAGRAPHS_PARAMS: Param[] = [
     description: [new Text({ es: "Separador entre párrafos", en: "Separator between paragraphs" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "/n",
   },
   {
@@ -31,7 +31,7 @@ export const PARAGRAPHS_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
   {
     name: "maxSentences",
@@ -43,6 +43,6 @@ export const PARAGRAPHS_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]

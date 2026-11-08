@@ -1,5 +1,5 @@
 import {
-  COMMON_TYPES,
+  CommonType,
   Danger,
   Heading,
   HeadingLevel,
@@ -41,7 +41,7 @@ const params: Param[] = [
     ],
     params: [],
     required: true,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
   },
 ]
 

@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { FORMAT } from "../shared/domain/format"
 import { INCLUDE_ALPHA } from "../shared/domain/include-alpha"
 
@@ -27,7 +27,7 @@ export const RGB_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "'#'",
   },
   INCLUDE_ALPHA("false"),

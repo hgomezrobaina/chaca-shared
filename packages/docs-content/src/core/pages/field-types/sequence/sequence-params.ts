@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
 
 const params: Param[] = [
   {
@@ -17,7 +17,7 @@ const params: Param[] = [
         ],
         params: [],
         required: false,
-        types: [COMMON_TYPES.NUMBER],
+        types: [CommonType.Number],
         default: "1",
       },
       {
@@ -30,7 +30,7 @@ const params: Param[] = [
         ],
         params: [],
         required: false,
-        types: [COMMON_TYPES.NUMBER],
+        types: [CommonType.Number],
         default: "1",
       },
     ],

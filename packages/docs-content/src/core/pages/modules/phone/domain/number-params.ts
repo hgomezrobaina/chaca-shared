@@ -1,4 +1,4 @@
-import { COMMON_TYPES, PageLink, Param, Text } from "@chacajs/content-model"
+import { CommonType, PageLink, Param, Text } from "@chacajs/content-model"
 import { REPLACE_SYMBOLS } from "../../../get-started/utils/replace-symbols"
 import { UTILS } from "../../../get-started/utils"
 
@@ -19,6 +19,6 @@ export const NUMBER_PARAMS: Param[] = [
     ],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
   },
 ]

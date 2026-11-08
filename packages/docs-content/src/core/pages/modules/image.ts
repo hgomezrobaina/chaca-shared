@@ -1,11 +1,4 @@
-import {
-  COMMON_TYPES,
-  DocContent,
-  Heading,
-  HeadingLevel,
-  Param,
-  Text,
-} from "@chacajs/content-model"
+import { CommonType, DocContent, Heading, HeadingLevel, Param, Text } from "@chacajs/content-model"
 import { TryResult } from "../../content/try-result"
 import { COMMON_PARAMS } from "./image/domain/params"
 import { ModulePage } from "./module-page"
@@ -64,7 +57,7 @@ const CATEGORY_PARAM: Param = {
   description: [new Text({ es: "Categoría de la imagen", en: "Image category" })],
   params: [],
   required: false,
-  types: [COMMON_TYPES.STRING],
+  types: [CommonType.String],
 }
 
 export class ImagePage extends ModulePage {

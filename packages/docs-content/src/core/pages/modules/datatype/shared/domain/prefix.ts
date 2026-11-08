@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const PREFIX: Param = {
   name: "prefix",
@@ -10,5 +10,5 @@ export const PREFIX: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.STRING],
+  types: [CommonType.String],
 }

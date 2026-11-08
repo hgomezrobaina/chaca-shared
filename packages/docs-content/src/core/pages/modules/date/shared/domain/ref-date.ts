@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 
 export const REF_DATE: Param = {
   name: "refDate",
@@ -10,6 +10,6 @@ export const REF_DATE: Param = {
   ],
   params: [],
   required: false,
-  types: [COMMON_TYPES.DATE],
+  types: [CommonType.Date],
   default: "new Date()",
 }

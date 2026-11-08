@@ -1,4 +1,4 @@
-import { COMMON_TYPES, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "@chacajs/content-model"
 import { WORDS_MAX } from "../shared/domain/words-max"
 import { WORDS_MIN } from "../shared/domain/words-min"
 
@@ -12,7 +12,7 @@ export const SENTENCES_PARAMS: Param[] = [
     description: [new Text({ es: "Cantidad de oraciones a generar", en: "Sentences count" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.NUMBER],
+    types: [CommonType.Number],
     default: "3",
   },
   {
@@ -20,7 +20,7 @@ export const SENTENCES_PARAMS: Param[] = [
     description: [new Text({ es: "Separador entre oraciones", en: "Sentences separator" })],
     params: [],
     required: false,
-    types: [COMMON_TYPES.STRING],
+    types: [CommonType.String],
     default: "/n",
   },
   WORDS_MAX,
