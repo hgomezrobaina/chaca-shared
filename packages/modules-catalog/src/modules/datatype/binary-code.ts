@@ -21,11 +21,23 @@ export class BinaryCode extends Module {
           },
           config: { type: ArgumentType.Number },
         }),
+        new ModuleArgument({
+          name: "prefix",
+          label: { en: "prefix", es: "prefijo" },
+          description: {
+            en: "String that appears at the beginning of the generated value",
+            es: "Cadena de texto que aparece al principio del valor generado",
+          },
+          config: { type: ArgumentType.Text },
+        }),
       ],
     })
   }
 
   generate(args: ModuleArguments): ModuleValue {
-    return modules.datatype.binaryCode({ length: args.number("length") })
+    return modules.datatype.binaryCode({
+      length: args.number("length"),
+      prefix: args.text("prefix"),
+    })
   }
 }

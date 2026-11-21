@@ -16,7 +16,7 @@ export class Hwb extends Module {
           name: "format",
           label: { en: "format", es: "formato" },
           description: { en: "Format of the color to generate", es: "Formato del color a generar" },
-          config: { type: ArgumentType.Select, values: ["binary", "css"] },
+          config: { type: ArgumentType.Select, values: ["binary", "css"], default: "'css'" },
         }),
       ],
     })

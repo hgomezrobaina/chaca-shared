@@ -32,7 +32,7 @@ function sampleValue(config: ArgumentConfig): string | number | boolean | Date {
   return config.integer === true ? Math.round(value) : value
 }
 
-describe("generate() of the 165 modules", () => {
+describe("generate() of the 166 modules", () => {
   for (const section of MODULES) {
     for (const module of section.options) {
       it(`${section.id}.${module.id} generates a value without throwing`, () => {

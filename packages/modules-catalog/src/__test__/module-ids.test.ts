@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { MODULES } from "../index"
 
 /**
- * Los 165 ids de módulo son API pública: aparecen en las urls de la API REST y en el
+ * Los 166 ids de módulo son API pública: aparecen en las urls de la API REST y en el
  * estado del playground. Esta lista está congelada — si un módulo cambia de id, se añade o se
  * borra, esta prueba falla antes que cualquier otra cosa.
  */
@@ -122,6 +122,7 @@ const EXPECTED_MODULE_IDS: { section: string; id: string }[] = [
   { section: "image", id: "food" },
   { section: "image", id: "health" },
   { section: "image", id: "history" },
+  { section: "image", id: "house" },
   { section: "image", id: "nature" },
   { section: "image", id: "people" },
   { section: "image", id: "spiritual" },
@@ -199,7 +200,7 @@ describe("the modules catalog", () => {
     expect(MODULES.map((section) => section.id)).toEqual(EXPECTED_SECTIONS)
   })
 
-  it(`has the 165 expected module ids`, () => {
+  it(`has the 166 expected module ids`, () => {
     const found = MODULES.flatMap((section) => {
       return section.options.map((module) => {
         return { section: section.id, id: module.id }

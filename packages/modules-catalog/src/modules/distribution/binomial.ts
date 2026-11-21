@@ -19,7 +19,7 @@ export class Binomial extends Module {
             en: "Number of trials. Must be a non-negative integer",
             es: "Número de intentos. Debe ser un entero no negativo",
           },
-          config: { type: ArgumentType.Number, min: 0, integer: true },
+          config: { type: ArgumentType.Number, min: 0, integer: true, default: "1" },
         }),
         new ModuleArgument({
           name: "probability",
@@ -28,7 +28,7 @@ export class Binomial extends Module {
             en: "Probability of success on each trial. Must be between 0 and 1",
             es: "Probabilidad de éxito de cada intento. Debe estar entre 0 y 1",
           },
-          config: { type: ArgumentType.Number, min: 0, max: 1 },
+          config: { type: ArgumentType.Number, min: 0, max: 1, default: "0.5" },
         }),
       ],
     })

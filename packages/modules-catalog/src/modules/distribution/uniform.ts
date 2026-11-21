@@ -19,7 +19,7 @@ export class Uniform extends Module {
             en: "Lower bound the value to generate can take",
             es: "Límite inferior que puede tomar el valor a generar",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "0" },
         }),
         new ModuleArgument({
           name: "max",
@@ -28,7 +28,7 @@ export class Uniform extends Module {
             en: "Upper bound the value to generate can take",
             es: "Límite superior que puede tomar el valor a generar",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "1" },
         }),
       ],
     })

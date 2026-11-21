@@ -19,7 +19,7 @@ export class Cron extends Module {
             en: "Include a year in the generated expression",
             es: "Incluir un año en la expresión generada",
           },
-          config: { type: ArgumentType.Boolean },
+          config: { type: ArgumentType.Boolean, default: "false" },
         }),
         new ModuleArgument({
           name: "includeNonStandard",
@@ -28,7 +28,7 @@ export class Cron extends Module {
             en: "Adds @yearly, @monthly, @daily and other tags to the generated expression",
             es: "Añade @yearly, @monthly, @daily y otras etiquetas en la expresión generada",
           },
-          config: { type: ArgumentType.Boolean },
+          config: { type: ArgumentType.Boolean, default: "false" },
         }),
       ],
     })

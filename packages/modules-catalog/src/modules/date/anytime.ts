@@ -19,7 +19,7 @@ export class Anytime extends Module {
             en: "Date used as the reference point for the defined range",
             es: "Fecha que se usa como punto de referencia para el rango definido",
           },
-          config: { type: ArgumentType.Date },
+          config: { type: ArgumentType.Date, default: "new Date()" },
         }),
       ],
     })

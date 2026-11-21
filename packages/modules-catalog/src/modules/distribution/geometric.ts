@@ -19,7 +19,7 @@ export class Geometric extends Module {
             en: "Probability of success on each trial. Must be greater than 0 and at most 1",
             es: "Probabilidad de éxito de cada intento. Debe ser mayor que 0 y como máximo 1",
           },
-          config: { type: ArgumentType.Number, min: 0, max: 1, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, max: 1, exclusiveMin: true, default: "0.5" },
         }),
       ],
     })

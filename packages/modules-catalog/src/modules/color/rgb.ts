@@ -16,7 +16,7 @@ export class Rgb extends Module {
           name: "format",
           label: { en: "format", es: "formato" },
           description: { en: "Format of the color to generate", es: "Formato del color a generar" },
-          config: { type: ArgumentType.Select, values: ["binary", "css"] },
+          config: { type: ArgumentType.Select, values: ["binary", "css", "hex"], default: "'hex'" },
         }),
         new ModuleArgument({
           name: "includeAlpha",
@@ -25,7 +25,7 @@ export class Rgb extends Module {
             en: "Adds an alpha value to the generated color",
             es: "Añade un valor alpha al color generado",
           },
-          config: { type: ArgumentType.Boolean },
+          config: { type: ArgumentType.Boolean, default: "false" },
         }),
         new ModuleArgument({
           name: "casing",
@@ -34,7 +34,11 @@ export class Rgb extends Module {
             en: "Letter case for the generated color. Only applies when the format is 'hex'",
             es: "Tamaño de letra para el color generado. Solo es aplicable cuando el formato tiene valor 'hex'",
           },
-          config: { type: ArgumentType.Select, values: ["lower", "mixed", "upper"] },
+          config: {
+            type: ArgumentType.Select,
+            values: ["lower", "mixed", "upper"],
+            default: "'mixed'",
+          },
         }),
         new ModuleArgument({
           name: "prefix",
@@ -43,7 +47,7 @@ export class Rgb extends Module {
             en: "String that appears at the start of the generated color",
             es: "Cadena de texto que aparece al inicio del color generado",
           },
-          config: { type: ArgumentType.Text },
+          config: { type: ArgumentType.Text, default: "'#'" },
         }),
       ],
     })
@@ -51,7 +55,7 @@ export class Rgb extends Module {
 
   generate(args: ModuleArguments): ModuleValue {
     return modules.color.rgb({
-      format: args.select("format") as "binary" | "css" | undefined,
+      format: args.select("format") as "binary" | "css" | "hex" | undefined,
       includeAlpha: args.bool("includeAlpha"),
       casing: args.select("casing") as "lower" | "mixed" | "upper" | undefined,
       prefix: args.text("prefix"),

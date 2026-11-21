@@ -16,7 +16,7 @@ export class ColorByCssColorSpace extends Module {
           name: "format",
           label: { en: "format", es: "formato" },
           description: { en: "Format of the color to generate", es: "Formato del color a generar" },
-          config: { type: ArgumentType.Select, values: ["binary", "css"] },
+          config: { type: ArgumentType.Select, values: ["binary", "css"], default: "'css'" },
         }),
         new ModuleArgument({
           name: "space",
@@ -28,6 +28,7 @@ export class ColorByCssColorSpace extends Module {
           config: {
             type: ArgumentType.Select,
             values: ["sRGB", "display-p3", "rec2020", "a98-rgb", "prophoto-rgb"],
+            default: "'sRGB'",
           },
         }),
       ],

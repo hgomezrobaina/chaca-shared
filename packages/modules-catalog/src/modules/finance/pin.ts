@@ -16,7 +16,7 @@ export class Pin extends Module {
           name: "length",
           label: { en: "length", es: "longitud" },
           description: { en: "Length of the PIN code", es: "Longitud del código PIN" },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "4" },
         }),
       ],
     })

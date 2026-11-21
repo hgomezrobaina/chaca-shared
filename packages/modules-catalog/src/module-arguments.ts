@@ -63,4 +63,15 @@ export class ModuleArguments {
 
     return typeof value === "string" ? value : undefined
   }
+
+  /**
+   * `internet.password` es el único módulo que necesita un `RegExp` de verdad: por HTTP solo llega
+   * el patrón como texto (JSON no tiene un tipo `RegExp`), así que esto construye el `RegExp` que
+   * `chaca` espera, sin banderas.
+   */
+  regExp(name: string): RegExp | undefined {
+    const value = this.values[name]
+
+    return typeof value === "string" ? new RegExp(value) : undefined
+  }
 }

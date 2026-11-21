@@ -46,7 +46,7 @@ export class Amount extends Module {
             en: "Currency symbol that appears before the amount",
             es: "Símbolo monetario que aparece delante de la cantidad de dinero",
           },
-          config: { type: ArgumentType.Text },
+          config: { type: ArgumentType.Text, default: "$" },
         }),
       ],
     })

@@ -19,7 +19,7 @@ export class Poisson extends Module {
             en: "Average number of events (λ). Must be greater than 0",
             es: "Número promedio de eventos (λ). Debe ser mayor que 0",
           },
-          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true, default: "1" },
         }),
       ],
     })

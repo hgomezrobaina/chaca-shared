@@ -19,7 +19,11 @@ export class Character extends Module {
             en: "Letter case within the text string",
             es: "Tamaño de los caracteres dentro de la cadena de texto",
           },
-          config: { type: ArgumentType.Select, values: ["lower", "upper", "mixed"] },
+          config: {
+            type: ArgumentType.Select,
+            values: ["lower", "upper", "mixed"],
+            default: "'mixed'",
+          },
         }),
       ],
     })

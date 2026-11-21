@@ -16,7 +16,7 @@ export class Normal extends Module {
           name: "mean",
           label: { en: "mean", es: "media" },
           description: { en: "Mean of the distribution", es: "Media de la distribución" },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "0" },
         }),
         new ModuleArgument({
           name: "standardDeviation",
@@ -25,7 +25,7 @@ export class Normal extends Module {
             en: "Standard deviation of the distribution. Must be greater than 0",
             es: "Desviación estándar de la distribución. Debe ser mayor que 0",
           },
-          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true, default: "1" },
         }),
       ],
     })

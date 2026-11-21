@@ -19,7 +19,7 @@ export class Longitude extends Module {
             en: "Lower bound of the value to generate",
             es: "Límite inferior del valor a generar",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "-180" },
         }),
         new ModuleArgument({
           name: "max",
@@ -28,7 +28,7 @@ export class Longitude extends Module {
             en: "Upper bound of the value to generate",
             es: "Límite superior del valor a generar",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "180" },
         }),
         new ModuleArgument({
           name: "precision",
@@ -37,7 +37,7 @@ export class Longitude extends Module {
             en: "Decimal precision of the value to generate",
             es: "Precisión decimal del valor a generar",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "4" },
         }),
       ],
     })

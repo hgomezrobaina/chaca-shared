@@ -19,7 +19,7 @@ export class LogNormal extends Module {
             en: "Mean of the normal distribution underlying the logarithm of the result",
             es: "Media de la distribución normal subyacente al logaritmo del resultado",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "0" },
         }),
         new ModuleArgument({
           name: "standardDeviation",
@@ -28,7 +28,7 @@ export class LogNormal extends Module {
             en: "Standard deviation of the normal distribution underlying the logarithm of the result. Must be greater than 0",
             es: "Desviación estándar de la distribución normal subyacente al logaritmo del resultado. Debe ser mayor que 0",
           },
-          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true, default: "1" },
         }),
       ],
     })

@@ -37,7 +37,7 @@ export class Birthdate extends Module {
             en: "Date used as the reference point for the defined range",
             es: "Fecha que se usa como punto de referencia para el rango definido",
           },
-          config: { type: ArgumentType.Date },
+          config: { type: ArgumentType.Date, default: "new Date()" },
         }),
         new ModuleArgument({
           name: "mode",
@@ -46,7 +46,7 @@ export class Birthdate extends Module {
             en: "Whether the bounds are considered as the person's age or as years",
             es: "Los límites serán considerados como edad de la persona o años",
           },
-          config: { type: ArgumentType.Select, values: ["year", "age"] },
+          config: { type: ArgumentType.Select, values: ["year", "age"], default: "'age'" },
         }),
       ],
     })

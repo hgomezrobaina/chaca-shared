@@ -19,7 +19,7 @@ export class Password extends Module {
             en: "Length of the password to generate",
             es: "Longitud de la contraseña a generar",
           },
-          config: { type: ArgumentType.Number },
+          config: { type: ArgumentType.Number, default: "15" },
         }),
         new ModuleArgument({
           name: "memorable",
@@ -37,7 +37,16 @@ export class Password extends Module {
             en: "String that will appear at the start of the password",
             es: "Cadena de texto que aparecerá al inicio de la contraseña",
           },
-          config: { type: ArgumentType.Text },
+          config: { type: ArgumentType.Text, default: "''" },
+        }),
+        new ModuleArgument({
+          name: "pattern",
+          label: { en: "pattern", es: "patrón" },
+          description: {
+            en: "Regular expression every character must match. Not taken into account when 'memorable' is true",
+            es: "Expresión regular que debe cumplir cada carácter. No se tiene en cuenta cuando 'memorable' es true",
+          },
+          config: { type: ArgumentType.Text, default: "/w/" },
         }),
       ],
     })
@@ -48,6 +57,7 @@ export class Password extends Module {
       length: args.number("length"),
       memorable: args.bool("memorable"),
       prefix: args.text("prefix"),
+      pattern: args.regExp("pattern"),
     })
   }
 }

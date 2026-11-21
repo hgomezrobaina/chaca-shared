@@ -16,7 +16,7 @@ export class Hsl extends Module {
           name: "format",
           label: { en: "format", es: "formato" },
           description: { en: "Format of the color to generate", es: "Formato del color a generar" },
-          config: { type: ArgumentType.Select, values: ["binary", "css"] },
+          config: { type: ArgumentType.Select, values: ["binary", "css"], default: "'css'" },
         }),
         new ModuleArgument({
           name: "includeAlpha",
@@ -25,7 +25,7 @@ export class Hsl extends Module {
             en: "Adds an alpha value to the generated color",
             es: "Añade un valor alpha al color generado",
           },
-          config: { type: ArgumentType.Boolean },
+          config: { type: ArgumentType.Boolean, default: "false" },
         }),
       ],
     })

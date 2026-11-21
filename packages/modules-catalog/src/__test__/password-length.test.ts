@@ -29,4 +29,19 @@ describe("internet.password", () => {
     expect(typeof value).toBe("string")
     expect((value as string).length).toBe(30)
   })
+
+  it("respects the requested pattern", () => {
+    const section = MODULES.find((candidate) => candidate.id === "internet")
+    const password = section?.options.find((candidate) => candidate.id === "password")
+
+    if (!password) {
+      throw new Error("internet.password no está en el catálogo")
+    }
+
+    const value = password.generate(
+      new ModuleArguments({ values: { length: 20, pattern: "^[A-Z]+$" } }),
+    )
+
+    expect(value).toMatch(/^[A-Z]+$/)
+  })
 })

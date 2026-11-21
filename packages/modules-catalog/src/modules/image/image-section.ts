@@ -9,6 +9,7 @@ import { Fashion } from "./fashion"
 import { Film } from "./film"
 import { Food } from "./food"
 import { Health } from "./health"
+import { House } from "./house"
 import { History } from "./history"
 import { Nature } from "./nature"
 import { People } from "./people"
@@ -37,6 +38,7 @@ export class ImageSection extends ModuleSection {
         new Film(),
         new Food(),
         new Health(),
+        new House(),
         new History(),
         new Nature(),
         new People(),

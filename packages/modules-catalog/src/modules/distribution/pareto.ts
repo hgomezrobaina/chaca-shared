@@ -19,7 +19,7 @@ export class Pareto extends Module {
             en: "Minimum possible value (xm) of the distribution. Must be greater than 0",
             es: "Valor mínimo posible (xm) de la distribución. Debe ser mayor que 0",
           },
-          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true, default: "1" },
         }),
         new ModuleArgument({
           name: "shape",
@@ -28,7 +28,7 @@ export class Pareto extends Module {
             en: "Shape parameter (α) of the distribution. Must be greater than 0",
             es: "Parámetro de forma (α) de la distribución. Debe ser mayor que 0",
           },
-          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true, default: "1" },
         }),
       ],
     })

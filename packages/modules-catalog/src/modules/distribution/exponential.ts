@@ -19,7 +19,7 @@ export class Exponential extends Module {
             en: "Rate parameter (λ) of the distribution. Must be greater than 0",
             es: "Parámetro de tasa (λ) de la distribución. Debe ser mayor que 0",
           },
-          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true },
+          config: { type: ArgumentType.Number, min: 0, exclusiveMin: true, default: "1" },
         }),
       ],
     })
