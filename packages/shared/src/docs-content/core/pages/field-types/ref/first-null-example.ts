@@ -1,4 +1,4 @@
-import { CodeLanguage, CodeSnippet } from "@chacajs/content-model"
+import { CodeLanguage, CodeSnippet } from "../../../../../content-model"
 
 const code = `
 const schema = chaca.schema({

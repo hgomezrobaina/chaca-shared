@@ -12,7 +12,7 @@ import {
   Text,
   buildMeasurementSeries,
   TranslationConfig,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 
 interface LibraryHeap {
   key: string

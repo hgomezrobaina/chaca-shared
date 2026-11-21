@@ -1,13 +1,16 @@
 {
-  "name": "@chacajs/content-model",
+  "name": "@chacajs/shared",
   "version": "1.0.0",
-  "description": "El sistema de clases con el que se escribe todo el contenido de chaca: bloques, nodos en linea, DocContent y los tipos de i18n.",
+  "description": "El contenido compartido de chaca: el modelo de clases, los parametros de exportacion, el catalogo de modulos, la documentacion y el blog.",
   "license": "MIT",
   "author": "Chacaponquin <hectorangel2001@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hgomezrobaina/chaca-shared.git",
-    "directory": "packages/content-model"
+    "directory": "packages/shared"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -37,6 +40,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:exports": "attw --pack ."
+  },
+  "peerDependencies": {
+    "chaca": "^3.0.0"
   },
   "engines": {
     "node": ">=18"

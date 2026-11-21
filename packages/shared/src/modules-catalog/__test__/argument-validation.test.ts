@@ -109,7 +109,7 @@ describe("ModuleArgumentsValidator", () => {
 
   /**
    * El bug: un borde HTTP real puede omitir la bolsa entera de argumentos, no solo un argumento
-   * suelto (`USER_PRODUCT_DATASET` en `@chacajs/docs-content`, por ejemplo, no declara `params` en
+   * suelto (`USER_PRODUCT_DATASET` en `docs-content`, por ejemplo, no declara `params` en
    * sus campos de módulo). Sin este caso, `values[argument.name]` revienta contra `undefined`.
    * Encontrado el 2026-11-08 al correr la sección 12 de principio a fin contra el backend real.
    */

@@ -5,7 +5,7 @@ import {
   HeadingLevel,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { UNIFORM_CODE } from "./distribution/domain/uniform"
 import { NORMAL_CODE } from "./distribution/domain/normal"

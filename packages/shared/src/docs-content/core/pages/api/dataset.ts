@@ -10,7 +10,7 @@ import {
   Paragraph,
   Text,
   Tip,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { buildExample } from "./dataset/example"
 import { PARAMS_BLOCK } from "./dataset/params"
 import { TRY_BLOCK } from "./dataset/try"

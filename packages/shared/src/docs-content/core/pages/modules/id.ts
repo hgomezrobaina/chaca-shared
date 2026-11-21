@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { CUID_CODE } from "./id/domain/cuid"
 import { MONGODB_ID_CODE } from "./id/domain/mongo-id"

@@ -9,7 +9,7 @@ import {
   Paragraph,
   Text,
   Tip,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { ARRAY_ENUM_BLOCK } from "./enum/array-enum"
 import { DEFINITION_BLOCK } from "./enum/definition"
 import { ENUM_PARAMS_BLOCK } from "./enum/enum-params"

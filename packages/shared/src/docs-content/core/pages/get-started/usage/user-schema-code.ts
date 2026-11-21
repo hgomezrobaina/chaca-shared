@@ -1,4 +1,4 @@
-import { CodeLanguage, CodeTab, CodeTabs } from "@chacajs/content-model"
+import { CodeLanguage, CodeTab, CodeTabs } from "../../../../../content-model"
 
 const js = `
 import { chaca, modules } from 'chaca'

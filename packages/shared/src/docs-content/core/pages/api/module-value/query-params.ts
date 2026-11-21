@@ -6,7 +6,7 @@ import {
   Param,
   ParamsTable,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 import { API_ID } from "../../modules/overview"
 import { OVERVIEW } from "../../modules/modules-section"
 

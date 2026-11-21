@@ -1,4 +1,11 @@
-import { DataTable, DocBlock, InlineCode, Paragraph, TableCell, Text } from "@chacajs/content-model"
+import {
+  DataTable,
+  DocBlock,
+  InlineCode,
+  Paragraph,
+  TableCell,
+  Text,
+} from "../../../../../content-model"
 
 interface FormatRow {
   format: string

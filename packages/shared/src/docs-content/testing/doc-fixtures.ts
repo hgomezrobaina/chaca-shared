@@ -1,4 +1,4 @@
-import { DocBlock, DocContent, LinkTarget } from "@chacajs/content-model"
+import { DocBlock, DocContent, LinkTarget } from "../../content-model"
 import { DocContext } from "../core/base/doc-context"
 import { DocPage } from "../core/base/doc-page"
 import { ApiUrlBuilder } from "../helpers/api-url-builder"

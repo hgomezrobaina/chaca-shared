@@ -12,7 +12,7 @@ import {
   Text,
   Tip,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { CONFIG_FILE_BLOCK } from "./command-line/config-file"
 import { CSV_PARAMS_BLOCK } from "./command-line/csv-params"
 import { DATATYPES_BLOCK } from "./command-line/datatypes"

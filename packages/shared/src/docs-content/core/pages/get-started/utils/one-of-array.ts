@@ -1,4 +1,4 @@
-import { Heading, HeadingLevel, Paragraph, Param, Text } from "@chacajs/content-model"
+import { Heading, HeadingLevel, Paragraph, Param, Text } from "../../../../../content-model"
 import { UtilMethodBuilder } from "./util-method-builder"
 
 export const ONE_OF_ARRAY = new Heading({

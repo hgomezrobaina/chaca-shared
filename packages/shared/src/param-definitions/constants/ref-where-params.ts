@@ -1,4 +1,4 @@
-import { Param, Text } from "@chacajs/content-model"
+import { Param, Text } from "../../content-model"
 
 export const REF_FIELDS_PARAM: Param = {
   name: "refFields",

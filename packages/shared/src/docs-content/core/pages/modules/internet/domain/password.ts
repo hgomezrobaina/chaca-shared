@@ -1,4 +1,4 @@
-import { CommonType, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "../../../../../../content-model"
 
 export const PASSWORD_CODE = `
 modules.internet.password() // '89G1wJuBLbGziIs'

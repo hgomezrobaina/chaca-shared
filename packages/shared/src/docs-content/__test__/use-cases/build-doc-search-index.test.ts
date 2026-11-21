@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { Heading, HeadingLevel } from "@chacajs/content-model"
+import { Heading, HeadingLevel } from "../../../content-model"
 import { DOCS } from "../../constants/docs"
 import { DocSection } from "../../core/base/doc-section"
 import { BuildDocSearchIndex } from "../../use-cases/build-doc-search-index"

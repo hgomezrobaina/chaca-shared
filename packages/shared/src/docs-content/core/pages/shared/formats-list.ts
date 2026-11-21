@@ -1,4 +1,4 @@
-import { BulletList, ListEntry, Literal, PageLink } from "@chacajs/content-model"
+import { BulletList, ListEntry, Literal, PageLink } from "../../../../content-model"
 import { CSV, JAVA, JS, JSON, POSTGRES, PYTHON, TYPESCRIPT, YAML } from "../export/export-section"
 
 export const FORMATS_LIST = new BulletList(

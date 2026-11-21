@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { CodeExample, Heading, ParamsTable } from "@chacajs/content-model"
+import { CodeExample, Heading, ParamsTable } from "../../../content-model"
 import { GET_STARTED_SECTION } from "../../constants/docs"
 import { UTILS } from "../../core/pages/get-started/utils"
 import { COMMAND_LINE } from "../../core/pages/get-started/command-line"

@@ -1,4 +1,4 @@
-import { CommonType, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "../../content-model"
 import { EXPORT_FORMATS } from "./export-formats"
 
 export const DUMP_CONFIG_PARAM: Param = {

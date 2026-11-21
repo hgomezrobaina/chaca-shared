@@ -1,4 +1,4 @@
-import { CommonType, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, Param, ParamsTable, Text } from "../../../../../content-model"
 
 const params: Param[] = [
   {

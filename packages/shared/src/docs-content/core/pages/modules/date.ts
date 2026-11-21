@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { ANYTIME_CODE } from "./date/domain/anytime"
 import { BETWEEN_CODE } from "./date/domain/between"

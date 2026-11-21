@@ -1,7 +1,7 @@
 import { DEFAULT_API_DATASET } from "../domain/default-api-dataset"
 import { ApiUrlBuilder } from "../../../../helpers/api-url-builder"
 import { FetchCodeBuilder } from "../../../../helpers/fetch-code-builder"
-import { CodeLanguage, CodeTab, CodeTabs } from "@chacajs/content-model"
+import { CodeLanguage, CodeTab, CodeTabs } from "../../../../../content-model"
 
 const props = {
   url: "dataset/transform",

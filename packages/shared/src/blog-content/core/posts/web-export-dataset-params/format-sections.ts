@@ -1,4 +1,4 @@
-import { DocBlock, DocImage } from "@chacajs/content-model"
+import { DocBlock, DocImage } from "../../../../content-model"
 import {
   JAVA_DECLARATION,
   PYTHON_DECLARATION,
@@ -14,7 +14,7 @@ import {
   WEB_SORT_KEYS,
   WEB_UNWIND_ARRAYS,
   sqlWebParams,
-} from "@chacajs/param-definitions"
+} from "../../../../param-definitions"
 import { BLOG_IMAGES } from "../../../constants/blog-images"
 import { FormatSectionBuilder } from "../../../helpers/format-section-builder"
 

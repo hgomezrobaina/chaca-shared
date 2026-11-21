@@ -18,7 +18,7 @@ import {
   Text,
   Tip,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { CLIENT_SCHEMA_DEFINITION_BLOCK } from "./dataset/client-schema-definition"
 import { DATASET_DEFINITION_BLOCK } from "./dataset/dataset-definition"
 import { DATASET_PARAMS_BLOCK } from "./dataset/dataset-params"

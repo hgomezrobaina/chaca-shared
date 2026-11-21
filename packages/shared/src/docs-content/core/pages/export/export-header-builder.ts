@@ -1,4 +1,4 @@
-import { InlineCode, Paragraph, Text } from "@chacajs/content-model"
+import { InlineCode, Paragraph, Text } from "../../../../content-model"
 
 interface ExportHeaderProps {
   extension: string

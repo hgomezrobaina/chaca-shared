@@ -13,7 +13,7 @@ import {
   Text,
   Tip,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./ref/definition"
 import { FIRST_NULL_EXAMPLE_BLOCK } from "./ref/first-null-example"
 import { OWN_REF_EXAMPLE_BLOCK } from "./ref/own-ref-example"

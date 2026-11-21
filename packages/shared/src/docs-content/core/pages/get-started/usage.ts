@@ -13,7 +13,7 @@ import {
   Paragraph,
   Text,
   Tip,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import {
   ALTERNATIVE_USER_AND_POST_DEFINITION_BLOCK,
   USER_AND_POST_DEFINITION_BLOCK,

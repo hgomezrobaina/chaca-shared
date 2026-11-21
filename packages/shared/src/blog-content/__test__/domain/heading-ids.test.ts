@@ -1,4 +1,4 @@
-import { Heading } from "@chacajs/content-model"
+import { Heading } from "../../../content-model"
 import { describe, expect, it } from "vitest"
 import { BlogContext } from "../../core/blog-context"
 import { BLOG_POSTS } from "../../constants/blog-posts"

@@ -20,7 +20,7 @@ import {
   Text,
   Warning,
   TranslationConfig,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { ARRAY_TRANSFORMATION_BLOCK } from "./sql/array-transformation"
 import { KEY_TRANSFORMATION_BLOCK } from "./sql/key-transformation"
 import { NULL_TRANFORMATION_BLOCK } from "./sql/null-tranformation"
@@ -70,7 +70,7 @@ export const TYPES = new Heading({
 })
 
 import { SqlDialect } from "./sql-dialect"
-import { sqlParams } from "@chacajs/param-definitions"
+import { sqlParams } from "../../../../param-definitions"
 interface SqlPageProps {
   slug: string
   title: string

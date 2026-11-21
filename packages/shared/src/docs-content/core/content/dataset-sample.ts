@@ -1,4 +1,4 @@
-import { CodeLanguage, DocBlock, Heading } from "@chacajs/content-model"
+import { CodeLanguage, DocBlock, Heading } from "../../../content-model"
 
 interface DatasetSampleProps {
   format: string

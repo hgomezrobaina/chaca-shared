@@ -1,4 +1,4 @@
-import { CommonType, InlineCode, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, Text } from "../../content-model"
 import { COMMON_PARAMS } from "./common-params"
 
 export function sqlParams(format: string) {

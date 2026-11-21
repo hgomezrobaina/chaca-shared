@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { FIRST_NAME_CODE } from "./person/domain/first-name"
 import { FULL_NAME_CODE } from "./person/domain/full-name"

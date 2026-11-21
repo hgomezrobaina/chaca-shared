@@ -1,4 +1,4 @@
-import { InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { InlineCode, Param, ParamsTable, Text } from "../../../../../content-model"
 
 const params: Param[] = [
   {

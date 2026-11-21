@@ -7,7 +7,7 @@ import {
   Paragraph,
   Text,
   Tip,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./overview/definition"
 import { EXAMPLE_CODE_BLOCK } from "./overview/example-code"
 import { EXAMPLE_RESULT_BLOCK } from "./overview/example-result"

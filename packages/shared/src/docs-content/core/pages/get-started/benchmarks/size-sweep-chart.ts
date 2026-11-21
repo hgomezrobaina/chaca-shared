@@ -11,7 +11,7 @@ import {
   TableCell,
   Text,
   buildMeasurementSeries,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 
 interface SizeRow {
   key: string

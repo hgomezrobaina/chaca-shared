@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { Text } from "@chacajs/content-model"
+import { Text } from "../../content-model"
 import { WebParam } from "../core/web-param"
 import {
   WEB_INDENT,

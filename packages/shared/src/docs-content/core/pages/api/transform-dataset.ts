@@ -8,7 +8,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { API_ROUTE_BLOCK } from "./transform-dataset/api-route"
 import { BODY_BLOCK } from "./transform-dataset/body"
 import { buildExample } from "./transform-dataset/example"

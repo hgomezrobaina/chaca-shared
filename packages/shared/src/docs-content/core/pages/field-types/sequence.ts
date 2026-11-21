@@ -1,5 +1,5 @@
 import { DocPage } from "../../base/doc-page"
-import { DocContent, PageLink, Paragraph, Text } from "@chacajs/content-model"
+import { DocContent, PageLink, Paragraph, Text } from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./sequence/definition"
 import { EXAMPLE_BLOCK } from "./sequence/example"
 import { SEQUENCE_PARAMS_BLOCK } from "./sequence/sequence-params"

@@ -7,8 +7,8 @@ import {
   Paragraph,
   Text,
   Warning,
-} from "@chacajs/content-model"
-import { BENCHMARKS, BENCHMARKS_METHOD } from "@chacajs/docs-content"
+} from "../../../content-model"
+import { BENCHMARKS, BENCHMARKS_METHOD } from "../../../docs-content"
 import { BlogPost } from "../blog-post"
 import { SPEED_CHART_BLOCK } from "./benchmarks-vs-faker/speed-chart"
 

@@ -1,4 +1,4 @@
-import { TranslationConfig } from "@chacajs/content-model"
+import { TranslationConfig } from "../../../content-model"
 import { DocPage } from "./doc-page"
 
 interface DocSectionProps {

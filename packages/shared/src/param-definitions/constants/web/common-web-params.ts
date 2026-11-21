@@ -1,4 +1,4 @@
-import { InlineNode } from "@chacajs/content-model"
+import { InlineNode } from "../../../content-model"
 import { WebParam } from "../../core/web-param"
 import { COMMON_PARAMS } from "../common-params"
 

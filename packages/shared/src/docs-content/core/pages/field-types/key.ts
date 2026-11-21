@@ -8,7 +8,7 @@ import {
   Paragraph,
   Text,
   Tip,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./key/definition"
 import { FIELDS_LIST_BLOCK } from "./key/fields-list"
 import { PARAMS_BLOCK } from "./key/params"

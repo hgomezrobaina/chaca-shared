@@ -1,5 +1,5 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { PYTHON_PARAMS } from "@chacajs/param-definitions"
+import { PYTHON_PARAMS } from "../../../../../param-definitions"
 
 const { DECLARATION, SEPARATE, SKIP_INVALID, INDENT, ZIP_PARAM } = PYTHON_PARAMS
 

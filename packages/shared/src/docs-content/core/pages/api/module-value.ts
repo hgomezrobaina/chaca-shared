@@ -8,7 +8,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { API_ROUTE_BLOCK } from "./module-value/api-route"
 import { buildExample } from "./module-value/example"
 import { QUERY_PARAMS_BLOCK } from "./module-value/query-params"

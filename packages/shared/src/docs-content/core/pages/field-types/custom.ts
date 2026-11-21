@@ -7,7 +7,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./custom/definition"
 import { FIELD_DEPENDENCY_BLOCK } from "./custom/field-dependency"
 import { MOVIE_SCHEMA_DEFINITION_BLOCK } from "./custom/movie-schema-definition"

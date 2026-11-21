@@ -1,4 +1,4 @@
-import { CommonType, InlineCode, PageLink, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, PageLink, Param, Text } from "../../content-model"
 import { NULL_FIELDS, ARRAY_FIELDS } from "../core/pages/concepts/schema-field"
 import { EXPORT_FORMATS } from "./export-formats"
 import { SCHEMA, SCHEMA_FIELD } from "../core/pages/concepts/concepts-section"

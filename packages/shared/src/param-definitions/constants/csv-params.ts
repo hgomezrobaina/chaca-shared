@@ -1,4 +1,4 @@
-import { CommonType, InlineNode, Param, Text } from "@chacajs/content-model"
+import { CommonType, InlineNode, Param, Text } from "../../content-model"
 import { COMMON_PARAMS } from "./common-params"
 
 const { ZIP_PARAM, EXT } = COMMON_PARAMS

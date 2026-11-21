@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel, Paragraph, Text } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel, Paragraph, Text } from "../../../../content-model"
 import { DocPage } from "../../base/doc-page"
 import { BEHIND_LIST_BLOCK } from "./benchmarks/behind-list"
 import { CONTEXT_TABLE_BLOCK } from "./benchmarks/context-table"

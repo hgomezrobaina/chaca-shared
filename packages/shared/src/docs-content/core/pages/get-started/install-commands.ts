@@ -1,4 +1,4 @@
-import { CodeLanguage, CodeTab, CodeTabs } from "@chacajs/content-model"
+import { CodeLanguage, CodeTab, CodeTabs } from "../../../../content-model"
 
 const NPM_CMD = "npm install chaca -D"
 const YARN_CMD = "yarn add chaca --dev"

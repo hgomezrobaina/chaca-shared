@@ -16,7 +16,7 @@ import {
   Text,
   Tip,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { ARRAY_FIELD_EXAMPLE_BLOCK } from "./schema-field/array-field-example"
 import { ARRAY_FUNCTION_DEFINITION_BLOCK } from "./schema-field/array-function-definition"
 import { ARRAY_FUNCTION_EXAMPLE_BLOCK } from "./schema-field/array-function-example"

@@ -1,4 +1,5 @@
-// Única puerta de entrada del paquete, sin subrutas en `exports`.
+// Superficie pública del área `param-definitions`: el resto del paquete la importa siempre por este barrel, nunca por
+// un archivo interno (lo vigila `import/no-restricted-paths`).
 
 export type { WebParam } from "./core/web-param"
 

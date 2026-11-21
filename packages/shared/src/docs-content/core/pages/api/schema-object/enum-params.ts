@@ -1,4 +1,4 @@
-import { Param, ParamsTable, Text } from "@chacajs/content-model"
+import { Param, ParamsTable, Text } from "../../../../../content-model"
 import { API_PARAMS } from "../../../../constants/api-params"
 
 const { TYPE, COMMON_PARAMS } = API_PARAMS

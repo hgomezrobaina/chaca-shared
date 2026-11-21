@@ -5,7 +5,7 @@ import {
   Heading,
   Param,
   ParamsTable,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 
 interface UtilMethodProps {
   heading: Heading

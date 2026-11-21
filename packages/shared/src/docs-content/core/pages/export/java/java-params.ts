@@ -1,5 +1,5 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
-import { JAVA_PARAMS } from "@chacajs/param-definitions"
+import { Param, ParamsTable } from "../../../../../content-model"
+import { JAVA_PARAMS } from "../../../../../param-definitions"
 
 const { DECLARATION, PACKAGE, EXT, INDENT, SKIP_INVALID, ZIP_PARAM } = JAVA_PARAMS
 

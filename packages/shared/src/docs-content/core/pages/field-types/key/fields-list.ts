@@ -1,4 +1,4 @@
-import { BulletList, ListEntry, Literal, PageLink } from "@chacajs/content-model"
+import { BulletList, ListEntry, Literal, PageLink } from "../../../../../content-model"
 import { CUSTOM } from "../custom"
 import { REF } from "../ref"
 import { SEQUENCE } from "../sequence"

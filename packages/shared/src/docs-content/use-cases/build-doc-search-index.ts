@@ -1,4 +1,4 @@
-import { Languages } from "@chacajs/content-model"
+import { Languages } from "../../content-model"
 import { DocSearchItem } from "../core/doc-search-item"
 import { DocContext } from "../core/base/doc-context"
 import { DocSection } from "../core/base/doc-section"

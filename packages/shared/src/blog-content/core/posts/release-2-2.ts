@@ -8,7 +8,7 @@ import {
   ListEntry,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../content-model"
 import { BlogPost } from "../blog-post"
 import { ERRORS_EXAMPLE } from "./release-2-2/errors-example"
 import { EXPORT_WARNING } from "./release-2-2/export-warning"

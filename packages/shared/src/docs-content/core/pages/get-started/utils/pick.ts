@@ -6,7 +6,7 @@ import {
   Paragraph,
   Param,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 import { UtilMethodBuilder } from "./util-method-builder"
 
 export const PICK = new Heading({

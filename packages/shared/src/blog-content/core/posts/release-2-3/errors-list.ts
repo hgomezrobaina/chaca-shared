@@ -1,4 +1,4 @@
-import { BulletList, InlineCode, ListEntry, Text } from "@chacajs/content-model"
+import { BulletList, InlineCode, ListEntry, Text } from "../../../../content-model"
 
 export const ERRORS_LIST = new BulletList([
   new ListEntry({

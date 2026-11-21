@@ -1,4 +1,4 @@
-import { InlineNode, TranslationConfig } from "@chacajs/content-model"
+import { InlineNode, TranslationConfig } from "../../content-model"
 
 export interface WebParam {
   title: TranslationConfig<string>

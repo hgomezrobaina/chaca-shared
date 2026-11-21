@@ -1,5 +1,5 @@
-// Única puerta de entrada del paquete — imita `chaca/src/index.ts`. Sin subrutas en `exports`: todo
-// lo que un consumidor necesita se importa de aquí.
+// Superficie pública del área `content-model`: el resto del paquete la importa siempre por este barrel, nunca por
+// un archivo interno (lo vigila `import/no-restricted-paths`).
 
 // i18n
 export type { Languages, TranslationConfig, Translation, TranslationInput } from "./i18n/languages"
@@ -11,8 +11,8 @@ export { CommonType } from "./common-types"
 // Enlaces del proyecto
 export { CHACA_LINKS } from "./links"
 
-// Utilidad de prueba compartida: la usan también los tests de `@chacajs/docs-content` y
-// `@chacajs/blog-content` para recorrer un árbol de bloques (ver `chaca-web/.../page-translations.test.ts`)
+// Utilidad de prueba compartida: la usan también los tests de `docs-content` y
+// `blog-content` para recorrer un árbol de bloques (ver `chaca-web/.../page-translations.test.ts`)
 export { ContentWalker } from "./testing/content-walker"
 
 // Errores

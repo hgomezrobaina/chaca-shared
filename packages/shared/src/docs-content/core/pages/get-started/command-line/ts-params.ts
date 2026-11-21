@@ -1,5 +1,5 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { TS_PARAMS } from "@chacajs/param-definitions"
+import { TS_PARAMS } from "../../../../../param-definitions"
 
 const { DECLARATION, ZIP_PARAM, INDENT, SEPARATE, SKIP_INVALID } = TS_PARAMS
 

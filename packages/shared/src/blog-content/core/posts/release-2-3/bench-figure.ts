@@ -1,4 +1,4 @@
-import { DocImage, Figure } from "@chacajs/content-model"
+import { DocImage, Figure } from "../../../../content-model"
 
 export const BENCH_FIGURE = new Figure({
   image: new DocImage({

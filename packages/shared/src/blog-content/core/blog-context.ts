@@ -1,4 +1,4 @@
-import { DocVideo } from "@chacajs/content-model"
+import { DocVideo } from "../../content-model"
 
 interface BlogContextProps {
   releaseNotesVideo: DocVideo

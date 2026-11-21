@@ -10,7 +10,7 @@ import {
   Paragraph,
   Text,
   Tip,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { CURRENT_DEFINITION_BLOCK } from "./dataset-store/current-definition"
 import { GET_DEFINITION_BLOCK } from "./dataset-store/get-definition"
 import { GET_EXAMPLE_BLOCK } from "./dataset-store/get-example"

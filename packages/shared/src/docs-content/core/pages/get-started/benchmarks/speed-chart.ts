@@ -5,7 +5,7 @@ import {
   SCALE_NOTE,
   buildOperationGroup,
   buildOperationTableRow,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 
 export const SPEED_CHART_BLOCK = new BarChart({
   key: "speed-by-operation",

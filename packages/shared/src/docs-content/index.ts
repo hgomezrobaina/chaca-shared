@@ -1,4 +1,5 @@
-// Única puerta de entrada del paquete, sin subrutas en `exports`.
+// Superficie pública del área `docs-content`: el resto del paquete la importa siempre por este barrel, nunca por
+// un archivo interno (lo vigila `import/no-restricted-paths`).
 
 export { DocPage } from "./core/base/doc-page"
 export { DocSection } from "./core/base/doc-section"
@@ -22,7 +23,7 @@ export { DOCS } from "./constants/docs"
 export { BuildDocSearchIndex } from "./use-cases/build-doc-search-index"
 export { GetDocRoutes } from "./use-cases/get-doc-routes"
 
-// Las dos páginas reales que `@chacajs/param-definitions` copia estructuralmente en
+// Las dos páginas reales que `param-definitions` copia estructuralmente en
 // `constants/doc-links.ts` para no crear un ciclo entre los dos paquetes (P-26 de pendientes.md).
 // Exportadas para que un test pueda comparar la copia contra la página real.
 export { SCHEMA, DATASET } from "./core/pages/concepts/concepts-section"
@@ -49,7 +50,7 @@ export { OVERVIEW as EXPORT_OVERVIEW } from "./core/pages/export/export-section"
 
 export { CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM } from "./constants/function-params"
 
-// Dobles de prueba, igual que `ContentWalker` en `@chacajs/content-model`: `chaca-web` los
+// Dobles de prueba, igual que `ContentWalker` en `content-model`: `chaca-web` los
 // necesita para sus propios tests (`blog/__test__/domain/post-links.test.ts` distingue el enlace
 // de "contáctanos" de uno a una página real comparándolo con `FAKE_CONTACT_US`).
 export { StubPage, FAKE_CONTACT_US, FAKE_DOC_CONTEXT } from "./testing/doc-fixtures"

@@ -1,4 +1,4 @@
-import { TranslationConfig } from "@chacajs/content-model"
+import { TranslationConfig } from "../content-model"
 import { ArgumentConfig } from "./argument-config"
 
 interface Props {

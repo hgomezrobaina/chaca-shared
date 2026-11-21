@@ -1,4 +1,4 @@
-import { BulletList, ListEntry, Literal, PageLink } from "@chacajs/content-model"
+import { BulletList, ListEntry, Literal, PageLink } from "../../../../../content-model"
 import {
   ENUM,
   PICK,

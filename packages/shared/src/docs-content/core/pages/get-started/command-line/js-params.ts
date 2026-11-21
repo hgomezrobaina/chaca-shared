@@ -1,5 +1,5 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { JS_PARAMS } from "@chacajs/param-definitions"
+import { JS_PARAMS } from "../../../../../param-definitions"
 
 const { SKIP_INVALID, ZIP_PARAM, SEPARATE, INDENT } = JS_PARAMS
 

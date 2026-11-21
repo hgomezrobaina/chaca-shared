@@ -1,4 +1,4 @@
-import { DocContent, Heading, Languages, TranslationConfig } from "@chacajs/content-model"
+import { DocContent, Heading, Languages, TranslationConfig } from "../../../content-model"
 import { PageNotAttachedError } from "../../errors/page-not-attached-error"
 import { DocContext } from "./doc-context"
 import { DocSection } from "./doc-section"

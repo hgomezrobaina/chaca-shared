@@ -1,4 +1,4 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
+import { Param, ParamsTable } from "../../../../../content-model"
 import { FILE_CONFIG_PARAM } from "../../../../constants/export-params"
 import { COUNT_PARAM } from "./domain/count"
 

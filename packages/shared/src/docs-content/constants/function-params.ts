@@ -1,4 +1,4 @@
-import { PageLink, Param, Text } from "@chacajs/content-model"
+import { PageLink, Param, Text } from "../../content-model"
 import { DATASET, DATASET_STORE, SCHEMA } from "../core/pages/concepts/concepts-section"
 
 export const CURRENT_FIELDS_PARAM: Param = {

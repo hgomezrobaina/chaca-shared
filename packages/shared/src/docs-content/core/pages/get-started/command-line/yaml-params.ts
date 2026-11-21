@@ -1,5 +1,5 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { YAML_PARAMS } from "@chacajs/param-definitions"
+import { YAML_PARAMS } from "../../../../../param-definitions"
 
 const { LINE_WIDTH, ZIP_PARAM, SEPARATE, INDENT, SORT_KEYS } = YAML_PARAMS
 

@@ -14,7 +14,7 @@ import {
   Text,
   Tip,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { API_ROUTE_BLOCK } from "./schema-object/api-route"
 import { BODY_BLOCK } from "./schema-object/body"
 import { ENUM_PARAMS_BLOCK } from "./schema-object/enum-params"

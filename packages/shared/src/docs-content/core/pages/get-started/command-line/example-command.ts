@@ -1,4 +1,4 @@
-import { CodeExample, CodeLanguage } from "@chacajs/content-model"
+import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 npx chaca json --filename user --output data --config scripts/users.js --count 10

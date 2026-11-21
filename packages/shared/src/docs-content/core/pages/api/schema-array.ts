@@ -9,7 +9,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { API_ROUTE_BLOCK } from "./schema-array/api-route"
 import { buildExample } from "./schema-array/example"
 import { QUERY_PARAMS_BLOCK } from "./schema-array/query-params"

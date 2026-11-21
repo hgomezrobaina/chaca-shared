@@ -13,7 +13,7 @@ import {
   Paragraph,
   Text,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DocContext } from "../../base/doc-context"
 import { DocPage } from "../../base/doc-page"
 import { BENCHMARKS } from "./benchmarks"

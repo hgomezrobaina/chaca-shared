@@ -1,4 +1,11 @@
-import { BulletList, InlineCode, ListEntry, Literal, Localized, Text } from "@chacajs/content-model"
+import {
+  BulletList,
+  InlineCode,
+  ListEntry,
+  Literal,
+  Localized,
+  Text,
+} from "../../../../content-model"
 
 export const UPGRADE_LIST = new BulletList([
   new ListEntry({

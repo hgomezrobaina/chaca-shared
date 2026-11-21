@@ -1,6 +1,6 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { CommonType } from "@chacajs/content-model"
-import { CSV_PARAMS } from "@chacajs/param-definitions"
+import { CommonType } from "../../../../../content-model"
+import { CSV_PARAMS } from "../../../../../param-definitions"
 
 const {
   EXPAND_ARRAY_OBJECTS,

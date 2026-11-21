@@ -1,4 +1,11 @@
-import { CommonType, InlineCode, PageLink, Param, ParamsTable, Text } from "@chacajs/content-model"
+import {
+  CommonType,
+  InlineCode,
+  PageLink,
+  Param,
+  ParamsTable,
+  Text,
+} from "../../../../../content-model"
 import { API_ID } from "../../modules/overview"
 import { OVERVIEW } from "../../modules/modules-section"
 import { API_PARAMS } from "../../../../constants/api-params"

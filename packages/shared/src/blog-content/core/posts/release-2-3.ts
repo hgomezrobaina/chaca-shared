@@ -9,7 +9,7 @@ import {
   Text,
   VideoFigure,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../content-model"
 import { BlogContext } from "../blog-context"
 import { BlogPost } from "../blog-post"
 import { BENCH_FIGURE } from "./release-2-3/bench-figure"

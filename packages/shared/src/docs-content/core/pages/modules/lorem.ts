@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { PARAGRAPH_CODE } from "./lorem/domain/paragraph"
 import { PARAGRAPHS_CODE } from "./lorem/domain/paragraphs"

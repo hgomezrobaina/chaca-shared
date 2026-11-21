@@ -1,5 +1,5 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
-import { TS_PARAMS } from "@chacajs/param-definitions"
+import { Param, ParamsTable } from "../../../../../content-model"
+import { TS_PARAMS } from "../../../../../param-definitions"
 
 const { DECLARATION, EXT, INDENT, SEPARATE, SKIP_INVALID, ZIP_PARAM } = TS_PARAMS
 

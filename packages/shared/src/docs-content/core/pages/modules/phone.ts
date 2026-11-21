@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { CALL_DURATION_CODE } from "./phone/domain/call-duration"
 import { NUMBER_CODE } from "./phone/domain/number"

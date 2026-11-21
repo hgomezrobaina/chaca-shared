@@ -1,4 +1,4 @@
-import { CodeExample, CodeLanguage } from "@chacajs/content-model"
+import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 chaca.sequential<K>(values: K[], config?: SequentialFieldConfig) => SequentialField<K>

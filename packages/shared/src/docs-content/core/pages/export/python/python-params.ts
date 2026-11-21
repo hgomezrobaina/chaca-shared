@@ -1,5 +1,5 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
-import { PYTHON_PARAMS } from "@chacajs/param-definitions"
+import { Param, ParamsTable } from "../../../../../content-model"
+import { PYTHON_PARAMS } from "../../../../../param-definitions"
 
 const { DECLARATION, EXT, ZIP_PARAM, INDENT, SEPARATE, SKIP_INVALID } = PYTHON_PARAMS
 

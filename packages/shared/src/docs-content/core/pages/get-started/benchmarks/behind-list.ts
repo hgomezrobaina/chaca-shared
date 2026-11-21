@@ -1,4 +1,4 @@
-import { TranslationConfig, BulletList, ListEntry, Text } from "@chacajs/content-model"
+import { TranslationConfig, BulletList, ListEntry, Text } from "../../../../../content-model"
 
 /** Las operaciones en las que Chaca queda por debajo de algún competidor, por más del suelo de
  * ruido de 10 puntos (`tasks.md` §3.7) — o, para `city`, sin equivalente propio. Regla de negocio

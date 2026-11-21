@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { DataTable, DocBlock } from "@chacajs/content-model"
+import { DataTable, DocBlock } from "../../../content-model"
 import { MYSQL, POSTGRES, SQLITE } from "../../core/pages/export/export-section"
 import { DatasetSample } from "../../core/content/dataset-sample"
 import { SqlPage } from "../../core/pages/export/sql-page"

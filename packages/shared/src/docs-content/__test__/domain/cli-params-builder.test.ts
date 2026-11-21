@@ -1,4 +1,4 @@
-import { CommonType, Param } from "@chacajs/content-model"
+import { CommonType, Param } from "../../../content-model"
 import { describe, expect, it } from "vitest"
 import { CliParamsBuilder } from "../../helpers/cli-params-builder"
 

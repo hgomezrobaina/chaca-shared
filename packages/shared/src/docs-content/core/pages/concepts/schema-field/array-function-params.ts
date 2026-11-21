@@ -1,4 +1,4 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
+import { Param, ParamsTable } from "../../../../../content-model"
 import { CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM } from "../../../../constants/function-params"
 
 const params: Param[] = [CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM]

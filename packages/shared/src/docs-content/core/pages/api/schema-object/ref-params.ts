@@ -1,4 +1,4 @@
-import { CommonType, InlineCode, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { CommonType, InlineCode, Param, ParamsTable, Text } from "../../../../../content-model"
 import { FIELD_PARAM_DESCRIPTION, UNIQUE_PARAM_DESCRIPTION } from "../../../../constants/ref-params"
 import { API_PARAMS } from "../../../../constants/api-params"
 

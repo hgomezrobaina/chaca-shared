@@ -1,5 +1,5 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
-import { YAML_PARAMS } from "@chacajs/param-definitions"
+import { Param, ParamsTable } from "../../../../../content-model"
+import { YAML_PARAMS } from "../../../../../param-definitions"
 
 const { LINE_WIDTH, EXT, INDENT, SEPARATE, SORT_KEYS, ZIP_PARAM } = YAML_PARAMS
 

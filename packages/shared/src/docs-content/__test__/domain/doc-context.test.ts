@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { CodeTabs } from "@chacajs/content-model"
+import { CodeTabs } from "../../../content-model"
 import { DocContext } from "../../core/base/doc-context"
 import { MODULE_VALUE } from "../../core/pages/api/module-value"
 import { ApiUrlBuilder } from "../../helpers/api-url-builder"

@@ -1,4 +1,4 @@
-import { DocContent, InlineCode, PageLink, Paragraph, Text } from "@chacajs/content-model"
+import { DocContent, InlineCode, PageLink, Paragraph, Text } from "../../../../content-model"
 import { DocPage } from "../../base/doc-page"
 import { OVERVIEW } from "../modules/modules-section"
 import { ONE_OF_ARRAY_BLOCKS } from "./utils/one-of-array"

@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { CYMK_CODE } from "./color/domain/cmyk"
 import { COLOR_BY_CSS_COLOR_SPACE_CODE } from "./color/domain/color-by-css-color-space"

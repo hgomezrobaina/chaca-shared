@@ -8,8 +8,8 @@ import {
   Localized,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
-import { WebParam } from "@chacajs/param-definitions"
+} from "../../content-model"
+import { WebParam } from "../../param-definitions"
 
 interface FormatSectionProps {
   /** El nombre del formato tal como aparece en el selector del formulario: "Csv", "Json"… */

@@ -5,7 +5,7 @@ import {
   Param,
   Text,
   TranslationConfig,
-} from "@chacajs/content-model"
+} from "../../content-model"
 import { DATASET_PAGE, SCHEMA_PAGE } from "./doc-links"
 
 const ZIP_PARAM: Param = {

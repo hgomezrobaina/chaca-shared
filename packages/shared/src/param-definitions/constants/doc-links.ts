@@ -1,8 +1,8 @@
-import { LinkTarget } from "@chacajs/content-model"
+import { LinkTarget } from "../../content-model"
 
 /**
  * El parámetro `SEPARATE` enlaza a las páginas de `schema` y `dataset` de la documentación. No se
- * importan `SCHEMA`/`DATASET` de `@chacajs/docs-content` para eso: `docs-content` depende de
+ * importan `SCHEMA`/`DATASET` de `docs-content` para eso: `docs-content` depende de
  * `param-definitions` (lee sus definiciones para las páginas de export), así que lo contrario
  * crearía un ciclo entre paquetes — el mismo ciclo que `chaca-web` ya tenía entre `docs` y
  * `export-formats` (ver el comentario de `web-params.test.ts` sobre por qué cargaba `DOCS` primero;

@@ -1,5 +1,12 @@
 import { DocPage } from "../../base/doc-page"
-import { Danger, DocContent, InlineCode, PageLink, Paragraph, Text } from "@chacajs/content-model"
+import {
+  Danger,
+  DocContent,
+  InlineCode,
+  PageLink,
+  Paragraph,
+  Text,
+} from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./sequential/definition"
 import { EXAMPLE_BLOCK } from "./sequential/example"
 import { SEQ_PARAMS_BLOCK } from "./sequential/seq-params"

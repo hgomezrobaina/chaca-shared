@@ -5,7 +5,7 @@ import {
   TranslationConfig,
   buildOperationGroup,
   buildOperationTableRow,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 
 interface UniquenessRow {
   key: string

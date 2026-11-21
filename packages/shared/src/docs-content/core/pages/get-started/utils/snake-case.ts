@@ -1,4 +1,11 @@
-import { ExternalUrl, Heading, HeadingLevel, Paragraph, Param, Text } from "@chacajs/content-model"
+import {
+  ExternalUrl,
+  Heading,
+  HeadingLevel,
+  Paragraph,
+  Param,
+  Text,
+} from "../../../../../content-model"
 import { TEXT_PARAM } from "./text-param"
 import { UtilMethodBuilder } from "./util-method-builder"
 

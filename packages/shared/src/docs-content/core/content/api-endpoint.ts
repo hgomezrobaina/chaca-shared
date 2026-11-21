@@ -1,4 +1,4 @@
-import { DocBlock, Heading } from "@chacajs/content-model"
+import { DocBlock, Heading } from "../../../content-model"
 import { HttpMethod } from "../../constants/http-method"
 
 interface ApiEndpointProps {

@@ -1,5 +1,5 @@
-import { CommonType, Param, Text } from "@chacajs/content-model"
-import { ArgumentConfig, ArgumentType, MODULES } from "@chacajs/modules-catalog"
+import { CommonType, Param, Text } from "../../../../content-model"
+import { ArgumentConfig, ArgumentType, MODULES } from "../../../../modules-catalog"
 
 interface Props {
   section: string
@@ -8,7 +8,7 @@ interface Props {
 
 /**
  * Los parámetros de un método de la documentación, leídos del catálogo en vez de repetidos a
- * mano: `@chacajs/modules-catalog` ya tiene el nombre, la descripción, el tipo y el valor por
+ * mano: `modules-catalog` ya tiene el nombre, la descripción, el tipo y el valor por
  * defecto de cada uno.
  */
 export function paramsFor({ section, module }: Props): Param[] {

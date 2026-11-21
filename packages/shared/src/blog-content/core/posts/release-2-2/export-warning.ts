@@ -1,4 +1,4 @@
-import { InlineCode, Paragraph, Text, Warning } from "@chacajs/content-model"
+import { InlineCode, Paragraph, Text, Warning } from "../../../../content-model"
 
 export const EXPORT_WARNING = new Warning({
   title: { en: "export in the browser", es: "export en el navegador" },

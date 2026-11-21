@@ -1,4 +1,4 @@
-import { CodeExample, CodeLanguage } from "@chacajs/content-model"
+import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 chaca.export(data: any, config: FileConfig) => Promise<string[]>

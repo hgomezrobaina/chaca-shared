@@ -1,5 +1,5 @@
 import { DocPage } from "../../base/doc-page"
-import { CodeLanguage, Danger, DocContent, Paragraph, Text } from "@chacajs/content-model"
+import { CodeLanguage, Danger, DocContent, Paragraph, Text } from "../../../../content-model"
 import { DatasetSample } from "../../content/dataset-sample"
 import { DEFINITION_BLOCK } from "./yaml/definition"
 import { YAML_PARAMS_BLOCK } from "./yaml/yaml-params"

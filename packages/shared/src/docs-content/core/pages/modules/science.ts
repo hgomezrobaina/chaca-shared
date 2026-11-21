@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { PERIODIC_TABLE_ELEMENT_CODE } from "./science/domain/periodic-table-element"
 import { UNIT_CODE } from "./science/domain/unit"

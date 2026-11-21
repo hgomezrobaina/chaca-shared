@@ -13,7 +13,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DocContext } from "../../base/doc-context"
 import { DocPage } from "../../base/doc-page"
 import { API_OVERVIEW } from "../api/overview"

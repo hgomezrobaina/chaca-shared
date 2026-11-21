@@ -1,4 +1,4 @@
-import { TranslationConfig } from "@chacajs/content-model"
+import { TranslationConfig } from "../../../../content-model"
 
 /** Qué columna emite cada dialecto para un tipo de valor generado. */
 export interface SqlTypeRow {

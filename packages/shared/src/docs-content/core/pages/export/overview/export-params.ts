@@ -1,4 +1,4 @@
-import { Param, ParamsTable, Text } from "@chacajs/content-model"
+import { Param, ParamsTable, Text } from "../../../../../content-model"
 import { FILE_CONFIG_PARAM } from "../../../../constants/export-params"
 
 const params: Param[] = [

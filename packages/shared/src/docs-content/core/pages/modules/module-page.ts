@@ -7,7 +7,7 @@ import {
   Param,
   ParamsTable,
   TranslationConfig,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { HttpMethod } from "../../../constants/http-method"
 import { DocPage } from "../../base/doc-page"
 import { ApiPlayground } from "../../content/api-playground"

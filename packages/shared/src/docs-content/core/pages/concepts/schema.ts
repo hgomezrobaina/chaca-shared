@@ -12,7 +12,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./schema/definition"
 import { EXPORT_PARAMS_BLOCK } from "./schema/export-params"
 import { EXPORT_SCHEMA_BLOCK } from "./schema/export-schema"

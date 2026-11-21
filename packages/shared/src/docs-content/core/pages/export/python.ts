@@ -1,6 +1,6 @@
 import { DocPage } from "../../base/doc-page"
 import { DatasetSample } from "../../content/dataset-sample"
-import { CodeLanguage, DocContent } from "@chacajs/content-model"
+import { CodeLanguage, DocContent } from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./python/definition"
 import { PYTHON_PARAMS_BLOCK } from "./python/python-params"
 import { ExportHeaderBuilder } from "./export-header-builder"

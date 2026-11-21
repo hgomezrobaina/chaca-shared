@@ -1,4 +1,4 @@
-import { CommonType, Param, Text } from "@chacajs/content-model"
+import { CommonType, Param, Text } from "../../../../../content-model"
 
 export const TEXT_PARAM: Param = {
   name: "text",

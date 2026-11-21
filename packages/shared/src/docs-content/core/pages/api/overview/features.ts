@@ -1,4 +1,4 @@
-import { BulletList, ListEntry, PageLink, Text } from "@chacajs/content-model"
+import { BulletList, ListEntry, PageLink, Text } from "../../../../../content-model"
 import { MODULE_VALUE } from "../module-value"
 import { SCHEMA_OBJECT } from "../schema-object"
 import { SCHEMA_ARRAY } from "../schema-array"

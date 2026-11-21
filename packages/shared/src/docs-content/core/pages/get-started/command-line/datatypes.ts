@@ -5,7 +5,7 @@ import {
   ListEntry,
   PageLink,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 import { DATASET, SCHEMA } from "../../concepts/concepts-section"
 
 const schemaCode = `

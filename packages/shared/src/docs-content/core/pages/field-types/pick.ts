@@ -7,7 +7,7 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { COMMON_FUNC_PROPS_BLOCK } from "./common-func-props"
 import { DEFINITION_BLOCK } from "./pick/definition"
 import { ENUM_EXAMPLE_BLOCK } from "./pick/enum-example"

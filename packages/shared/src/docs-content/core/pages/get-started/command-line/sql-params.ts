@@ -1,5 +1,5 @@
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
-import { sqlParams } from "@chacajs/param-definitions"
+import { sqlParams } from "../../../../../param-definitions"
 
 function sqlBlock(format: string) {
   const { DECLARATION, GENERATE_IDS, ZIP_PARAM, SKIP_INVALID } = sqlParams(format)

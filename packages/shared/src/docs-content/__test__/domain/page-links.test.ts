@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { ContentWalker } from "@chacajs/content-model"
+import { ContentWalker } from "../../../content-model"
 import { DOCS } from "../../constants/docs"
 import { FAKE_CONTACT_US, FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
 

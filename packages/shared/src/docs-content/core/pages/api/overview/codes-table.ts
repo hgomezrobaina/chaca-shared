@@ -1,4 +1,4 @@
-import { DataTable, InlineCode, TableCell, Text } from "@chacajs/content-model"
+import { DataTable, InlineCode, TableCell, Text } from "../../../../../content-model"
 
 export const CODES_TABLE_BLOCK = new DataTable({
   headers: [

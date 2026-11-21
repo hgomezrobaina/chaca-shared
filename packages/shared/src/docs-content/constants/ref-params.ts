@@ -1,4 +1,4 @@
-import { InlineCode, InlineNode, PageLink, Text } from "@chacajs/content-model"
+import { InlineCode, InlineNode, PageLink, Text } from "../../content-model"
 import { DATASET } from "../core/pages/concepts/concepts-section"
 
 export const UNIQUE_PARAM_DESCRIPTION: InlineNode[] = [

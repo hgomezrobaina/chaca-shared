@@ -5,7 +5,7 @@ import {
   Paragraph,
   Text,
   Warning,
-} from "@chacajs/content-model"
+} from "../../../../../content-model"
 import { SCHEMA } from "../../concepts/schema"
 
 const code = `

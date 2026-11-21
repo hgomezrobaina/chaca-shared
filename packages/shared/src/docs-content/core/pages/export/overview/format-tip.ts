@@ -1,4 +1,4 @@
-import { Paragraph, Text, Tip } from "@chacajs/content-model"
+import { Paragraph, Text, Tip } from "../../../../../content-model"
 
 export const FORMAT_TIP_BLOCK = new Tip({
   title: { es: "Configuración de formatos", en: "Format configuration" },

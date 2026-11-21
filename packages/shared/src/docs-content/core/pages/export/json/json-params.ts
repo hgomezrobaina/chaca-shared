@@ -1,5 +1,5 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
-import { JSON_PARAMS } from "@chacajs/param-definitions"
+import { Param, ParamsTable } from "../../../../../content-model"
+import { JSON_PARAMS } from "../../../../../param-definitions"
 
 const { ZIP_PARAM, EXT, SEPARATE, INDENT } = JSON_PARAMS
 

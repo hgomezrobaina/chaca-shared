@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { Heading, ParamsTable } from "@chacajs/content-model"
+import { Heading, ParamsTable } from "../../../content-model"
 import { MODULES_SECTION } from "../../constants/docs"
 import { ModulePage } from "../../core/pages/modules/module-page"
 import { ApiPlayground } from "../../core/content/api-playground"

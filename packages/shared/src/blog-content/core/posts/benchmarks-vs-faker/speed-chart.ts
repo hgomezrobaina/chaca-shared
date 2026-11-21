@@ -5,10 +5,10 @@ import {
   SCALE_NOTE,
   buildOperationGroup,
   buildOperationTableRow,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 
 /** La misma comparativa de la página de benchmarks: lee las 17 operaciones de
- * `@chacajs/content-model` y construye su propio `BarChart`, para que el post no dependa de
+ * `content-model` y construye su propio `BarChart`, para que el post no dependa de
  * `docs-content`. */
 export const SPEED_CHART_BLOCK = new BarChart({
   key: "speed-by-operation",

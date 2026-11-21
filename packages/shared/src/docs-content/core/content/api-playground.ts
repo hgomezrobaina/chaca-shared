@@ -1,4 +1,4 @@
-import { DocBlock, Heading } from "@chacajs/content-model"
+import { DocBlock, Heading } from "../../../content-model"
 import { HttpMethod } from "../../constants/http-method"
 import { RequestParam } from "./request-param"
 import { TryResult } from "./try-result"

@@ -1,4 +1,4 @@
-import { LinkTarget } from "@chacajs/content-model"
+import { LinkTarget } from "../../../content-model"
 import { ApiUrlBuilder } from "../../helpers/api-url-builder"
 
 interface DocContextProps {

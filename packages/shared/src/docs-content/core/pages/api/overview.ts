@@ -10,7 +10,7 @@ import {
   ListEntry,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
+} from "../../../../content-model"
 import { CODES_TABLE_BLOCK } from "./overview/codes-table"
 import { ERROR_BLOCK } from "./overview/error"
 import { FEATURES_BLOCK } from "./overview/features"

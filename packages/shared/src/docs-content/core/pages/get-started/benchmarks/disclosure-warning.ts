@@ -1,4 +1,4 @@
-import { Paragraph, Text, Warning } from "@chacajs/content-model"
+import { Paragraph, Text, Warning } from "../../../../../content-model"
 
 /** Regla de negocio 5: tanto esta página como el post dicen que el benchmark lo mide el propio
  * proyecto y que no es independiente. */

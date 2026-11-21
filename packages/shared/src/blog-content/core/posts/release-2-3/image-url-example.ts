@@ -1,4 +1,4 @@
-import { CodeExample, CodeLanguage } from "@chacajs/content-model"
+import { CodeExample, CodeLanguage } from "../../../../content-model"
 
 const CODE = `modules.image.people({ width: 640, height: 480, category: "sports car" })
 

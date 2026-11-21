@@ -1,4 +1,10 @@
-import { TranslationConfig, DataTable, InlineCode, TableCell, Text } from "@chacajs/content-model"
+import {
+  TranslationConfig,
+  DataTable,
+  InlineCode,
+  TableCell,
+  Text,
+} from "../../../../../content-model"
 
 interface ContextRowProps {
   field: TranslationConfig

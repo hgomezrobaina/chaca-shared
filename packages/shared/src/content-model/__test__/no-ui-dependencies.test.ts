@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { readFileSync, readdirSync } from "fs"
+import { readFileSync } from "fs"
 import { resolve } from "path"
 
 /** chaca-web, pero no este repo, conoce react, un router, tailwind o un editor de código (HU-2 c2). */
@@ -12,13 +12,7 @@ const FORBIDDEN = [
   "prism-react-renderer",
 ]
 
-const PACKAGES_DIR = resolve(__dirname, "../../../")
-
-function packageNames(): string[] {
-  return readdirSync(PACKAGES_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-}
+const PACKAGE_JSON = resolve(__dirname, "../../../package.json")
 
 function dependencyNames(packageJsonPath: string): string[] {
   const content = JSON.parse(readFileSync(packageJsonPath, "utf8")) as {
@@ -34,13 +28,11 @@ function dependencyNames(packageJsonPath: string): string[] {
   ]
 }
 
-describe("no package depends on a UI framework", () => {
-  for (const name of packageNames()) {
-    it(`@chacajs/${name} does not declare react, router, tailwind or an editor`, () => {
-      const dependencies = dependencyNames(resolve(PACKAGES_DIR, name, "package.json"))
-      const found = dependencies.filter((dependency) => FORBIDDEN.includes(dependency))
+describe("the package depends on no UI framework", () => {
+  it("@chacajs/shared does not declare react, router, tailwind or an editor", () => {
+    const dependencies = dependencyNames(PACKAGE_JSON)
+    const found = dependencies.filter((dependency) => FORBIDDEN.includes(dependency))
 
-      expect(found).toEqual([])
-    })
-  }
+    expect(found).toEqual([])
+  })
 })

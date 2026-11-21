@@ -7,8 +7,8 @@ import {
   PageLink,
   Paragraph,
   Text,
-} from "@chacajs/content-model"
-import { DATASET, EXPORT_OVERVIEW as OVERVIEW, SCHEMA } from "@chacajs/docs-content"
+} from "../../../content-model"
+import { DATASET, EXPORT_OVERVIEW as OVERVIEW, SCHEMA } from "../../../docs-content"
 import { BlogPost } from "../blog-post"
 import { BLOG_IMAGES } from "../../constants/blog-images"
 import {

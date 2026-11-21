@@ -1,4 +1,4 @@
-import { ContentWalker } from "@chacajs/content-model"
+import { ContentWalker } from "../../../content-model"
 import { describe, expect, it } from "vitest"
 import { BlogContext } from "../../core/blog-context"
 import { BLOG_POSTS } from "../../constants/blog-posts"

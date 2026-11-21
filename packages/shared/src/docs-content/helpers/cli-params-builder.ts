@@ -1,4 +1,4 @@
-import { Param, ParamsTable } from "@chacajs/content-model"
+import { Param, ParamsTable } from "../../content-model"
 
 /** Presenta los parámetros de un comando del CLI con el prefijo `--` y el alias con `-`. */
 export class CliParamsBuilder {

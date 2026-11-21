@@ -1,4 +1,4 @@
-import { ContentError, TranslationConfig } from "@chacajs/content-model"
+import { ContentError, TranslationConfig } from "../../content-model"
 import { ArgumentType } from "../argument-type"
 
 interface Props {

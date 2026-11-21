@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { CARDINAL_DIRECTION_CODE } from "./address/domain/cardinal"
 import { COUNTRY_CODE as COUNTRY_CODE_DATA } from "./address/domain/country"

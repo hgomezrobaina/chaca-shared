@@ -1,6 +1,6 @@
 import { DocPage } from "../../base/doc-page"
 import { DatasetSample } from "../../content/dataset-sample"
-import { CodeLanguage, DocContent, Paragraph, Text, Warning } from "@chacajs/content-model"
+import { CodeLanguage, DocContent, Paragraph, Text, Warning } from "../../../../content-model"
 import { CSV_PARAMS_BLOCK } from "./csv/csv-params"
 import { DEFINITION_BLOCK } from "./csv/definition"
 import { ExportHeaderBuilder } from "./export-header-builder"

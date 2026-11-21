@@ -1,4 +1,4 @@
-import { DocVideo } from "@chacajs/content-model"
+import { DocVideo } from "../../content-model"
 
 /**
  * Las dos piezas que hoy toma `BlogContext` de `chaca-web`: solo las lee `release-2-3.content()`,

@@ -1,4 +1,4 @@
-import { PageLink, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { PageLink, Param, ParamsTable, Text } from "../../../../../content-model"
 import { BODY as SCHEMA_OBJECT_BODY, SCHEMA_OBJECT } from "../schema-object"
 import { SCHEMA } from "../../concepts/concepts-section"
 import { API_PARAMS } from "../../../../constants/api-params"

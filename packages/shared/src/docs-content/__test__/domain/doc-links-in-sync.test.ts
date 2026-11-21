@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { SCHEMA_PAGE, DATASET_PAGE } from "@chacajs/param-definitions"
+import { SCHEMA_PAGE, DATASET_PAGE } from "../../../param-definitions"
 import { SCHEMA } from "../../core/pages/concepts/schema"
 import { DATASET } from "../../core/pages/concepts/dataset"
 // Importado solo por su efecto de módulo: `CONCEPTS_SECTION` adjunta SCHEMA/DATASET a su
@@ -8,7 +8,7 @@ import { DATASET } from "../../core/pages/concepts/dataset"
 import "../../constants/docs"
 
 /**
- * `@chacajs/param-definitions` no puede importar `SCHEMA`/`DATASET` de este paquete (crearía un
+ * `param-definitions` no puede importar `SCHEMA`/`DATASET` de este paquete (crearía un
  * ciclo: este paquete ya depende de `param-definitions`), así que `SCHEMA_PAGE`/`DATASET_PAGE`
  * son copias estructurales, a mano (ver `doc-links.ts`, P-26 de pendientes.md). Esta prueba es la
  * que falla si alguna copia se desincroniza de la página real.

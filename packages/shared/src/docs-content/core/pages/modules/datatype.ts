@@ -1,4 +1,4 @@
-import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "../../../../content-model"
 import { ModulePage } from "./module-page"
 import { ALPHA_NUMERIC_CODE } from "./datatype/domain/alpha-numeric"
 import { BIGINT_CODE } from "./datatype/domain/bigint"

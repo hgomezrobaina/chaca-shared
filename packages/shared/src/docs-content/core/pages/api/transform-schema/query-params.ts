@@ -1,5 +1,5 @@
 import { API_PARAMS } from "../../../../constants/api-params"
-import { ParamsTable } from "@chacajs/content-model"
+import { ParamsTable } from "../../../../../content-model"
 
 const { COUNT_PARAM } = API_PARAMS
 

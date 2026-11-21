@@ -1,6 +1,6 @@
-import { ContentWalker } from "@chacajs/content-model"
+import { ContentWalker } from "../../../content-model"
 import { describe, expect, it } from "vitest"
-import { DOCS, FAKE_DOC_CONTEXT } from "@chacajs/docs-content"
+import { DOCS, FAKE_DOC_CONTEXT } from "../../../docs-content"
 import { BlogContext } from "../../core/blog-context"
 import { BLOG_POSTS } from "../../constants/blog-posts"
 import { FAKE_AUTHOR_IMAGE, FAKE_RELEASE_NOTES_VIDEO } from "../../testing/blog-context-fixtures"

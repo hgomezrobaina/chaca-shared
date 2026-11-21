@@ -1,4 +1,11 @@
-import { DataTable, DocBlock, InlineCode, Paragraph, TableCell, Text } from "@chacajs/content-model"
+import {
+  DataTable,
+  DocBlock,
+  InlineCode,
+  Paragraph,
+  TableCell,
+  Text,
+} from "../../../../../content-model"
 
 /** `relational-dataset`: ninguno de los tres competidores genera datos relacionales, así que no es
  * una victoria de velocidad — es una capacidad que las otras tres no tienen. */

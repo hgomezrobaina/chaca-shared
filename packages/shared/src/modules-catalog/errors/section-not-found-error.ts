@@ -1,4 +1,4 @@
-import { TranslationConfig } from "@chacajs/content-model"
+import { TranslationConfig } from "../../content-model"
 import { ModulesSearchError } from "./modules-search-error"
 
 export class SectionNotFoundError extends ModulesSearchError {

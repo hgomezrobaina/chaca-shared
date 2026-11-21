@@ -1,4 +1,4 @@
-import { Bold, CommonType, PageLink, Param, Text } from "@chacajs/content-model"
+import { Bold, CommonType, PageLink, Param, Text } from "../../../../../content-model"
 import { CliParamsBuilder } from "../../../../helpers/cli-params-builder"
 import { DATASET } from "../../concepts/concepts-section"
 

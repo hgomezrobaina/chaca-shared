@@ -1,4 +1,4 @@
-import { PageLink, Param, ParamsTable, Text } from "@chacajs/content-model"
+import { PageLink, Param, ParamsTable, Text } from "../../../../../content-model"
 import { BODY as DATASET_BODY, API_DATASET } from "../dataset"
 import { DATASET as DATASET_CONCEPT } from "../../concepts/concepts-section"
 import { API_PARAMS } from "../../../../constants/api-params"

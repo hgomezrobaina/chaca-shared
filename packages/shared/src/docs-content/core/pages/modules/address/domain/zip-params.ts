@@ -1,4 +1,4 @@
-import { CommonType, PageLink, Param, Text } from "@chacajs/content-model"
+import { CommonType, PageLink, Param, Text } from "../../../../../../content-model"
 import { REPLACE_SYMBOLS } from "../../../get-started/utils/replace-symbols"
 import { UTILS } from "../../../get-started/utils"
 
