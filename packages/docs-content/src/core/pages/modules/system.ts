@@ -1,10 +1,10 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { CRON_CODE, CRON_PARAMS } from "./system/domain/cron"
+import { CRON_CODE } from "./system/domain/cron"
 import { DIRECTORY_PATH_CODE } from "./system/domain/directory-path"
 import { FILE_EXT_CODE } from "./system/domain/file-ext"
 import { FILE_PATH_CODE } from "./system/domain/file-path"
-import { FILENAME_CODE, FILENAME_PARAMS } from "./system/domain/filename"
+import { FILENAME_CODE } from "./system/domain/filename"
 import { MIME_TYPE_CODE } from "./system/domain/mime-type"
 
 export const MIME_TYPE = new Heading({
@@ -56,12 +56,18 @@ export class SystemPage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: MIME_TYPE, code: MIME_TYPE_CODE, params: [] }),
-      ...this.method({ heading: FILE_EXT, code: FILE_EXT_CODE, params: [] }),
-      ...this.method({ heading: FILENAME, code: FILENAME_CODE, params: FILENAME_PARAMS }),
-      ...this.method({ heading: FILE_PATH, code: FILE_PATH_CODE, params: [] }),
-      ...this.method({ heading: DIRECTORY_PATH, code: DIRECTORY_PATH_CODE, params: [] }),
-      ...this.method({ heading: CRON, code: CRON_CODE, params: CRON_PARAMS }),
+      ...this.method({ heading: MIME_TYPE, code: MIME_TYPE_CODE }),
+      ...this.method({ heading: FILE_EXT, code: FILE_EXT_CODE }),
+      ...this.method({
+        heading: FILENAME,
+        code: FILENAME_CODE,
+      }),
+      ...this.method({ heading: FILE_PATH, code: FILE_PATH_CODE }),
+      ...this.method({ heading: DIRECTORY_PATH, code: DIRECTORY_PATH_CODE }),
+      ...this.method({
+        heading: CRON,
+        code: CRON_CODE,
+      }),
     ])
   }
 }

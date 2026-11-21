@@ -5,7 +5,6 @@ import { ADVERB_CODE } from "./word/domain/adverb"
 import { CONJUCTION_CODE } from "./word/domain/conjuction"
 import { INTERJECTION_CODE } from "./word/domain/interjection"
 import { NOUN_CODE } from "./word/domain/noun"
-import { COMMON_PARAMS } from "./word/domain/params"
 import { PREPOSITION_CODE } from "./word/domain/preposition"
 import { VERB_CODE } from "./word/domain/verb"
 
@@ -65,13 +64,34 @@ export class WordPage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: ADJECTIVE, code: ADJECTIVE_CODE, params: COMMON_PARAMS }),
-      ...this.method({ heading: ADVERB, code: ADVERB_CODE, params: COMMON_PARAMS }),
-      ...this.method({ heading: CONJUCTION, code: CONJUCTION_CODE, params: COMMON_PARAMS }),
-      ...this.method({ heading: NOUN, code: NOUN_CODE, params: COMMON_PARAMS }),
-      ...this.method({ heading: VERB, code: VERB_CODE, params: COMMON_PARAMS }),
-      ...this.method({ heading: INTERJECTION, code: INTERJECTION_CODE, params: COMMON_PARAMS }),
-      ...this.method({ heading: PREPOSITION, code: PREPOSITION_CODE, params: COMMON_PARAMS }),
+      ...this.method({
+        heading: ADJECTIVE,
+        code: ADJECTIVE_CODE,
+      }),
+      ...this.method({
+        heading: ADVERB,
+        code: ADVERB_CODE,
+      }),
+      ...this.method({
+        heading: CONJUCTION,
+        code: CONJUCTION_CODE,
+      }),
+      ...this.method({
+        heading: NOUN,
+        code: NOUN_CODE,
+      }),
+      ...this.method({
+        heading: VERB,
+        code: VERB_CODE,
+      }),
+      ...this.method({
+        heading: INTERJECTION,
+        code: INTERJECTION_CODE,
+      }),
+      ...this.method({
+        heading: PREPOSITION,
+        code: PREPOSITION_CODE,
+      }),
     ])
   }
 }

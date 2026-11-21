@@ -1,13 +1,13 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { ANYTIME_CODE, ANYTIME_PARAMS } from "./date/domain/anytime"
-import { BETWEEN_CODE, BETWEEN_PARAMS } from "./date/domain/between"
-import { BIRTHDATE_CODE, BIRTHDATE_PARAMS } from "./date/domain/birthdate"
-import { FUTURE_CODE, FUTURE_PARAMS } from "./date/domain/future"
+import { ANYTIME_CODE } from "./date/domain/anytime"
+import { BETWEEN_CODE } from "./date/domain/between"
+import { BIRTHDATE_CODE } from "./date/domain/birthdate"
+import { FUTURE_CODE } from "./date/domain/future"
 import { MONTH_CODE } from "./date/domain/month"
-import { PAST_CODE, PAST_PARAMS } from "./date/domain/past"
-import { SOON_CODE, SOON_PARAMS } from "./date/domain/soon"
-import { TIME_AGO_CODE, TIME_AGO_PARAMS } from "./date/domain/time-ago"
+import { PAST_CODE } from "./date/domain/past"
+import { SOON_CODE } from "./date/domain/soon"
+import { TIME_AGO_CODE } from "./date/domain/time-ago"
 import { WEEK_DAY_CODE } from "./date/domain/week-day"
 
 export const SOON = new Heading({
@@ -80,15 +80,36 @@ export class DatePage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: SOON, code: SOON_CODE, params: SOON_PARAMS }),
-      ...this.method({ heading: PAST, code: PAST_CODE, params: PAST_PARAMS }),
-      ...this.method({ heading: FUTURE, code: FUTURE_CODE, params: FUTURE_PARAMS }),
-      ...this.method({ heading: MONTH, code: MONTH_CODE, params: [] }),
-      ...this.method({ heading: WEEK_DAY, code: WEEK_DAY_CODE, params: [] }),
-      ...this.method({ heading: BIRTHDATE, code: BIRTHDATE_CODE, params: BIRTHDATE_PARAMS }),
-      ...this.method({ heading: BETWEEN, code: BETWEEN_CODE, params: BETWEEN_PARAMS }),
-      ...this.method({ heading: TIME_AGO, code: TIME_AGO_CODE, params: TIME_AGO_PARAMS }),
-      ...this.method({ heading: ANYTIME, code: ANYTIME_CODE, params: ANYTIME_PARAMS }),
+      ...this.method({
+        heading: SOON,
+        code: SOON_CODE,
+      }),
+      ...this.method({
+        heading: PAST,
+        code: PAST_CODE,
+      }),
+      ...this.method({
+        heading: FUTURE,
+        code: FUTURE_CODE,
+      }),
+      ...this.method({ heading: MONTH, code: MONTH_CODE }),
+      ...this.method({ heading: WEEK_DAY, code: WEEK_DAY_CODE }),
+      ...this.method({
+        heading: BIRTHDATE,
+        code: BIRTHDATE_CODE,
+      }),
+      ...this.method({
+        heading: BETWEEN,
+        code: BETWEEN_CODE,
+      }),
+      ...this.method({
+        heading: TIME_AGO,
+        code: TIME_AGO_CODE,
+      }),
+      ...this.method({
+        heading: ANYTIME,
+        code: ANYTIME_CODE,
+      }),
     ])
   }
 }

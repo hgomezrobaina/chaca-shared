@@ -40,7 +40,9 @@
   },
   "dependencies": {
     "@chacajs/content-model": "^1.0.0",
-    "@chacajs/param-definitions": "^1.0.0"
+    "@chacajs/modules-catalog": "^1.0.0",
+    "@chacajs/param-definitions": "^1.0.0",
+    "chaca": "^2.4.0"
   },
   "engines": {
     "node": ">=18"

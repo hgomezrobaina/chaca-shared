@@ -1,6 +1,6 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { CALL_DURATION_CODE, CALL_DURATION_PARAMS } from "./phone/domain/call-duration"
+import { CALL_DURATION_CODE } from "./phone/domain/call-duration"
 import { NUMBER_CODE } from "./phone/domain/number"
 import { PREFIX_CODE } from "./phone/domain/prefix"
 import { NUMBER_PARAMS } from "./phone/domain/number-params"
@@ -34,11 +34,10 @@ export class PhonePage extends ModulePage {
   content(): DocContent {
     return new DocContent([
       ...this.method({ heading: NUMBER, code: NUMBER_CODE, params: NUMBER_PARAMS }),
-      ...this.method({ heading: PREFIX, code: PREFIX_CODE, params: [] }),
+      ...this.method({ heading: PREFIX, code: PREFIX_CODE }),
       ...this.method({
         heading: CALL_DURATION,
         code: CALL_DURATION_CODE,
-        params: CALL_DURATION_PARAMS,
       }),
     ])
   }

@@ -1,17 +1,14 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { CMYK_PARAMS, CYMK_CODE } from "./color/domain/cmyk"
-import {
-  COLOR_BY_CSS_COLOR_SPACE_CODE,
-  COLOR_BY_CSS_COLOR_SPACE_PARAMS,
-} from "./color/domain/color-by-css-color-space"
+import { CYMK_CODE } from "./color/domain/cmyk"
+import { COLOR_BY_CSS_COLOR_SPACE_CODE } from "./color/domain/color-by-css-color-space"
 import { CSS_SUPPORTED_FUNCTION_CODE } from "./color/domain/css-supported-function"
 import { CSS_SUPPORTED_SPACE_CODE } from "./color/domain/css-supported-space"
-import { HSL_CODE, HSL_PARAMS } from "./color/domain/hsl"
+import { HSL_CODE } from "./color/domain/hsl"
 import { HUMAN_CODE } from "./color/domain/human"
-import { HWB_CODE, HWB_PARAMS } from "./color/domain/hwb"
-import { LCH_CODE, LCH_PARAMS } from "./color/domain/lch"
-import { RGB_CODE, RGB_PARAMS } from "./color/domain/rgb"
+import { HWB_CODE } from "./color/domain/hwb"
+import { LCH_CODE } from "./color/domain/lch"
+import { RGB_CODE } from "./color/domain/rgb"
 
 export const CSS_SUPPORTED_FUNCTION = new Heading({
   level: HeadingLevel.Two,
@@ -86,20 +83,33 @@ export class ColorPage extends ModulePage {
       ...this.method({
         heading: CSS_SUPPORTED_FUNCTION,
         code: CSS_SUPPORTED_FUNCTION_CODE,
-        params: [],
       }),
-      ...this.method({ heading: CSS_SUPPORTED_SPACE, code: CSS_SUPPORTED_SPACE_CODE, params: [] }),
-      ...this.method({ heading: RGB, code: RGB_CODE, params: RGB_PARAMS }),
-      ...this.method({ heading: CMYK, code: CYMK_CODE, params: CMYK_PARAMS }),
-      ...this.method({ heading: HSL, code: HSL_CODE, params: HSL_PARAMS }),
-      ...this.method({ heading: HWB, code: HWB_CODE, params: HWB_PARAMS }),
-      ...this.method({ heading: LCH, code: LCH_CODE, params: LCH_PARAMS }),
+      ...this.method({ heading: CSS_SUPPORTED_SPACE, code: CSS_SUPPORTED_SPACE_CODE }),
+      ...this.method({
+        heading: RGB,
+        code: RGB_CODE,
+      }),
+      ...this.method({
+        heading: CMYK,
+        code: CYMK_CODE,
+      }),
+      ...this.method({
+        heading: HSL,
+        code: HSL_CODE,
+      }),
+      ...this.method({
+        heading: HWB,
+        code: HWB_CODE,
+      }),
+      ...this.method({
+        heading: LCH,
+        code: LCH_CODE,
+      }),
       ...this.method({
         heading: COLOR_BY_CSS_COLOR_SPACE,
         code: COLOR_BY_CSS_COLOR_SPACE_CODE,
-        params: COLOR_BY_CSS_COLOR_SPACE_PARAMS,
       }),
-      ...this.method({ heading: HUMAN, code: HUMAN_CODE, params: [] }),
+      ...this.method({ heading: HUMAN, code: HUMAN_CODE }),
     ])
   }
 }

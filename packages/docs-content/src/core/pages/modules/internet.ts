@@ -3,9 +3,9 @@ import { ModulePage } from "./module-page"
 import { BROWSER_CODE } from "./internet/domain/browser"
 import { DOMAIN_NAME_CODE } from "./internet/domain/domain-name"
 import { DOMAIN_SUFFIX_CODE } from "./internet/domain/domain-suffix"
-import { EMAIL_CODE, EMAIL_PARAMS } from "./internet/domain/email"
+import { EMAIL_CODE } from "./internet/domain/email"
 import { EMAIL_PROVIDER_CODE } from "./internet/domain/email-provider"
-import { EMOJI_CODE, EMOJI_PARAMS } from "./internet/domain/emoji"
+import { EMOJI_CODE } from "./internet/domain/emoji"
 import { HTTP_METHOD_CODE } from "./internet/domain/http-method"
 import { HTTP_STATUS_CODE_CODE } from "./internet/domain/http-status-code"
 import { IP_CODE } from "./internet/domain/ip"
@@ -14,12 +14,12 @@ import { IPV6_CODE } from "./internet/domain/ipv6"
 import { LOCALE_CODE } from "./internet/domain/locale"
 import { MAC_CODE } from "./internet/domain/mac"
 import { OAUTH_PROVIDER_CODE } from "./internet/domain/oauth-provider"
-import { PASSWORD_CODE, PASSWORD_PARAMS } from "./internet/domain/password"
+import { PASSWORD_CODE } from "./internet/domain/password"
 import { PORT_CODE } from "./internet/domain/port"
 import { PROTOCOL_CODE } from "./internet/domain/protocol"
 import { URL_CODE } from "./internet/domain/url"
 import { USER_AGENT_CODE } from "./internet/domain/user-agent"
-import { USERNAME_CODE, USERNAME_PARAMS } from "./internet/domain/username"
+import { USERNAME_CODE } from "./internet/domain/username"
 
 export const BROWSER_TITLE = new Heading({
   level: HeadingLevel.Two,
@@ -168,26 +168,41 @@ export class InternetPage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: BROWSER_TITLE, code: BROWSER_CODE, params: [] }),
-      ...this.method({ heading: DOMAIN_NAME_TITLE, code: DOMAIN_NAME_CODE, params: [] }),
-      ...this.method({ heading: DOMAIN_SUFFIX, code: DOMAIN_SUFFIX_CODE, params: [] }),
-      ...this.method({ heading: EMAIL, code: EMAIL_CODE, params: EMAIL_PARAMS }),
-      ...this.method({ heading: LOCALE, code: LOCALE_CODE, params: [] }),
-      ...this.method({ heading: PORT, code: PORT_CODE, params: [] }),
-      ...this.method({ heading: PROTOCOL, code: PROTOCOL_CODE, params: [] }),
-      ...this.method({ heading: EMAIL_PROVIDER, code: EMAIL_PROVIDER_CODE, params: [] }),
-      ...this.method({ heading: PASSWORD, code: PASSWORD_CODE, params: PASSWORD_PARAMS }),
-      ...this.method({ heading: MAC, code: MAC_CODE, params: [] }),
-      ...this.method({ heading: URL, code: URL_CODE, params: [] }),
-      ...this.method({ heading: HTTP_METHOD, code: HTTP_METHOD_CODE, params: [] }),
-      ...this.method({ heading: OAUTH_PROVIDER, code: OAUTH_PROVIDER_CODE, params: [] }),
-      ...this.method({ heading: USER_AGENT, code: USER_AGENT_CODE, params: [] }),
-      ...this.method({ heading: USERNAME, code: USERNAME_CODE, params: USERNAME_PARAMS }),
-      ...this.method({ heading: HTTP_STATUS_CODE, code: HTTP_STATUS_CODE_CODE, params: [] }),
-      ...this.method({ heading: IPV4, code: IPV4_CODE, params: [] }),
-      ...this.method({ heading: IPV6, code: IPV6_CODE, params: [] }),
-      ...this.method({ heading: EMOJI, code: EMOJI_CODE, params: EMOJI_PARAMS }),
-      ...this.method({ heading: IP, code: IP_CODE, params: [] }),
+      ...this.method({ heading: BROWSER_TITLE, code: BROWSER_CODE }),
+      ...this.method({ heading: DOMAIN_NAME_TITLE, code: DOMAIN_NAME_CODE }),
+      ...this.method({ heading: DOMAIN_SUFFIX, code: DOMAIN_SUFFIX_CODE }),
+      ...this.method({
+        heading: EMAIL,
+        code: EMAIL_CODE,
+      }),
+      ...this.method({ heading: LOCALE, code: LOCALE_CODE }),
+      ...this.method({ heading: PORT, code: PORT_CODE }),
+      ...this.method({ heading: PROTOCOL, code: PROTOCOL_CODE }),
+      ...this.method({ heading: EMAIL_PROVIDER, code: EMAIL_PROVIDER_CODE }),
+      ...this.method({
+        heading: PASSWORD,
+        code: PASSWORD_CODE,
+      }),
+      ...this.method({ heading: MAC, code: MAC_CODE }),
+      ...this.method({
+        heading: URL,
+        code: URL_CODE,
+      }),
+      ...this.method({ heading: HTTP_METHOD, code: HTTP_METHOD_CODE }),
+      ...this.method({ heading: OAUTH_PROVIDER, code: OAUTH_PROVIDER_CODE }),
+      ...this.method({ heading: USER_AGENT, code: USER_AGENT_CODE }),
+      ...this.method({
+        heading: USERNAME,
+        code: USERNAME_CODE,
+      }),
+      ...this.method({ heading: HTTP_STATUS_CODE, code: HTTP_STATUS_CODE_CODE }),
+      ...this.method({ heading: IPV4, code: IPV4_CODE }),
+      ...this.method({ heading: IPV6, code: IPV6_CODE }),
+      ...this.method({
+        heading: EMOJI,
+        code: EMOJI_CODE,
+      }),
+      ...this.method({ heading: IP, code: IP_CODE }),
     ])
   }
 }

@@ -1,12 +1,12 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { PARAGRAPH_CODE, PARAGRAPH_PARAMS } from "./lorem/domain/paragraph"
-import { PARAGRAPHS_CODE, PARAGRAPHS_PARAMS } from "./lorem/domain/paragraphs"
-import { SENTENCE_CODE, SENTENCE_PARAMS } from "./lorem/domain/sentence"
-import { SENTENCES_CODE, SENTENCES_PARAMS } from "./lorem/domain/sentences"
-import { SLUG_CODE, SLUG_PARAMS } from "./lorem/domain/slug"
+import { PARAGRAPH_CODE } from "./lorem/domain/paragraph"
+import { PARAGRAPHS_CODE } from "./lorem/domain/paragraphs"
+import { SENTENCE_CODE } from "./lorem/domain/sentence"
+import { SENTENCES_CODE } from "./lorem/domain/sentences"
+import { SLUG_CODE } from "./lorem/domain/slug"
 import { WORD_CODE } from "./lorem/domain/word"
-import { WORDS_CODE, WORDS_PARAMS } from "./lorem/domain/words"
+import { WORDS_CODE } from "./lorem/domain/words"
 
 export const SLUG = new Heading({
   level: HeadingLevel.Two,
@@ -64,13 +64,31 @@ export class LoremPage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: SLUG, code: SLUG_CODE, params: SLUG_PARAMS }),
-      ...this.method({ heading: PARAGRAPHS, code: PARAGRAPHS_CODE, params: PARAGRAPHS_PARAMS }),
-      ...this.method({ heading: SENTENCES, code: SENTENCES_CODE, params: SENTENCES_PARAMS }),
-      ...this.method({ heading: WORDS, code: WORDS_CODE, params: WORDS_PARAMS }),
-      ...this.method({ heading: PARAGRAPH, code: PARAGRAPH_CODE, params: PARAGRAPH_PARAMS }),
-      ...this.method({ heading: SENTENCE, code: SENTENCE_CODE, params: SENTENCE_PARAMS }),
-      ...this.method({ heading: WORD, code: WORD_CODE, params: [] }),
+      ...this.method({
+        heading: SLUG,
+        code: SLUG_CODE,
+      }),
+      ...this.method({
+        heading: PARAGRAPHS,
+        code: PARAGRAPHS_CODE,
+      }),
+      ...this.method({
+        heading: SENTENCES,
+        code: SENTENCES_CODE,
+      }),
+      ...this.method({
+        heading: WORDS,
+        code: WORDS_CODE,
+      }),
+      ...this.method({
+        heading: PARAGRAPH,
+        code: PARAGRAPH_CODE,
+      }),
+      ...this.method({
+        heading: SENTENCE,
+        code: SENTENCE_CODE,
+      }),
+      ...this.method({ heading: WORD, code: WORD_CODE }),
     ])
   }
 }

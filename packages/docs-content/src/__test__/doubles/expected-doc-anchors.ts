@@ -276,7 +276,7 @@ export const EXPECTED_DOC_ANCHORS: {
       "amount",
       "currency_money_name",
       "money_code",
-      "litecoin",
+      "litecoin_address",
     ],
   },
   {

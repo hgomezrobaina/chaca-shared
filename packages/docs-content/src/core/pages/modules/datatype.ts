@@ -1,17 +1,17 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { ALPHA_NUMERIC_CODE, ALPHA_NUMERIC_PARAMS } from "./datatype/domain/alpha-numeric"
-import { BIGINT_CODE, BIGINT_PARAMS } from "./datatype/domain/bigint"
-import { BINARY_CODE_CODE, BINARY_CODE_PARAMS } from "./datatype/domain/binary-code"
+import { ALPHA_NUMERIC_CODE } from "./datatype/domain/alpha-numeric"
+import { BIGINT_CODE } from "./datatype/domain/bigint"
+import { BINARY_CODE_CODE } from "./datatype/domain/binary-code"
 import { BOOLEAN_CODE } from "./datatype/domain/boolean"
-import { CHARACTER_CODE, CHARACTER_PARAMS } from "./datatype/domain/character"
-import { CHARACTERS_CODE, CHARACTERS_PARAMS } from "./datatype/domain/characters"
-import { FLOAT_CODE, FLOAT_PARAMS } from "./datatype/domain/float"
-import { HEXADECIMAL_CODE, HEXADECIMAL_PARAMS } from "./datatype/domain/hexadecimal"
-import { INT_CODE, INT_PARAMS } from "./datatype/domain/int"
-import { MATRIX_CODE, MATRIX_PARAMS } from "./datatype/domain/matrix"
-import { NUMBER_CODE, NUMBER_PARAMS } from "./datatype/domain/number"
-import { OCTAL_CODE, OCTAL_PARAMS } from "./datatype/domain/octal"
+import { CHARACTER_CODE } from "./datatype/domain/character"
+import { CHARACTERS_CODE } from "./datatype/domain/characters"
+import { FLOAT_CODE } from "./datatype/domain/float"
+import { HEXADECIMAL_CODE } from "./datatype/domain/hexadecimal"
+import { INT_CODE } from "./datatype/domain/int"
+import { MATRIX_CODE } from "./datatype/domain/matrix"
+import { NUMBER_CODE } from "./datatype/domain/number"
+import { OCTAL_CODE } from "./datatype/domain/octal"
 import { SPECIAL_CHARACTER_CODE } from "./datatype/domain/special-character"
 
 export const SPECIAL_CHARACTER = new Heading({
@@ -112,23 +112,52 @@ export class DatatypePage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: SPECIAL_CHARACTER, code: SPECIAL_CHARACTER_CODE, params: [] }),
-      ...this.method({ heading: BOOLEAN, code: BOOLEAN_CODE, params: [] }),
-      ...this.method({ heading: INT, code: INT_CODE, params: INT_PARAMS }),
-      ...this.method({ heading: FLOAT, code: FLOAT_CODE, params: FLOAT_PARAMS }),
-      ...this.method({ heading: NUMBER, code: NUMBER_CODE, params: NUMBER_PARAMS }),
-      ...this.method({ heading: HEXADECIMAL, code: HEXADECIMAL_CODE, params: HEXADECIMAL_PARAMS }),
-      ...this.method({ heading: MATRIX, code: MATRIX_CODE, params: MATRIX_PARAMS }),
-      ...this.method({ heading: CHARACTERS, code: CHARACTERS_CODE, params: CHARACTERS_PARAMS }),
-      ...this.method({ heading: BINARY_CODE, code: BINARY_CODE_CODE, params: BINARY_CODE_PARAMS }),
+      ...this.method({ heading: SPECIAL_CHARACTER, code: SPECIAL_CHARACTER_CODE }),
+      ...this.method({ heading: BOOLEAN, code: BOOLEAN_CODE }),
+      ...this.method({
+        heading: INT,
+        code: INT_CODE,
+      }),
+      ...this.method({
+        heading: FLOAT,
+        code: FLOAT_CODE,
+      }),
+      ...this.method({
+        heading: NUMBER,
+        code: NUMBER_CODE,
+      }),
+      ...this.method({
+        heading: HEXADECIMAL,
+        code: HEXADECIMAL_CODE,
+      }),
+      ...this.method({
+        heading: MATRIX,
+        code: MATRIX_CODE,
+      }),
+      ...this.method({
+        heading: CHARACTERS,
+        code: CHARACTERS_CODE,
+      }),
+      ...this.method({
+        heading: BINARY_CODE,
+        code: BINARY_CODE_CODE,
+      }),
       ...this.method({
         heading: ALPHANUMERIC,
         code: ALPHA_NUMERIC_CODE,
-        params: ALPHA_NUMERIC_PARAMS,
       }),
-      ...this.method({ heading: OCTAL, code: OCTAL_CODE, params: OCTAL_PARAMS }),
-      ...this.method({ heading: CHARACTER, code: CHARACTER_CODE, params: CHARACTER_PARAMS }),
-      ...this.method({ heading: BIGINT, code: BIGINT_CODE, params: BIGINT_PARAMS }),
+      ...this.method({
+        heading: OCTAL,
+        code: OCTAL_CODE,
+      }),
+      ...this.method({
+        heading: CHARACTER,
+        code: CHARACTER_CODE,
+      }),
+      ...this.method({
+        heading: BIGINT,
+        code: BIGINT_CODE,
+      }),
     ])
   }
 }

@@ -1,10 +1,10 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
 import { CARDINAL_DIRECTION_CODE } from "./address/domain/cardinal"
-import { COUNTRY_CODE as COUNTRY_CODE_DATA, COUNTRY_PARAMS } from "./address/domain/country"
+import { COUNTRY_CODE as COUNTRY_CODE_DATA } from "./address/domain/country"
 import { COUNTRY_CODE_CODE } from "./address/domain/country-code"
-import { LATITUDE_CODE, LATITUDE_PARAMS } from "./address/domain/latitude"
-import { LONGITUDE_CODE, LONGITUDE_PARAMS } from "./address/domain/longitude"
+import { LATITUDE_CODE } from "./address/domain/latitude"
+import { LONGITUDE_CODE } from "./address/domain/longitude"
 import { ORDINAL_DIRECTION_CODE } from "./address/domain/ordinal-direction"
 import { TIME_ZONE_CODE } from "./address/domain/time-zone"
 import { ZIP_CODE_CODE } from "./address/domain/zip"
@@ -74,13 +74,22 @@ export class AddressPage extends ModulePage {
   content(): DocContent {
     return new DocContent([
       ...this.method({ heading: ZIP_CODE, code: ZIP_CODE_CODE, params: ZIP_PARAMS }),
-      ...this.method({ heading: TIME_ZONE, code: TIME_ZONE_CODE, params: [] }),
-      ...this.method({ heading: CARDINAL_DIRECTION, code: CARDINAL_DIRECTION_CODE, params: [] }),
-      ...this.method({ heading: COUNTRY, code: COUNTRY_CODE_DATA, params: COUNTRY_PARAMS }),
-      ...this.method({ heading: COUNTRY_CODE, code: COUNTRY_CODE_CODE, params: [] }),
-      ...this.method({ heading: ORDINAL_DIRECTION, code: ORDINAL_DIRECTION_CODE, params: [] }),
-      ...this.method({ heading: LONGITUDE, code: LONGITUDE_CODE, params: LONGITUDE_PARAMS }),
-      ...this.method({ heading: LATITUDE, code: LATITUDE_CODE, params: LATITUDE_PARAMS }),
+      ...this.method({ heading: TIME_ZONE, code: TIME_ZONE_CODE }),
+      ...this.method({ heading: CARDINAL_DIRECTION, code: CARDINAL_DIRECTION_CODE }),
+      ...this.method({
+        heading: COUNTRY,
+        code: COUNTRY_CODE_DATA,
+      }),
+      ...this.method({ heading: COUNTRY_CODE, code: COUNTRY_CODE_CODE }),
+      ...this.method({ heading: ORDINAL_DIRECTION, code: ORDINAL_DIRECTION_CODE }),
+      ...this.method({
+        heading: LONGITUDE,
+        code: LONGITUDE_CODE,
+      }),
+      ...this.method({
+        heading: LATITUDE,
+        code: LATITUDE_CODE,
+      }),
     ])
   }
 }

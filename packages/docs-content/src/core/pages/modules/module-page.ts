@@ -12,6 +12,7 @@ import { HttpMethod } from "../../../constants/http-method"
 import { DocPage } from "../../base/doc-page"
 import { ApiPlayground } from "../../content/api-playground"
 import { TryResult } from "../../content/try-result"
+import { paramsFor } from "./module-params"
 
 interface ModulePageProps {
   slug: string
@@ -23,7 +24,11 @@ interface ModulePageProps {
 interface MethodProps {
   heading: Heading
   code: string | null
-  params: Param[]
+  /**
+   * Solo para los métodos cuya descripción el catálogo no puede expresar —un enlace a otra
+   * página—; el resto lee sus parámetros del catálogo.
+   */
+  params?: Param[]
 }
 
 /**
@@ -51,7 +56,8 @@ export abstract class ModulePage extends DocPage {
     return `api/v1/module/${this.apiId}/${sub}`
   }
 
-  protected method({ heading, code, params }: MethodProps): DocBlock[] {
+  protected method({ heading, code, params: override }: MethodProps): DocBlock[] {
+    const params = override ?? paramsFor({ section: this.apiId, module: heading.id })
     const blocks: DocBlock[] = [heading]
 
     if (params.length > 0) {

@@ -5,6 +5,7 @@ import { ModulePage } from "../../core/pages/modules/module-page"
 import { ApiPlayground } from "../../core/content/api-playground"
 import { TryResult } from "../../core/content/try-result"
 import { FAKE_DOC_CONTEXT } from "../../testing/doc-fixtures"
+import { paramsFor } from "../../core/pages/modules/module-params"
 
 const MODULE_PAGES: ModulePage[] = []
 
@@ -65,6 +66,46 @@ describe("module pages", () => {
         expect(playground instanceof ApiPlayground && playground.bodyEnabled, page.url).toBe(
           hasParamsTable,
         )
+      })
+    }
+  })
+
+  it("show the same params the catalog declares for that method", () => {
+    // `address.zip_code` y `phone.number` enlazan su descripción a la página de
+    // `utils.replaceSymbols`: el catálogo solo guarda texto plano, así que para estos dos no se
+    // compara la descripción, solo el resto (nombre, tipo, default).
+    const WITHOUT_DESCRIPTION = new Set(["address.zip_code", "phone.number"])
+
+    for (const page of MODULE_PAGES) {
+      const blocks = page.content().blocks
+
+      blocks.forEach((block, index) => {
+        if (!(block instanceof Heading)) {
+          return
+        }
+
+        const playgroundIndex = blocks.findIndex((candidate, candidateIndex) => {
+          return candidateIndex > index && candidate instanceof ApiPlayground
+        })
+        const paramsTable = blocks.slice(index + 1, playgroundIndex).find((candidate) => {
+          return candidate instanceof ParamsTable
+        })
+        const params = paramsTable instanceof ParamsTable ? paramsTable.params : []
+        const expected = paramsFor({ section: page.apiId, module: block.id })
+
+        if (WITHOUT_DESCRIPTION.has(`${page.apiId}.${block.id}`)) {
+          const dropDescription = (list: typeof params) => {
+            return list.map(({ description, ...rest }) => {
+              return rest
+            })
+          }
+
+          expect(dropDescription(params), `${page.url}#${block.id}`).toEqual(
+            dropDescription(expected),
+          )
+        } else {
+          expect(params, `${page.url}#${block.id}`).toEqual(expected)
+        }
       })
     }
   })

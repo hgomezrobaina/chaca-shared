@@ -6,7 +6,7 @@ import { MANUFACTURER_CODE } from "./vehicle/domain/manufacturer"
 import { MODEL_CODE } from "./vehicle/domain/model"
 import { TYPE_CODE } from "./vehicle/domain/type"
 import { VEHICLE_CODE } from "./vehicle/domain/vehicle"
-import { VIN_CODE, VIN_PARAMS } from "./vehicle/domain/vin"
+import { VIN_CODE } from "./vehicle/domain/vin"
 
 export const MANUFACTURER = new Heading({
   level: HeadingLevel.Two,
@@ -64,13 +64,16 @@ export class VehiclePage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: MANUFACTURER, code: MANUFACTURER_CODE, params: [] }),
-      ...this.method({ heading: TYPE, code: TYPE_CODE, params: [] }),
-      ...this.method({ heading: BICYCLE, code: BICYCLE_CODE, params: [] }),
-      ...this.method({ heading: MODEL, code: MODEL_CODE, params: [] }),
-      ...this.method({ heading: FUEL, code: FUEL_CODE, params: [] }),
-      ...this.method({ heading: VEHICLE_METHOD, code: VEHICLE_CODE, params: [] }),
-      ...this.method({ heading: VIN, code: VIN_CODE, params: VIN_PARAMS }),
+      ...this.method({ heading: MANUFACTURER, code: MANUFACTURER_CODE }),
+      ...this.method({ heading: TYPE, code: TYPE_CODE }),
+      ...this.method({ heading: BICYCLE, code: BICYCLE_CODE }),
+      ...this.method({ heading: MODEL, code: MODEL_CODE }),
+      ...this.method({ heading: FUEL, code: FUEL_CODE }),
+      ...this.method({ heading: VEHICLE_METHOD, code: VEHICLE_CODE }),
+      ...this.method({
+        heading: VIN,
+        code: VIN_CODE,
+      }),
     ])
   }
 }

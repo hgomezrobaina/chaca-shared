@@ -2,7 +2,7 @@ import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
 import { CUID_CODE } from "./id/domain/cuid"
 import { MONGODB_ID_CODE } from "./id/domain/mongo-id"
-import { NANOID_CODE, NANOID_PARAMS } from "./id/domain/nanoid"
+import { NANOID_CODE } from "./id/domain/nanoid"
 import { ULID_CODE } from "./id/domain/ulid"
 import { UUID_CODE } from "./id/domain/uuid"
 
@@ -48,11 +48,14 @@ export class IdPage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: UUID, code: UUID_CODE, params: [] }),
-      ...this.method({ heading: MONGODB_ID, code: MONGODB_ID_CODE, params: [] }),
-      ...this.method({ heading: NANOID, code: NANOID_CODE, params: NANOID_PARAMS }),
-      ...this.method({ heading: CUID, code: CUID_CODE, params: [] }),
-      ...this.method({ heading: ULID, code: ULID_CODE, params: [] }),
+      ...this.method({ heading: UUID, code: UUID_CODE }),
+      ...this.method({ heading: MONGODB_ID, code: MONGODB_ID_CODE }),
+      ...this.method({
+        heading: NANOID,
+        code: NANOID_CODE,
+      }),
+      ...this.method({ heading: CUID, code: CUID_CODE }),
+      ...this.method({ heading: ULID, code: ULID_CODE }),
     ])
   }
 }

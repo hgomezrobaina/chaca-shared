@@ -130,21 +130,21 @@ export class AnimalPage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: DOG, code: DOG_CODE, params: [] }),
-      ...this.method({ heading: BEAR, code: BEAR_CODE, params: [] }),
-      ...this.method({ heading: BIRD, code: BIRD_CODE, params: [] }),
-      ...this.method({ heading: CAT, code: CAT_CODE, params: [] }),
-      ...this.method({ heading: CETACEAN, code: CETACEAN_CODE, params: [] }),
-      ...this.method({ heading: COW, code: COW_CODE, params: [] }),
-      ...this.method({ heading: CROCODILIA, code: CROCODILIA_CODE, params: [] }),
-      ...this.method({ heading: FISH, code: FISH_CODE, params: [] }),
-      ...this.method({ heading: HORSE, code: HORSE_CODE, params: [] }),
-      ...this.method({ heading: INSECT, code: INSECT_CODE, params: [] }),
-      ...this.method({ heading: LION, code: LION_CODE, params: [] }),
-      ...this.method({ heading: RABBIT, code: RABBIT_CODE, params: [] }),
-      ...this.method({ heading: RODENT, code: RODENT_CODE, params: [] }),
-      ...this.method({ heading: SNAKE, code: SNAKE_CODE, params: [] }),
-      ...this.method({ heading: TYPE, code: TYPE_CODE, params: [] }),
+      ...this.method({ heading: DOG, code: DOG_CODE }),
+      ...this.method({ heading: BEAR, code: BEAR_CODE }),
+      ...this.method({ heading: BIRD, code: BIRD_CODE }),
+      ...this.method({ heading: CAT, code: CAT_CODE }),
+      ...this.method({ heading: CETACEAN, code: CETACEAN_CODE }),
+      ...this.method({ heading: COW, code: COW_CODE }),
+      ...this.method({ heading: CROCODILIA, code: CROCODILIA_CODE }),
+      ...this.method({ heading: FISH, code: FISH_CODE }),
+      ...this.method({ heading: HORSE, code: HORSE_CODE }),
+      ...this.method({ heading: INSECT, code: INSECT_CODE }),
+      ...this.method({ heading: LION, code: LION_CODE }),
+      ...this.method({ heading: RABBIT, code: RABBIT_CODE }),
+      ...this.method({ heading: RODENT, code: RODENT_CODE }),
+      ...this.method({ heading: SNAKE, code: SNAKE_CODE }),
+      ...this.method({ heading: TYPE, code: TYPE_CODE }),
     ])
   }
 }

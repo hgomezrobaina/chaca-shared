@@ -4,18 +4,17 @@ import {
   Heading,
   HeadingLevel,
   Paragraph,
-  Param,
   Text,
 } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
-import { UNIFORM_CODE, UNIFORM_PARAMS } from "./distribution/domain/uniform"
-import { NORMAL_CODE, NORMAL_PARAMS } from "./distribution/domain/normal"
-import { LOG_NORMAL_CODE, LOG_NORMAL_PARAMS } from "./distribution/domain/log-normal"
-import { EXPONENTIAL_CODE, EXPONENTIAL_PARAMS } from "./distribution/domain/exponential"
-import { PARETO_CODE, PARETO_PARAMS } from "./distribution/domain/pareto"
-import { POISSON_CODE, POISSON_PARAMS } from "./distribution/domain/poisson"
-import { GEOMETRIC_CODE, GEOMETRIC_PARAMS } from "./distribution/domain/geometric"
-import { BINOMIAL_CODE, BINOMIAL_PARAMS } from "./distribution/domain/binomial"
+import { UNIFORM_CODE } from "./distribution/domain/uniform"
+import { NORMAL_CODE } from "./distribution/domain/normal"
+import { LOG_NORMAL_CODE } from "./distribution/domain/log-normal"
+import { EXPONENTIAL_CODE } from "./distribution/domain/exponential"
+import { PARETO_CODE } from "./distribution/domain/pareto"
+import { POISSON_CODE } from "./distribution/domain/poisson"
+import { GEOMETRIC_CODE } from "./distribution/domain/geometric"
+import { BINOMIAL_CODE } from "./distribution/domain/binomial"
 
 export const UNIFORM = new Heading({
   level: HeadingLevel.Two,
@@ -77,7 +76,6 @@ interface MethodWithIntroProps {
   heading: Heading
   intro: { es: string; en: string }
   code: string
-  params: Param[]
 }
 
 export class DistributionPage extends ModulePage {
@@ -94,8 +92,8 @@ export class DistributionPage extends ModulePage {
    * el encabezado y la tabla de parámetros: una distribución, a diferencia
    * del resto de módulos, no se entiende solo por su firma.
    */
-  private methodWithIntro({ heading, intro, code, params }: MethodWithIntroProps): DocBlock[] {
-    const blocks = this.method({ heading: heading, code: code, params: params })
+  private methodWithIntro({ heading, intro, code }: MethodWithIntroProps): DocBlock[] {
+    const blocks = this.method({ heading: heading, code: code })
 
     blocks.splice(1, 0, new Paragraph([new Text(intro)]))
 
@@ -111,7 +109,6 @@ export class DistributionPage extends ModulePage {
           en: "For a random value where every number in the range is equally likely — for example, a promotional discount between a minimum and a maximum.",
         },
         code: UNIFORM_CODE,
-        params: UNIFORM_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -121,7 +118,6 @@ export class DistributionPage extends ModulePage {
           en: "For values that cluster around an average, with fewer cases the further they are from it — for example, the age of a store's customers.",
         },
         code: NORMAL_CODE,
-        params: NORMAL_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -131,7 +127,6 @@ export class DistributionPage extends ModulePage {
           en: "For values that are never negative and have a long tail toward high values — for example, purchase amounts, where most are low but a few are very high.",
         },
         code: LOG_NORMAL_CODE,
-        params: LOG_NORMAL_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -141,7 +136,6 @@ export class DistributionPage extends ModulePage {
           en: "For the time between two events that occur at a constant rate — for example, the minutes between two orders.",
         },
         code: EXPONENTIAL_CODE,
-        params: EXPONENTIAL_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -151,7 +145,6 @@ export class DistributionPage extends ModulePage {
           en: "For values where a minority accounts for most of the total — for example, sales per product, where a handful of products explain most of the sales.",
         },
         code: PARETO_CODE,
-        params: PARETO_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -161,7 +154,6 @@ export class DistributionPage extends ModulePage {
           en: "For counting how many times something happens in a fixed interval, given its average — for example, the number of units in each order.",
         },
         code: POISSON_CODE,
-        params: POISSON_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -171,7 +163,6 @@ export class DistributionPage extends ModulePage {
           en: "For counting how many attempts it takes to get the first success — for example, how many times a payment is retried until it's approved.",
         },
         code: GEOMETRIC_CODE,
-        params: GEOMETRIC_PARAMS,
       }),
 
       ...this.methodWithIntro({
@@ -181,7 +172,6 @@ export class DistributionPage extends ModulePage {
           en: "For counting how many successes come out of a fixed number of independent trials, all with the same probability — for example, how many calls out of a batch of sales attempts end in a conversion.",
         },
         code: BINOMIAL_CODE,
-        params: BINOMIAL_PARAMS,
       }),
     ])
   }

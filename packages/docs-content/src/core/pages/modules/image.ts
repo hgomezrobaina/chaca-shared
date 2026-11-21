@@ -1,6 +1,5 @@
-import { CommonType, DocContent, Heading, HeadingLevel, Param, Text } from "@chacajs/content-model"
+import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { TryResult } from "../../content/try-result"
-import { COMMON_PARAMS } from "./image/domain/params"
 import { ModulePage } from "./module-page"
 
 interface ImageMethod {
@@ -52,14 +51,6 @@ export const ANIMATED_AVATAR = new Heading({
   code: true,
 })
 
-const CATEGORY_PARAM: Param = {
-  name: "category",
-  description: [new Text({ es: "Categoría de la imagen", en: "Image category" })],
-  params: [],
-  required: false,
-  types: [CommonType.String],
-}
-
 export class ImagePage extends ModulePage {
   constructor() {
     super({
@@ -73,10 +64,16 @@ export class ImagePage extends ModulePage {
   content(): DocContent {
     return new DocContent([
       ...IMAGE_METHODS.flatMap((heading) => {
-        return this.method({ heading: heading, code: null, params: COMMON_PARAMS })
+        return this.method({
+          heading: heading,
+          code: null,
+        })
       }),
-      ...this.method({ heading: CATEGORY, code: null, params: [...COMMON_PARAMS, CATEGORY_PARAM] }),
-      ...this.method({ heading: ANIMATED_AVATAR, code: null, params: [] }),
+      ...this.method({
+        heading: CATEGORY,
+        code: null,
+      }),
+      ...this.method({ heading: ANIMATED_AVATAR, code: null }),
     ])
   }
 }

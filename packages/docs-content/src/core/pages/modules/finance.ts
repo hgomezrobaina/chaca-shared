@@ -1,7 +1,7 @@
 import { DocContent, Heading, HeadingLevel } from "@chacajs/content-model"
 import { ModulePage } from "./module-page"
 import { ACCOUNT_TYPE_CODE } from "./finance/domain/account-type"
-import { AMOUNT_CODE, AMOUNT_PARAMS } from "./finance/domain/amount"
+import { AMOUNT_CODE } from "./finance/domain/amount"
 import { BIC_CODE } from "./finance/domain/bic"
 import { BITCOIN_CODE } from "./finance/domain/bitcoin"
 import { CREDIT_CARD_CODE } from "./finance/domain/credit-card"
@@ -11,7 +11,7 @@ import { ETHEREUM_CODE } from "./finance/domain/ethereum"
 import { LITECOIN_CODE } from "./finance/domain/litecoin"
 import { MONEY_CODE_CODE } from "./finance/domain/money-code"
 import { MONEY_SYMBOL_CODE } from "./finance/domain/money-symbol"
-import { PIN_CODE, PIN_PARAMS } from "./finance/domain/pin"
+import { PIN_CODE } from "./finance/domain/pin"
 import { ROUTING_NUMBER_CODE } from "./finance/domain/routing-number"
 import { SUBSCRIPTION_PLAN_CODE } from "./finance/domain/subscription-plan"
 import { TRANSACTION_CODE } from "./finance/domain/transaction"
@@ -116,7 +116,7 @@ export const MONEY_CODE = new Heading({
 
 export const LITECOIN = new Heading({
   level: HeadingLevel.Two,
-  id: "litecoin",
+  id: "litecoin_address",
   title: { en: "litecoinAddress", es: "litecoinAddress" },
   code: true,
 })
@@ -128,21 +128,27 @@ export class FinancePage extends ModulePage {
 
   content(): DocContent {
     return new DocContent([
-      ...this.method({ heading: TRANSACTION, code: TRANSACTION_CODE, params: [] }),
-      ...this.method({ heading: SUBSCRIPTION_PLAN, code: SUBSCRIPTION_PLAN_CODE, params: [] }),
-      ...this.method({ heading: PIN, code: PIN_CODE, params: PIN_PARAMS }),
-      ...this.method({ heading: BITCOIN, code: BITCOIN_CODE, params: [] }),
-      ...this.method({ heading: CREDIT_CARD, code: CREDIT_CARD_CODE, params: [] }),
-      ...this.method({ heading: ETHEREUM, code: ETHEREUM_CODE, params: [] }),
-      ...this.method({ heading: ACCOUNT_TYPE, code: ACCOUNT_TYPE_CODE, params: [] }),
-      ...this.method({ heading: BIC, code: BIC_CODE, params: [] }),
-      ...this.method({ heading: ROUTING_NUMBER, code: ROUTING_NUMBER_CODE, params: [] }),
-      ...this.method({ heading: CREDIT_CARD_CVV, code: CREDIT_CARD_CVV_CODE, params: [] }),
-      ...this.method({ heading: MONEY_SYMBOL, code: MONEY_SYMBOL_CODE, params: [] }),
-      ...this.method({ heading: AMOUNT, code: AMOUNT_CODE, params: AMOUNT_PARAMS }),
-      ...this.method({ heading: CURRENCY_MONEY_NAME, code: CURRENCY_MONEY_NAME_CODE, params: [] }),
-      ...this.method({ heading: MONEY_CODE, code: MONEY_CODE_CODE, params: [] }),
-      ...this.method({ heading: LITECOIN, code: LITECOIN_CODE, params: [] }),
+      ...this.method({ heading: TRANSACTION, code: TRANSACTION_CODE }),
+      ...this.method({ heading: SUBSCRIPTION_PLAN, code: SUBSCRIPTION_PLAN_CODE }),
+      ...this.method({
+        heading: PIN,
+        code: PIN_CODE,
+      }),
+      ...this.method({ heading: BITCOIN, code: BITCOIN_CODE }),
+      ...this.method({ heading: CREDIT_CARD, code: CREDIT_CARD_CODE }),
+      ...this.method({ heading: ETHEREUM, code: ETHEREUM_CODE }),
+      ...this.method({ heading: ACCOUNT_TYPE, code: ACCOUNT_TYPE_CODE }),
+      ...this.method({ heading: BIC, code: BIC_CODE }),
+      ...this.method({ heading: ROUTING_NUMBER, code: ROUTING_NUMBER_CODE }),
+      ...this.method({ heading: CREDIT_CARD_CVV, code: CREDIT_CARD_CVV_CODE }),
+      ...this.method({ heading: MONEY_SYMBOL, code: MONEY_SYMBOL_CODE }),
+      ...this.method({
+        heading: AMOUNT,
+        code: AMOUNT_CODE,
+      }),
+      ...this.method({ heading: CURRENCY_MONEY_NAME, code: CURRENCY_MONEY_NAME_CODE }),
+      ...this.method({ heading: MONEY_CODE, code: MONEY_CODE_CODE }),
+      ...this.method({ heading: LITECOIN, code: LITECOIN_CODE }),
     ])
   }
 }
