@@ -8,7 +8,7 @@ import { ModulesSearcher } from "../modules-searcher"
 /**
  * `modules` is `chaca`'s singleton: every `generate()` below reads through it, so `es` must be
  * registered on it before any of these run (`chaca`'s silent fallback to `en` otherwise — regla 1
- * of `docs/specs/locale-completeness/requirements.md`). Scoped to this file: Vitest gives each test
+ * of `docs/specs/finished/locale-completeness/requirements.md`). Scoped to this file: Vitest gives each test
  * file its own module registry, so this registration never reaches `module-generate.test.ts` or any
  * other file that imports the same singleton.
  */

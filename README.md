@@ -6,7 +6,7 @@ posts del blog, en un único sitio en vez de copiados entre `chaca-web`, `chaca-
 `chaca-videos`.
 
 Repo nuevo, cinco paquetes publicados por separado bajo el scope [`@chacajs`](https://www.npmjs.com/org/chacajs).
-Spec completo: [`docs/specs/shared-content-library/`](../docs/specs/shared-content-library) en la
+Spec completo: [`docs/specs/finished/shared-content-library/`](../docs/specs/finished/shared-content-library) en la
 raíz del workspace.
 
 ## Paquetes

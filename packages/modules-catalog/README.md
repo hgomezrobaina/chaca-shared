@@ -29,7 +29,7 @@ if (found.errors === null) {
 ## Documentación
 
 El spec completo de la extracción está en
-[`docs/specs/shared-content-library/`](../../../docs/specs/shared-content-library) en la raíz del
+[`docs/specs/finished/shared-content-library/`](../../../docs/specs/finished/shared-content-library) en la raíz del
 workspace.
 
 ## Licencia
