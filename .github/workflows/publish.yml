@@ -1,0 +1,62 @@
+name: Publish package
+
+# Se dispara con un tag "v<versión>", por ejemplo "v1.0.0", que tiene que coincidir con la versión
+# de packages/shared/package.json. El tag lo crea y lo pushea el mantenedor: nada publica solo.
+"on":
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write # necesario para el OIDC de npm trusted publishing; no hay NPM_TOKEN
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+
+      # El trusted publishing (OIDC) necesita npm >= 11.5.1; el npm que trae el runner por defecto
+      # es más viejo.
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # chaca es peerDependency y npm la instala sola: el lock la registra desde chaca 3.0.0.
+      - name: Install dependencies
+        run: npm ci
+
+      # Va antes del build: un tag equivocado tiene que fallar en segundos y sin publicar nada.
+      - name: Verify the tag matches the package.json version
+        run: |
+          PKG_VERSION=$(node -p "require('./packages/shared/package.json').version")
+          if [ "v$PKG_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "El tag $GITHUB_REF_NAME no coincide con packages/shared/package.json ($PKG_VERSION)." >&2
+            exit 1
+          fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Hace cumplir las fronteras entre áreas (import/no-restricted-paths).
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Check exports
+        run: npm run check:exports
+
+      - name: Publish
+        run: npm publish --workspace=packages/shared --provenance
