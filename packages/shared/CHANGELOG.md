@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.0.1] - 2026-11-30
+
+### Changed
+
+- Primera versión publicada desde GitHub Actions con npm Trusted Publishing (`--provenance`). Sin cambios
+  de código respecto de la 1.0.0.
+
 ## [1.0.0] - 2026-11-21
 
 ### Added
