@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it } from "vitest"
 import { resolve } from "path"
 import ts from "typescript"
 import * as publicApi from "../index"
@@ -211,18 +211,25 @@ function exportsByCharacter(): ExportsByCharacter {
 }
 
 describe("the public API of @chacajs/shared", () => {
+  let compilerView: ExportsByCharacter
+
+  // Armar el programa recorre todo el paquete: se hace una vez, no por test.
+  beforeAll(() => {
+    compilerView = exportsByCharacter()
+  })
+
   it("exports exactly the frozen runtime values", () => {
     expect(Object.keys(publicApi).sort()).toEqual([...FROZEN_VALUES].sort())
   })
 
   it("exports exactly the frozen types, each one as a type only", () => {
-    const { types } = exportsByCharacter()
+    const { types } = compilerView
 
     expect(types).toEqual([...FROZEN_TYPES].sort())
   })
 
   it("keeps every frozen value a value for the compiler too", () => {
-    const { values } = exportsByCharacter()
+    const { values } = compilerView
 
     expect(values).toEqual([...FROZEN_VALUES].sort())
   })

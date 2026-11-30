@@ -62,37 +62,59 @@ const ALLOWED: Direction[] = [
 
 const eslint = new ESLint({ cwd: REPO_ROOT })
 
-async function boundaryErrors(direction: Direction, specifier: string): Promise<string[]> {
+interface BoundaryErrorsProps {
+  direction: Direction
+  specifier: string
+}
+
+async function boundaryErrors({ direction, specifier }: BoundaryErrorsProps): Promise<string[]> {
   const filePath = resolve(SRC, direction.from, "boundary-probe.ts")
   const [result] = await eslint.lintText(`import "${specifier}"\n`, { filePath })
 
   return result.messages
-    .filter((message) => message.ruleId === RULE)
-    .map((message) => message.message)
+    .filter((message) => {
+      return message.ruleId === RULE
+    })
+    .map((message) => {
+      return message.message
+    })
 }
 
 describe("the direction between the areas of @chacajs/shared", () => {
   describe("an area that must not depend on another", () => {
     for (const direction of FORBIDDEN) {
       it(`${direction.from} cannot import ${direction.to}`, async () => {
-        const errors = await boundaryErrors(direction, `../${direction.to}`)
+        const errors = await boundaryErrors({ direction, specifier: `../${direction.to}` })
 
         expect(errors).toHaveLength(1)
       })
     }
   })
 
+  describe("the single entry point of the package", () => {
+    for (const area of Object.values(Area)) {
+      for (const specifier of ["../index", ".."]) {
+        it(`${area} cannot import it as "${specifier}"`, async () => {
+          const direction = { from: area, to: area }
+          const errors = await boundaryErrors({ direction, specifier })
+
+          expect(errors).toHaveLength(1)
+        })
+      }
+    }
+  })
+
   describe("an area that depends on another", () => {
     for (const direction of ALLOWED) {
       it(`${direction.from} can import the barrel of ${direction.to}`, async () => {
-        const errors = await boundaryErrors(direction, `../${direction.to}`)
+        const errors = await boundaryErrors({ direction, specifier: `../${direction.to}` })
 
         expect(errors).toEqual([])
       })
 
       it(`${direction.from} cannot import a file inside ${direction.to}`, async () => {
         const inner = `../${direction.to}/${INNER_FILE[direction.to]}`
-        const errors = await boundaryErrors(direction, inner)
+        const errors = await boundaryErrors({ direction, specifier: inner })
 
         expect(errors).toHaveLength(1)
       })

@@ -46,6 +46,16 @@ const BARREL_ONLY_DIRECTIONS = [
   { target: "./blog-content", from: "./param-definitions" },
 ]
 
+// Ningún área importa la entrada única (`src/index.ts`): por ahí se llega a cualquier otra área sin
+// pasar por las zonas de arriba.
+const ROOT_ENTRY_ZONES = AREAS.map((area) => {
+  return {
+    target: `./${area}`,
+    from: "./index.ts",
+    message: "Un área no importa la entrada única del paquete (`src/index.ts`).",
+  }
+})
+
 const AREA_BOUNDARIES = {
   basePath: fileURLToPath(new URL("./packages/shared/src", import.meta.url)),
   zones: [
@@ -55,6 +65,7 @@ const AREA_BOUNDARIES = {
         message: `Esta dirección entre áreas no está permitida (áreas: ${AREAS.join(", ")}).`,
       }
     }),
+    ...ROOT_ENTRY_ZONES,
     ...BARREL_ONLY_DIRECTIONS.map((zone) => {
       return {
         ...zone,

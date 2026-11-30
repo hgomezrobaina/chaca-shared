@@ -88,6 +88,9 @@ npm test
 npm run check:exports  # attw --pack: comprueba los exports en CJS y ESM
 ```
 
+[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) corre `build`, `typecheck`, `lint`, los tests y
+`check:exports` en cada push a `main` y en cada pull request, con Node 20 y 22.
+
 Las cinco áreas viven en `packages/shared/src/<área>/`. Una área solo se importa por su barrel
 (`index.ts`), y la dirección es siempre la misma: `content-model` no depende de nadie;
 `param-definitions` y `modules-catalog`, solo de `content-model`; `docs-content`, de las tres
@@ -117,8 +120,9 @@ La publicación la dispara un tag de git y la hace GitHub Actions
 
 1. Subir `version` en `packages/shared/package.json` y agregar su entrada al `CHANGELOG.md`.
 2. Commitear, y crear y subir el tag con el mismo número: `git tag v1.1.0 && git push --tags`.
-3. El workflow comprueba que el tag y el `package.json` coinciden, compila, pasa `typecheck`,
-   `lint`, los tests y `check:exports`, y publica con `--provenance`.
+3. El workflow comprueba que el commit del tag está en `main` y que el tag y el `package.json`
+   coinciden, compila, pasa `typecheck`, `lint`, los tests y `check:exports`, y publica con
+   `--provenance`.
 
 ## Documentación
 
