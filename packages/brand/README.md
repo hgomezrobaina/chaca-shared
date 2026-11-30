@@ -7,7 +7,8 @@ la API (correos) y los vídeos necesitan en común para verse como una sola marc
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@chacajs/brand`                | `BRAND`, `COLOR_MODE`, `THEME_PREFERENCE`, `resolveColorMode`, `ThemeController`, `CODE_THEME`, `SERIES_COLORS`, `EMAIL_THEME`, `LOGO_PATHS` y `CONTRAST_PAIRS`. |
 | `@chacajs/brand/css/tokens.css` | Las variables `--brand-*` de paleta y roles, en `:root` (claro) y `:root.dark` (oscuro).                                                                         |
-| `@chacajs/brand/css/theme.css`  | El tema de Tailwind v4: roles, escala tipográfica, radios, movimiento y `@font-face`.                                                                            |
+| `@chacajs/brand/css/theme.css`  | El tema de Tailwind v4: roles, escala tipográfica, radios y movimiento. Se importa con `@import` desde el CSS de la app.                                         |
+| `@chacajs/brand/css/fonts.css`  | Las `@font-face` (woff2, `font-display: swap`). Se importa desde JS, no con `@import` de Tailwind, para que el bundler resuelva las rutas de las fuentes.        |
 | `@chacajs/brand/vite`           | `brandThemePlugin({ storageKey })`: el script anti-parpadeo, los `meta theme-color`, el favicon y el manifest.                                                   |
 | `@chacajs/brand/assets/*`       | Fuentes (woff2), logos SVG, favicons, manifest y los PNG de correo y `og-default`.                                                                               |
 

@@ -99,6 +99,15 @@ function fontFaces({ typography }) {
   }).join("\n\n")
 }
 
+/**
+ * Las `@font-face` van aparte de `theme.css`: Tailwind inlina los `@import` sin reescribir
+ * las rutas relativas de `url()`, y las fuentes dejarían de encontrarse. La app importa este
+ * archivo desde JS (`import "@chacajs/brand/css/fonts.css"`), donde su bundler sí las resuelve.
+ */
+function fontsCss({ data }) {
+  return [HEADER, fontFaces({ typography: data.typography }), ""].join("\n")
+}
+
 function fontStacks({ typography }) {
   return typography.families
     .map((family) => {
@@ -135,8 +144,6 @@ function themeCss({ data }) {
     '@import "./tokens.css";',
     "",
     "@custom-variant dark (&:where(.dark, .dark *));",
-    "",
-    fontFaces({ typography: data.typography }),
     "",
     "/* Solo roles: la paleta cruda (orchid, amber, night…) no se expone a Tailwind. */",
     "@theme inline {",
@@ -176,6 +183,7 @@ export async function emitCss({ data, outDir, format }) {
   for (const [name, text] of [
     ["tokens.css", tokensCss({ data })],
     ["theme.css", themeCss({ data })],
+    ["fonts.css", fontsCss({ data })],
   ]) {
     const filepath = join(dir, name)
 
