@@ -56,6 +56,18 @@ const ROOT_ENTRY_ZONES = AREAS.map((area) => {
   }
 })
 
+// El paquete de marca no importa nada de `@chacajs/shared` (ni por nombre ni por ruta).
+const BRAND_FORBIDDEN_IMPORTS = [
+  {
+    group: ["@chacajs/shared", "@chacajs/shared/*", "**/packages/shared/**"],
+    message: "`packages/brand` no depende de `packages/shared`.",
+  },
+]
+
+const DOM_GLOBALS = ["window", "document", "localStorage", "sessionStorage", "navigator"].map(
+  (name) => ({ name, message: "Solo `ThemeController` toca el DOM en `packages/brand`." }),
+)
+
 const AREA_BOUNDARIES = {
   basePath: fileURLToPath(new URL("./packages/shared/src", import.meta.url)),
   zones: [
@@ -111,7 +123,6 @@ export default tseslint.config(
     },
     rules: {
       "no-duplicate-imports": "error",
-      "import/no-restricted-paths": ["error", AREA_BOUNDARIES],
       "import/no-unresolved": "error",
       "require-yield": "error",
       "no-console": "error",
@@ -120,6 +131,38 @@ export default tseslint.config(
       // `Module.generate(args)` es una firma uniforme para los 165 módulos del catálogo; 112 no
       // usan `args` porque no aceptan argumentos, y no son una variable sin usar olvidada.
       "@typescript-eslint/no-unused-vars": ["error", { args: "none" }],
+    },
+  },
+
+  // Los scripts de generación corren en Node.
+  {
+    files: ["packages/*/scripts/**/*.mjs"],
+    languageOptions: {
+      globals: { console: "readonly", process: "readonly" },
+    },
+  },
+
+  // Las fronteras entre áreas son solo de `packages/shared`.
+  {
+    files: ["packages/shared/**/*.ts"],
+    rules: {
+      "import/no-restricted-paths": ["error", AREA_BOUNDARIES],
+    },
+  },
+
+  // `packages/brand` no depende de `shared` y no toca el DOM: el único archivo que lo hace es
+  // `ThemeController`, que es justo lo que existe para aplicar el tema en `<html>`.
+  {
+    files: ["packages/brand/src/**/*.ts"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: BRAND_FORBIDDEN_IMPORTS }],
+      "no-restricted-globals": ["error", ...DOM_GLOBALS],
+    },
+  },
+  {
+    files: ["packages/brand/src/theme/theme-controller.ts"],
+    rules: {
+      "no-restricted-globals": "off",
     },
   },
 )

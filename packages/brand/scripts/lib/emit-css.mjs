@@ -1,0 +1,184 @@
+import { mkdirSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+
+const HEADER =
+  "/* Generado por scripts/generate.mjs desde el repo chaca-brand. No editar a mano:\n" +
+  "   corre `npm run generate --workspace=packages/brand`. */\n"
+
+/**
+ * Los ejes variables de cada archivo (chaca-brand/assets/fonts/CREDITS.md). Un archivo nuevo en
+ * `brand.json` sin su fila aquí rompe la generación.
+ */
+const FACES = [
+  {
+    family: "Bricolage Grotesque",
+    file: "BricolageGrotesque",
+    weight: "200 800",
+    stretch: "75% 100%",
+  },
+  { family: "Instrument Sans", file: "InstrumentSans", weight: "400 700", stretch: "75% 100%" },
+  {
+    family: "Instrument Sans",
+    file: "InstrumentSans-Italic",
+    weight: "400 700",
+    stretch: "75% 100%",
+    style: "italic",
+  },
+  { family: "JetBrains Mono", file: "JetBrainsMono", weight: "100 800" },
+]
+
+/** Entradas de la paleta de `brand.json` que son roles (viven por tema, no en la paleta cruda). */
+const INTERFACE_ROLE_IDS = new Set([
+  "bg",
+  "surface",
+  "text",
+  "text-muted",
+  "link",
+  "on-primary",
+  "on-accent",
+])
+
+const FONT_VARIABLES = { display: "--font-display", body: "--font-body", mono: "--font-mono" }
+
+function declarations({ values, prefix }) {
+  return Object.entries(values)
+    .map(([name, value]) => `  --${prefix}${name}: ${value};`)
+    .join("\n")
+}
+
+function tokensCss({ data }) {
+  const modeRoles = (mode) =>
+    declarations({
+      values: Object.fromEntries(
+        Object.entries(data.roles).map(([name, pair]) => [name, pair[mode]]),
+      ),
+      prefix: "brand-",
+    })
+
+  return [
+    HEADER,
+    ":root {",
+    "  color-scheme: light;",
+    declarations({
+      values: Object.fromEntries(
+        Object.entries(data.palette).filter(([id]) => !INTERFACE_ROLE_IDS.has(id)),
+      ),
+      prefix: "brand-palette-",
+    }),
+    modeRoles("light"),
+    "}",
+    "",
+    ":root.dark {",
+    "  color-scheme: dark;",
+    modeRoles("dark"),
+    "}",
+    "",
+  ].join("\n")
+}
+
+function fontFaces({ typography }) {
+  const known = new Set(typography.families.flatMap((family) => family.files))
+
+  return FACES.map((face) => {
+    const file = [...known].find((path) => path.endsWith(`/${face.file}.ttf`))
+
+    if (!file) {
+      throw new Error(`brand.json no declara la fuente ${face.file}.ttf`)
+    }
+
+    return [
+      "@font-face {",
+      `  font-family: "${face.family}";`,
+      `  src: url("../assets/fonts/${face.file}.woff2") format("woff2");`,
+      `  font-weight: ${face.weight};`,
+      ...(face.stretch ? [`  font-stretch: ${face.stretch};`] : []),
+      `  font-style: ${face.style ?? "normal"};`,
+      "  font-display: swap;",
+      "}",
+    ].join("\n")
+  }).join("\n\n")
+}
+
+function fontStacks({ typography }) {
+  return typography.families
+    .map((family) => {
+      const stack = [
+        `"${family.family}"`,
+        ...family.fallback.map((name) => (name.includes(" ") ? `"${name}"` : name)),
+      ]
+
+      return `  ${FONT_VARIABLES[family.id]}: ${stack.join(", ")};`
+    })
+    .join("\n")
+}
+
+function themeCss({ data }) {
+  const roleNames = Object.keys(data.roles)
+  const colors = roleNames.map((name) => `  --color-${name}: var(--brand-${name});`).join("\n")
+  const scale = Object.entries(data.typography.scale)
+    .map(([name, px]) => `  --text-${name}: ${px / 16}rem;`)
+    .join("\n")
+  const radii = Object.entries(data.radii)
+    .filter(([name]) => name !== "none")
+    .map(([name, px]) => `  --radius-${name}: ${px}px;`)
+    .join("\n")
+  const { durations, easing } = data.motion
+  const motion = [
+    ...Object.entries(durations).map(([name, ms]) => `  --duration-${name}: ${ms}ms;`),
+    ...Object.entries(easing).map(
+      ([name, curve]) => `  --ease-${name}: cubic-bezier(${curve.join(", ")});`,
+    ),
+  ].join("\n")
+
+  return [
+    HEADER,
+    '@import "./tokens.css";',
+    "",
+    "@custom-variant dark (&:where(.dark, .dark *));",
+    "",
+    fontFaces({ typography: data.typography }),
+    "",
+    "/* Solo roles: la paleta cruda (orchid, amber, night…) no se expone a Tailwind. */",
+    "@theme inline {",
+    colors,
+    "",
+    fontStacks({ typography: data.typography }),
+    "",
+    scale,
+    "",
+    radii,
+    "",
+    motion,
+    "}",
+    "",
+    "@layer base {",
+    "  html {",
+    "    font-family: var(--font-body);",
+    "  }",
+    "",
+    "  code,",
+    "  kbd,",
+    "  pre,",
+    "  samp {",
+    "    font-family: var(--font-mono);",
+    "    font-variant-ligatures: none;",
+    "  }",
+    "}",
+    "",
+  ].join("\n")
+}
+
+export async function emitCss({ data, outDir, format }) {
+  const dir = join(outDir, "css")
+
+  mkdirSync(dir, { recursive: true })
+
+  for (const [name, text] of [
+    ["tokens.css", tokensCss({ data })],
+    ["theme.css", themeCss({ data })],
+  ]) {
+    const filepath = join(dir, name)
+
+    writeFileSync(filepath, await format({ filepath, text }))
+  }
+}

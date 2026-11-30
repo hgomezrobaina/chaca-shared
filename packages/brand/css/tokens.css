@@ -1,0 +1,78 @@
+/* Generado por scripts/generate.mjs desde el repo chaca-brand. No editar a mano:
+   corre `npm run generate --workspace=packages/brand`. */
+
+:root {
+  color-scheme: light;
+  --brand-palette-orchid: #a13fc4;
+  --brand-palette-orchid-400: #d176f4;
+  --brand-palette-orchid-700: #7f1ba0;
+  --brand-palette-amber: #ffb000;
+  --brand-palette-night: #17111c;
+  --brand-palette-night-raised: #1d1424;
+  --brand-palette-bruma: #faf7fb;
+  --brand-palette-bruma-raised: #f4eef7;
+  --brand-palette-ink: #1d1424;
+  --brand-palette-nacar: #f4eef7;
+  --brand-palette-mist: #6f6577;
+  --brand-palette-mist-400: #a89fb0;
+  --brand-palette-white: #ffffff;
+  --brand-palette-success: #2a7d57;
+  --brand-palette-danger: #ba0d01;
+  --brand-palette-info: #00476c;
+  --brand-palette-warning: #976000;
+  --brand-palette-success-dark: #75bfab;
+  --brand-palette-danger-dark: #ec5a63;
+  --brand-palette-info-dark: #8ae3ff;
+  --brand-bg: #faf7fb;
+  --brand-surface: #f4eef7;
+  --brand-surface-2: #e9e3ed;
+  --brand-border: #dedae1;
+  --brand-border-strong: #8b8291;
+  --brand-text: #1d1424;
+  --brand-text-muted: #6f6577;
+  --brand-link: #a13fc4;
+  --brand-primary: #a13fc4;
+  --brand-primary-hover: #7f1ba0;
+  --brand-on-primary: #ffffff;
+  --brand-primary-subtle: #f7f0fa;
+  --brand-accent: #ffb000;
+  --brand-on-accent: #1d1424;
+  --brand-focus: #a13fc4;
+  --brand-success: #2a7d57;
+  --brand-danger: #ba0d01;
+  --brand-info: #00476c;
+  --brand-warning: #976000;
+  --brand-warning-subtle: #fff6e0;
+  --brand-series-chaca: #a13fc4;
+  --brand-series-faker: #976000;
+  --brand-series-chance: #00476c;
+  --brand-series-falso: #2a7d57;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --brand-bg: #17111c;
+  --brand-surface: #1d1424;
+  --brand-surface-2: #281f2f;
+  --brand-border: #342d3a;
+  --brand-border-strong: #6e6675;
+  --brand-text: #f4eef7;
+  --brand-text-muted: #a89fb0;
+  --brand-link: #d176f4;
+  --brand-primary: #a13fc4;
+  --brand-primary-hover: #7f1ba0;
+  --brand-on-primary: #ffffff;
+  --brand-primary-subtle: #351c41;
+  --brand-accent: #ffb000;
+  --brand-on-accent: #1d1424;
+  --brand-focus: #d176f4;
+  --brand-success: #75bfab;
+  --brand-danger: #ec5a63;
+  --brand-info: #8ae3ff;
+  --brand-warning: #ffb000;
+  --brand-warning-subtle: #382720;
+  --brand-series-chaca: #d176f4;
+  --brand-series-faker: #ffb000;
+  --brand-series-chance: #8ae3ff;
+  --brand-series-falso: #75bfab;
+}

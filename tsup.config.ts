@@ -1,11 +1,11 @@
 import { Options } from "tsup"
 
 /**
- * Base compartida de los paquetes del workspace (hoy uno solo, `packages/shared`). Cada
+ * Base compartida de los paquetes del workspace (`packages/shared` y `packages/brand`). Cada
  * `packages/*\/tsup.config.ts` la extiende con su propio `entry` — imita
  * `chaca/tsup.config.ts:3-10`.
  *
- * `platform: "neutral"` porque el paquete no toca `fs` ni el DOM: el mismo
+ * `platform: "neutral"` porque los paquetes no tocan `fs`: el mismo
  * build sirve a Vite (chaca-web), a Node/NestJS (chaca-web-server) y a
  * Remotion (chaca-videos).
  */

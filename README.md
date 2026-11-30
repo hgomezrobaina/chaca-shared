@@ -1,63 +1,68 @@
 # chaca-shared
 
-Librería compartida del contenido de [chaca](https://github.com/hgomezrobaina/chaca): el sistema
-de clases con el que se escribe todo el contenido, el catálogo de módulos, la documentación y los
-posts del blog, en un único sitio en vez de copiados entre `chaca-web`, `chaca-web-server` y
-`chaca-videos`.
+Lo que [chaca](https://github.com/hgomezrobaina/chaca) comparte entre sus repos: el contenido (el
+sistema de clases, el catálogo de módulos, la documentación y los posts del blog) y la marca (tokens,
+tema, logo y fuentes), en un único sitio en vez de copiados entre `chaca-web`, `chaca-web-server`,
+`chaca-backoffice` y `chaca-videos`.
 
-Repo nuevo, cinco paquetes publicados por separado bajo el scope [`@chacajs`](https://www.npmjs.com/org/chacajs).
-Spec completo: [`docs/specs/finished/shared-content-library/`](../docs/specs/finished/shared-content-library) en la
-raíz del workspace.
+Dos paquetes publicados por separado bajo el scope [`@chacajs`](https://www.npmjs.com/org/chacajs).
+Specs: [`shared-content-library`](../docs/specs/finished/shared-content-library) y
+[`single-shared-package`](../docs/specs/finished/single-shared-package) (el contenido) y
+[`brand-rollout`](../docs/specs/in-progress/brand-rollout) (la marca), en la raíz del workspace.
 
 ## Paquetes
 
-| Paquete | Qué es | Depende de |
-|---|---|---|
-| [`@chacajs/content-model`](./packages/content-model) | El sistema de clases con el que se escribe todo el contenido: bloques, nodos en línea, `DocContent` y los tipos de i18n (`Languages`, `TranslationConfig`). No depende de nadie. | — |
-| [`@chacajs/param-definitions`](./packages/param-definitions) | Qué significa cada parámetro de exportación (csv, json, python…), compartido por la documentación, el blog y el formulario de exportación de `chaca-web`. | `content-model` |
-| [`@chacajs/modules-catalog`](./packages/modules-catalog) | Los módulos del playground y de la API: metadatos y generador de cada uno, en un único sitio. | `content-model`; `chaca` como `peerDependency` |
-| [`@chacajs/docs-content`](./packages/docs-content) | Las páginas de la documentación de chaca. | `content-model`, `param-definitions` |
-| [`@chacajs/blog-content`](./packages/blog-content) | Los posts del blog de chaca. | `content-model`, `param-definitions` |
+| Paquete                                | Qué es                                                                                                                                                                                                | Depende de                    |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| [`@chacajs/shared`](./packages/shared) | El contenido compartido: el modelo de clases, los parámetros de exportación, el catálogo de módulos, la documentación y el blog.                                                                      | `chaca` como `peerDependency` |
+| [`@chacajs/brand`](./packages/brand)   | La marca para el código: roles de color en claro y oscuro, tipografía, tema, logo, fuentes y constantes de correo, más el plugin de Vite del tema. Lo generado se commitea a partir de `chaca-brand`. | —                             |
 
-El árbol de dependencias es siempre `content-model` en la base; ninguno de los cinco tiene ciclos.
+Los dos son independientes: `brand` no importa nada de `shared` y no toca el DOM salvo en
+`ThemeController` (lo hace cumplir el lint).
 
 ## Desarrollo
 
 ```bash
 npm install
-npm run build        # tsup en los cinco paquetes
-npm run typecheck     # tsc --noEmit en los cinco
+npm run build         # tsup en los dos paquetes
+npm run typecheck     # tsc --noEmit en los dos
 npm run lint
 npm run test
 npm run check:exports # attw --pack: verifica el empaquetado dual CJS/ESM
 ```
 
-Mientras se migra contenido desde `chaca-web`, `chaca-web-server` y `chaca-videos`, esos tres repos
-consumen estos paquetes por ruta local (`file:../chaca-shared/packages/<paquete>`). No se publica
-nada hasta que la migración completa esté en verde.
+Los consumidores usan los paquetes por ruta local mientras se desarrolla
+(`file:../chaca-shared/packages/<paquete>`). El día del lanzamiento cambian a la versión publicada.
 
 ## Publicar
 
-Lo hace quien mantiene el repo, no un agente: crear el repo en GitHub, confirmar o reclamar la
-organización [`chacajs`](https://www.npmjs.com/org/chacajs) en npm, y luego, **en orden de
-dependencias** (primero `content-model`, al final `docs-content`/`blog-content`):
+Lo hace quien mantiene el repo, no un agente. Cada paquete se versiona y se publica por separado,
+con un tag `<paquete>@<versión>` donde `<paquete>` es la carpeta de `packages/`:
 
 ```bash
-cd packages/content-model && npm publish --access public
-cd packages/param-definitions && npm publish --access public
-cd packages/modules-catalog && npm publish --access public
-cd packages/docs-content && npm publish --access public
-cd packages/blog-content && npm publish --access public
+# 1. Subir la versión en packages/<paquete>/package.json y anotarla en su CHANGELOG.md; commit a main.
+# 2. Crear y empujar el tag:
+git tag shared@1.0.2 && git push origin shared@1.0.2
+git tag brand@1.0.0 && git push origin brand@1.0.0
 ```
 
-Antes de publicar, reemplazar en cada consumidor (`chaca-web`, `chaca-web-server`, `chaca-videos`)
-el `file:` por la versión publicada (`^1.0.0`), en su `package.json`:
+El workflow [`publish.yml`](./.github/workflows/publish.yml) se dispara con cualquier tag `*@*`:
+comprueba que el commit esté en `main`, que el tag tenga la forma `<paquete>@<versión>` y que la
+versión sea la de `packages/<paquete>/package.json`, corre build, typecheck, lint, tests y
+`check:exports` sobre todo el workspace, y publica solo ese paquete con `--provenance` (OIDC, sin
+`NPM_TOKEN`). Los tags `v*` anteriores son la historia de `@chacajs/shared` y ya no publican nada.
 
-| Consumidor | Dependencias `file:` a reemplazar |
-|---|---|
-| `chaca-web` | `@chacajs/blog-content`, `@chacajs/content-model`, `@chacajs/docs-content`, `@chacajs/modules-catalog`, `@chacajs/param-definitions` |
-| `chaca-web-server` | `@chacajs/content-model`, `@chacajs/modules-catalog` |
-| `chaca-videos` | `@chacajs/blog-content`, `@chacajs/content-model` |
+**Un paquete nuevo** no se puede publicar por OIDC la primera vez: npm solo deja configurar el
+publicador de confianza de un paquete que ya existe. La primera versión de `@chacajs/brand` se
+publica a mano (`npm publish --workspace=packages/brand --access public`) y después se configura el
+publicador de confianza para las siguientes.
 
-Después de editar cada `package.json`, `npm install` en ese repo para que el lockfile deje de
-apuntar a la ruta local.
+### Regenerar `@chacajs/brand`
+
+El paquete commitea lo generado y la CI no tiene `chaca-brand` al lado, así que la comprobación es
+local:
+
+```bash
+npm run generate --workspace=packages/brand        # regenera src/generated, css y assets
+npm run check:generated --workspace=packages/brand # falla si lo commiteado se desvió
+```
