@@ -88,6 +88,8 @@ jobs:
       # Un prerelease (`brand@1.1.0-rc.1`) sale con la etiqueta `next`, no con `latest`: sin esto
       # `npm install` lo instalaría por defecto.
       - name: Publish
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
           if echo "$TAG" | grep -q -- '-'; then
             npm publish --workspace="packages/$PACKAGE" --provenance --tag next
