@@ -97,3 +97,64 @@ describe("anti-flicker script", () => {
     expect(runScript({ systemDark: false }).store.has("theme")).toBe(false)
   })
 })
+
+describe("anti-flicker script without a working browser API", () => {
+  function run({
+    getItem,
+    matchMedia,
+  }: {
+    getItem: () => string | null
+    matchMedia?: () => { matches: boolean }
+  }) {
+    const classes = new Set<string>()
+
+    runInNewContext(buildAntiFlickerScript({ storageKey: KEY }), {
+      document: {
+        documentElement: {
+          classList: {
+            toggle: (name: string, force: boolean) =>
+              force ? classes.add(name) : classes.delete(name),
+          },
+        },
+      },
+      window: { matchMedia },
+      localStorage: {
+        getItem,
+        removeItem: () => undefined,
+      },
+    })
+
+    return classes.has("dark")
+  }
+
+  it("still follows a dark system when the storage throws", () => {
+    const dark = run({
+      getItem: () => {
+        throw new Error("blocked")
+      },
+      matchMedia: () => ({ matches: true }),
+    })
+
+    expect(dark).toBe(true)
+  })
+
+  it("still applies an explicit DARK preference when matchMedia is missing", () => {
+    expect(run({ getItem: () => THEME_PREFERENCE.DARK })).toBe(true)
+  })
+})
+
+describe("brandThemePlugin base", () => {
+  it("prefixes the asset links with the Vite base", () => {
+    const plugin = brandThemePlugin({ storageKey: KEY })
+
+    plugin.configResolved({ base: "/app" })
+
+    const hrefs = plugin.transformIndexHtml
+      .handler("<html></html>")
+      .tags.filter((tag) => tag.tag === "link")
+      .map((tag) => tag.attrs?.href)
+
+    expect(hrefs).toContain("/app/favicon.ico")
+    expect(hrefs).toContain("/app/site.webmanifest")
+  })
+})

@@ -31,6 +31,6 @@ export function resolveColorMode({
   return systemPrefersDark ? COLOR_MODE.DARK : COLOR_MODE.LIGHT
 }
 
-export function isThemePreference(value: unknown): value is THEME_PREFERENCE {
+export function isThemePreference(value: string | null): value is THEME_PREFERENCE {
   return Object.values(THEME_PREFERENCE).some((preference) => preference === value)
 }

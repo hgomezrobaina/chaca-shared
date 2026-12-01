@@ -28,10 +28,25 @@ interface Props {
 
 type Listener = (state: { preference: THEME_PREFERENCE; colorMode: COLOR_MODE }) => void
 
+/** Sin almacenamiento (cookies bloqueadas, modo privado): el tema sigue funcionando, sin caché. */
+function safeStorage(): ThemeEnvironment["storage"] {
+  const noStorage: ThemeEnvironment["storage"] = {
+    getItem: () => null,
+    setItem: () => undefined,
+    removeItem: () => undefined,
+  }
+
+  try {
+    return window.localStorage ?? noStorage
+  } catch {
+    return noStorage
+  }
+}
+
 function browserEnvironment(): ThemeEnvironment {
   return {
     root: document.documentElement,
-    storage: window.localStorage,
+    storage: safeStorage(),
     matchMedia: (query) => window.matchMedia(query),
     nextFrame: (callback) => window.requestAnimationFrame(() => callback()),
   }
@@ -84,14 +99,14 @@ export class ThemeController {
 
   /** Cambia la preferencia, la aplica en el acto y la cachea. */
   changePreference(preference: THEME_PREFERENCE): void {
-    this.environment.storage.setItem(this.storageKey, preference)
     this.apply({ preference })
+    this.writeCache(() => this.environment.storage.setItem(this.storageKey, preference))
   }
 
   /** Cierre de sesión: borra la caché y vuelve a seguir al sistema. */
   reset(): void {
-    this.environment.storage.removeItem(this.storageKey)
     this.apply({ preference: THEME_PREFERENCE.SYSTEM })
+    this.writeCache(() => this.environment.storage.removeItem(this.storageKey))
   }
 
   subscribe(listener: Listener): () => void {
@@ -108,8 +123,23 @@ export class ThemeController {
     }
   }
 
+  /** Guardar o borrar la caché nunca debe impedir que el tema cambie. */
+  private writeCache(write: () => void): void {
+    try {
+      write()
+    } catch {
+      // Cuota llena o almacenamiento bloqueado: el tema ya se aplicó, solo falta la caché.
+    }
+  }
+
   private readCache(): THEME_PREFERENCE {
-    const cached = this.environment.storage.getItem(this.storageKey)
+    let cached: string | null = null
+
+    try {
+      cached = this.environment.storage.getItem(this.storageKey)
+    } catch {
+      cached = null
+    }
 
     // Un valor que no es de este enum (el "dark"/"light" del ThemeProvider viejo) se ignora.
     return isThemePreference(cached) ? cached : THEME_PREFERENCE.SYSTEM

@@ -17,10 +17,10 @@ export function buildAntiFlickerScript({ storageKey }: Props): string {
   return [
     "(function(){try{",
     "var d=document.documentElement;",
-    'try{localStorage.removeItem("theme")}catch(e){}',
-    `var p=localStorage.getItem(${JSON.stringify(storageKey)});`,
+    "var p=null;",
+    `try{localStorage.removeItem("theme");p=localStorage.getItem(${JSON.stringify(storageKey)})}catch(e){}`,
     `if(${valid}.indexOf(p)===-1){p=${JSON.stringify(THEME_PREFERENCE.SYSTEM)}}`,
-    `var s=window.matchMedia("(prefers-color-scheme: dark)").matches;`,
+    `var s=false;try{s=window.matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}`,
     `var m=p===${JSON.stringify(THEME_PREFERENCE.LIGHT)}?${JSON.stringify(COLOR_MODE.LIGHT)}:`,
     `p===${JSON.stringify(THEME_PREFERENCE.DARK)}?${JSON.stringify(COLOR_MODE.DARK)}:`,
     `s?${JSON.stringify(COLOR_MODE.DARK)}:${JSON.stringify(COLOR_MODE.LIGHT)};`,

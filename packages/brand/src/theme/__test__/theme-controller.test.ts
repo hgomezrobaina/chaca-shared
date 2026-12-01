@@ -165,4 +165,36 @@ describe("ThemeController", () => {
 
     expect(seen).toEqual([COLOR_MODE.DARK])
   })
+
+  it("keeps working when the storage throws", () => {
+    const throwing = () => {
+      throw new Error("blocked")
+    }
+    const system = new FakeSystem()
+    const classes = new Set<string>()
+    const environment: ThemeEnvironment = {
+      root: {
+        classList: {
+          toggle: (name, force) => {
+            if (force) classes.add(name)
+            else classes.delete(name)
+
+            return Boolean(force)
+          },
+          remove: (name) => void classes.delete(name),
+        },
+      },
+      storage: { getItem: throwing, setItem: throwing, removeItem: throwing },
+      matchMedia: () => system,
+      nextFrame: (callback) => callback(),
+    }
+    const controller = new ThemeController({ storageKey: KEY, environment })
+
+    expect(controller.preference).toBe(THEME_PREFERENCE.SYSTEM)
+
+    controller.changePreference(THEME_PREFERENCE.DARK)
+
+    expect(controller.colorMode).toBe(COLOR_MODE.DARK)
+    expect(classes.has("dark")).toBe(true)
+  })
 })

@@ -16,7 +16,7 @@ const GENERATED_DIRS = ["src/generated", "css", "assets"]
 function filesOf(dir) {
   return readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
-    .map((entry) => relative(dir, join(entry.parentPath, entry.name)))
+    .map((entry) => relative(dir, join(entry.parentPath ?? entry.path, entry.name)))
 }
 
 function compare({ fresh, committed, dir }) {

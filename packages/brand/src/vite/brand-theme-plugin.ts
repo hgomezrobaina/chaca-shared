@@ -1,4 +1,5 @@
 import { ROLES } from "../generated/brand-data"
+import { COLOR_MODE } from "../theme/color-mode"
 import { buildAntiFlickerScript } from "./anti-flicker-script"
 
 interface Props {
@@ -16,6 +17,8 @@ interface HtmlTag {
 /** Lo mínimo de un plugin de Vite que usamos, para no depender de `vite` en el paquete. */
 export interface BrandThemePlugin {
   name: string
+  /** Vite avisa de su `base`: los enlaces a los archivos de la marca la llevan delante. */
+  configResolved(config: { base: string }): void
   transformIndexHtml: {
     order: "pre"
     handler: (html: string) => { html: string; tags: HtmlTag[] }
@@ -25,7 +28,7 @@ export interface BrandThemePlugin {
 const SWITCHING_STYLE =
   ".theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:none!important}"
 
-function themeColorTag({ mode, color }: { mode: "light" | "dark"; color: string }): HtmlTag {
+function themeColorTag({ mode, color }: { mode: COLOR_MODE; color: string }): HtmlTag {
   return {
     tag: "meta",
     attrs: { name: "theme-color", content: color, media: `(prefers-color-scheme: ${mode})` },
@@ -46,8 +49,13 @@ function linkTag(attrs: Record<string, string>): HtmlTag {
  * `@chacajs/brand/assets/web/` a la raíz de su salida.
  */
 export function brandThemePlugin({ storageKey }: Props): BrandThemePlugin {
+  let base = "/"
+
   return {
     name: "chacajs-brand-theme",
+    configResolved: (config) => {
+      base = config.base.endsWith("/") ? config.base : `${config.base}/`
+    },
     transformIndexHtml: {
       order: "pre",
       handler: (html) => ({
@@ -59,12 +67,12 @@ export function brandThemePlugin({ storageKey }: Props): BrandThemePlugin {
             injectTo: "head-prepend",
           },
           { tag: "style", children: SWITCHING_STYLE, injectTo: "head" },
-          themeColorTag({ mode: "light", color: ROLES.bg.light }),
-          themeColorTag({ mode: "dark", color: ROLES.bg.dark }),
-          linkTag({ rel: "icon", href: "/favicon.ico", sizes: "32x32" }),
-          linkTag({ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }),
-          linkTag({ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }),
-          linkTag({ rel: "manifest", href: "/site.webmanifest" }),
+          themeColorTag({ mode: COLOR_MODE.LIGHT, color: ROLES.bg.light }),
+          themeColorTag({ mode: COLOR_MODE.DARK, color: ROLES.bg.dark }),
+          linkTag({ rel: "icon", href: `${base}favicon.ico`, sizes: "32x32" }),
+          linkTag({ rel: "icon", href: `${base}favicon.svg`, type: "image/svg+xml" }),
+          linkTag({ rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }),
+          linkTag({ rel: "manifest", href: `${base}site.webmanifest` }),
         ],
       }),
     },
