@@ -91,7 +91,7 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          if echo "$TAG" | grep -q -- '-'; then
+          if echo "${TAG#*@}" | grep -q -- "-"; then
             npm publish --workspace="packages/$PACKAGE" --provenance --tag next
           else
             npm publish --workspace="packages/$PACKAGE" --provenance
