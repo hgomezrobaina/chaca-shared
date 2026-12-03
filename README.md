@@ -8,7 +8,7 @@ tema, logo y fuentes), en un único sitio en vez de copiados entre `chaca-web`, 
 Dos paquetes publicados por separado bajo el scope [`@chacajs`](https://www.npmjs.com/org/chacajs).
 Specs: [`shared-content-library`](../docs/specs/finished/shared-content-library) y
 [`single-shared-package`](../docs/specs/finished/single-shared-package) (el contenido) y
-[`brand-rollout`](../docs/specs/in-progress/brand-rollout) (la marca), en la raíz del workspace.
+[`brand-rollout`](../docs/specs/finished/brand-rollout) (la marca), en la raíz del workspace.
 
 ## Paquetes
 
