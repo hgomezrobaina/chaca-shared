@@ -4,8 +4,12 @@ import { FetchCodeBuilder } from "../../../../helpers/fetch-code-builder"
 import { CodeLanguage, CodeTab, CodeTabs } from "../../../../../content-model"
 
 const props = {
-  url: "schema/transform",
-  body: { schema: DEFAULT_API_SCHEMA, filename: "Movie", format: "json" },
+  url: "schema/transform/10",
+  body: {
+    generation: { schema: DEFAULT_API_SCHEMA, seed: 42 },
+    filename: "Movie",
+    format: "json",
+  },
 }
 
 export function buildExample(urls: ApiUrlBuilder): CodeTabs {

@@ -1,7 +1,7 @@
 import { CommonType, InlineCode, PageLink, Param, Text } from "../../content-model"
 import { NULL_FIELDS, ARRAY_FIELDS } from "../core/pages/concepts/schema-field"
 import { EXPORT_FORMATS } from "./export-formats"
-import { SCHEMA, SCHEMA_FIELD } from "../core/pages/concepts/concepts-section"
+import { SCHEMA, SCHEMA_FIELD, SEED } from "../core/pages/concepts/concepts-section"
 import { KEY } from "../core/pages/field-types/field-types-section"
 import { TYPE } from "../core/pages/api/domain/field-type"
 
@@ -34,6 +34,29 @@ const FORMAT_PARAM: Param = {
   params: [],
   required: true,
   types: EXPORT_FORMATS,
+}
+
+const SEED_PARAM: Param = {
+  name: "seed",
+  description: [
+    new Text({
+      es: "Entero seguro (sin decimales, entre -(2^53 - 1) y 2^53 - 1) que hace reproducible la generación: con la misma semilla se obtiene siempre la misma respuesta. Sin él (o con ",
+      en: "Safe integer (no decimals, between -(2^53 - 1) and 2^53 - 1) that makes the generation reproducible: the same seed always gives the same response. Without it (or with ",
+    }),
+    new InlineCode("null"),
+    new Text({
+      es: ") los datos son impredecibles. ",
+      en: ") the data is unpredictable. ",
+    }),
+    new PageLink({
+      target: () => SEED,
+      text: [new Text({ es: "Leer más sobre la semilla", en: "Read more about the seed" })],
+    }),
+    new Text({ es: ".", en: "." }),
+  ],
+  params: [],
+  required: false,
+  types: [CommonType.Number],
 }
 
 const COMMON_PARAMS_LIST: Param[] = [
@@ -132,4 +155,5 @@ export const API_PARAMS = {
   FILENAME_PARAM,
   FORMAT_PARAM,
   IS_KEY_PARAM,
+  SEED_PARAM,
 }

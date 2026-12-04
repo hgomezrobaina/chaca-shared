@@ -1,8 +1,9 @@
 import { CommonType, PageLink, Param, ParamsTable, Text } from "../../../../../content-model"
 import { BODY as SCHEMA_OBJECT_BODY, SCHEMA_OBJECT } from "../schema-object"
+import { API_PARAMS } from "../../../../constants/api-params"
 import { SCHEMA } from "../../concepts/concepts-section"
 
-const params: Param[] = [
+const schemaParams: Param[] = [
   {
     name: "schema",
     description: [
@@ -32,6 +33,24 @@ const params: Param[] = [
     types: [CommonType.Number],
     params: [],
   },
+]
+
+const { SEED_PARAM } = API_PARAMS
+
+const params: Param[] = [
+  {
+    name: "schemas",
+    description: [
+      new Text({
+        es: "Objeto donde cada propiedad define un schema del dataset; el nombre de la propiedad es el nombre del schema",
+        en: "Object where each property defines a schema of the dataset; the property name is the schema name",
+      }),
+    ],
+    params: schemaParams,
+    required: true,
+    types: ["Record<string, { schema, count }>"],
+  },
+  SEED_PARAM,
 ]
 
 export const PARAMS_BLOCK = new ParamsTable(params)

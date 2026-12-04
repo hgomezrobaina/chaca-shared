@@ -5,7 +5,11 @@ import { CodeLanguage, CodeTab, CodeTabs } from "../../../../../content-model"
 
 const props = {
   url: "dataset/transform",
-  body: { dataset: DEFAULT_API_DATASET, filename: "Dataset", format: "json" },
+  body: {
+    generation: { schemas: DEFAULT_API_DATASET, seed: 42 },
+    filename: "Dataset",
+    format: "json",
+  },
 }
 
 export function buildExample(urls: ApiUrlBuilder): CodeTabs {

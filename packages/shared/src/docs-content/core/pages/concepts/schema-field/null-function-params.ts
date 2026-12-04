@@ -1,6 +1,10 @@
 import { Param, ParamsTable } from "../../../../../content-model"
-import { CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM } from "../../../../constants/function-params"
+import {
+  CURRENT_FIELDS_PARAM,
+  DATASET_STORE_PARAM,
+  MODULES_PARAM,
+} from "../../../../constants/function-params"
 
-const params: Param[] = [CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM]
+const params: Param[] = [CURRENT_FIELDS_PARAM, DATASET_STORE_PARAM, MODULES_PARAM]
 
 export const NULL_FUNCTION_PARAMS_BLOCK = new ParamsTable(params)

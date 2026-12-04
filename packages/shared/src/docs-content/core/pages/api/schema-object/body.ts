@@ -15,35 +15,38 @@ const movieSchema = chaca.schema({
 
 const json = `
 {
-    "id": {
-        "type": "module",
-        "module": "id.uuid"
-    },
-    "authors": {
-        "type": "module",
-        "module": "person.full_name",
-        "isArray": {
-            "min": 1,
-            "max": 2
+    "schema": {
+        "id": {
+            "type": "module",
+            "module": "id.uuid"
+        },
+        "authors": {
+            "type": "module",
+            "module": "person.full_name",
+            "isArray": {
+                "min": 1,
+                "max": 2
+            }
+        },
+        "image": {
+            "type": "module",
+            "module": "image.film"
+        },
+        "likes": {
+            "type": "module",
+            "module": "datatype.int",
+            "params": {
+                "min": 0,
+                "max": 50000
+            }
+        },
+        "category": {
+            "type": "enum",
+            "values": ["Horror", "War", "History", "Comedy"]
         }
     },
-    "image": {
-        "type": "module",
-        "module": "image.film"
-    },
-    "likes": {
-        "type": "module",
-        "module": "datatype.int",
-        "params": {
-            "min": 0,
-            "max": 50000
-        }
-    },
-    "category": {
-        "type": "enum",
-        "values": ["Horror", "War", "History", "Comedy"]
-    }
-}  
+    "seed": 42
+}
 `
 
 const sections: CodeTab[] = [

@@ -11,7 +11,7 @@ describe("DOCS", () => {
     ).toEqual(EXPECTED_SECTION_URLS)
   })
 
-  it("keeps the 53 public documentation URLs exactly as they were", () => {
+  it("keeps the 54 public documentation URLs (the 53 that existed plus the seed page)", () => {
     const routes = DOCS.map((section) => {
       return section.pages.map((page) => {
         return page.redirect
@@ -19,7 +19,7 @@ describe("DOCS", () => {
     })
 
     expect(routes).toEqual(EXPECTED_DOC_ROUTES)
-    expect(routes.flat()).toHaveLength(53)
+    expect(routes.flat()).toHaveLength(54)
   })
 
   it("never repeats a URL", () => {

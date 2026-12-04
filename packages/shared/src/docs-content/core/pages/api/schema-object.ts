@@ -118,13 +118,23 @@ export class SchemaObjectPage extends DocPage {
       BODY,
       new Paragraph([
         new Text({
-          es: "El cuerpo de la petición debe contener la definición del ",
-          en: "The request body must contain the definition of the ",
+          es: "El cuerpo de la petición es un objeto con la propiedad ",
+          en: "The request body is an object with the ",
+        }),
+        new InlineCode("schema"),
+        new Text({
+          es: ", que contiene la definición del ",
+          en: " property, which holds the definition of the ",
         }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({
-          es: ". La definición de los campos difiere un poco a la forma en la que son definidos al usar la librería.",
-          en: ". The fields definition differs slightly from the way they are defined when using the library.",
+          es: ", y la propiedad opcional ",
+          en: ", and the optional ",
+        }),
+        new InlineCode("seed"),
+        new Text({
+          es: ": con la misma semilla se obtiene siempre la misma respuesta. La definición de los campos difiere un poco a la forma en la que son definidos al usar la librería.",
+          en: " property: the same seed always gives the same response. The fields definition differs slightly from the way they are defined when using the library.",
         }),
       ]),
       new Paragraph([

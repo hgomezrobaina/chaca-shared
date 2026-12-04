@@ -2,6 +2,29 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Unreleased]
+
+Acompaña a `chaca` 3.1.0 (semilla y determinismo) y a la API con el cuerpo nuevo. Ver
+`docs/specs/in-progress/9990-determinism-seed/` en la raíz del workspace.
+
+### Added
+
+- Página nueva de la semilla en los conceptos (`core-concepts/seed`): `seed` en `schema.array`,
+  `dataset.generate` y las exportaciones, `chaca.seeded({ seed })`, `--seed` en la CLI y la sección de
+  límites. La documentación pasa a tener 54 páginas.
+- Parámetro `seed` en las rutas de generación de la API (`schema`, `schema/:count`, `dataset`,
+  `schema/transform/:count`, `dataset/transform`), opcional y con `null` como «sin semilla».
+- Prop `modules` documentada en las funciones de campo y en los callbacks de `possibleNull`, `isArray`,
+  el `chance` de `probability`, el `count` de `pick` y el `where` de `ref`.
+
+### Changed
+
+- **Rompe el contrato de la API:** los ejemplos y la descripción del cuerpo de las rutas de generación
+  usan el sobre nuevo: `{ schema, seed }`, `{ schemas, seed }` y, en las de `transform`,
+  `{ generation: { … }, filename, format }`.
+- Los ejemplos curl/axios unen la URL base y la ruta con una sola barra, venga la base con barra final o
+  sin ella (`ApiUrlBuilder`).
+
 ## [1.0.1] - 2026-11-30
 
 ### Changed
@@ -20,5 +43,5 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Una única entrada, sin subrutas: todo se importa de `@chacajs/shared`.
 - `chaca` `^3.0.0` como `peerDependency`.
 
-Ver `docs/specs/finished/shared-content-library/` (la extracción) y
-`docs/specs/finished/single-shared-package/` (la fusión en un único paquete) en la raíz del workspace.
+Ver `docs/specs/finished/9994-shared-content-library/` (la extracción) y
+`docs/specs/finished/9989-single-shared-package/` (la fusión en un único paquete) en la raíz del workspace.

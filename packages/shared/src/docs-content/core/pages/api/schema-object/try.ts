@@ -4,7 +4,7 @@ import { MOVIE_SCHEMA } from "../domain/movie-schema"
 import { PLAYGROUND_ROUTES } from "../domain/playground-routes"
 import { ApiPlayground } from "../../../content/api-playground"
 
-const body = JSON.stringify(MOVIE_SCHEMA, undefined, 3)
+const body = JSON.stringify({ schema: MOVIE_SCHEMA }, undefined, 3)
 
 export const TRY_BLOCK = new ApiPlayground({
   method: HttpMethod.Post,

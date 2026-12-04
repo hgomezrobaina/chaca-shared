@@ -119,6 +119,12 @@ export const EXPECTED_DOC_ANCHORS: {
     redirect: "/docs/core-concepts/dataset-store",
     anchors: ["get-schema-values", "get-current-schema-docs"],
   },
+  {
+    section: "core-concepts",
+    slug: "seed",
+    redirect: "/docs/core-concepts/seed",
+    anchors: ["using-a-seed", "seeded-instance", "custom-fields", "cli-and-api", "limits"],
+  },
   { section: "field-types", slug: "custom", redirect: "/docs/field-types/custom", anchors: [] },
   { section: "field-types", slug: "enum", redirect: "/docs/field-types/enum", anchors: [] },
   { section: "field-types", slug: "key", redirect: "/docs/field-types/key", anchors: [] },

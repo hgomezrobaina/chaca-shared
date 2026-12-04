@@ -2,7 +2,7 @@ import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 {
-    field: ({ currentFields, store } : CustomFieldProps) => any | Promise<any>
+    field: ({ currentFields, store, modules } : CustomFieldProps) => any | Promise<any>
 }
 `
 

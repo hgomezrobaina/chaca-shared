@@ -5,7 +5,11 @@ import { PLAYGROUND_ROUTES } from "../domain/playground-routes"
 import { ApiPlayground } from "../../../content/api-playground"
 
 const body = JSON.stringify(
-  { dataset: USER_PRODUCT_DATASET, filename: "Dataset", format: "json" },
+  {
+    generation: { schemas: USER_PRODUCT_DATASET },
+    filename: "Dataset",
+    format: "json",
+  },
   undefined,
   3,
 )

@@ -1,5 +1,5 @@
 import { PageLink, Param, Text } from "../../content-model"
-import { DATASET, DATASET_STORE, SCHEMA } from "../core/pages/concepts/concepts-section"
+import { DATASET, DATASET_STORE, SCHEMA, SEED } from "../core/pages/concepts/concepts-section"
 
 export const CURRENT_FIELDS_PARAM: Param = {
   types: ["any"],
@@ -45,6 +45,24 @@ export const DATASET_STORE_PARAM: Param = {
     }),
   ],
   name: "store",
+  params: [],
+  required: false,
+}
+
+export const MODULES_PARAM: Param = {
+  types: ["ChacaModules"],
+  description: [
+    new Text({
+      es: "Los módulos de chaca de esta generación. Si la generación tiene semilla, producen valores reproducibles incluso después de un await. ",
+      en: "The chaca modules of this generation. When the generation has a seed they give reproducible values even after an await. ",
+    }),
+    new PageLink({
+      target: () => SEED,
+      newTab: true,
+      text: [new Text({ es: "Leer más sobre la semilla", en: "Read more about the seed" })],
+    }),
+  ],
+  name: "modules",
   params: [],
   required: false,
 }

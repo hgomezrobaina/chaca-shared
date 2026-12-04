@@ -4,7 +4,7 @@ import { USER_PRODUCT_DATASET } from "../domain/dataset-schema"
 import { PLAYGROUND_ROUTES } from "../domain/playground-routes"
 import { ApiPlayground } from "../../../content/api-playground"
 
-const body = JSON.stringify(USER_PRODUCT_DATASET, undefined, 3)
+const body = JSON.stringify({ schemas: USER_PRODUCT_DATASET }, undefined, 3)
 
 export const TRY_BLOCK = new ApiPlayground({
   method: HttpMethod.Post,

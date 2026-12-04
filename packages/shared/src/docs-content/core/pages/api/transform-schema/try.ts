@@ -5,7 +5,7 @@ import { PLAYGROUND_ROUTES } from "../domain/playground-routes"
 import { ApiPlayground } from "../../../content/api-playground"
 
 const body = JSON.stringify(
-  { schema: MOVIE_SCHEMA, filename: "Schema", format: "json" },
+  { generation: { schema: MOVIE_SCHEMA }, filename: "Schema", format: "json" },
   undefined,
   3,
 )

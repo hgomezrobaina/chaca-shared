@@ -2,7 +2,7 @@ import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 {
-    possibleNull: ({ currentFields, store }: PossibleNullFunctionProps) => number | Promise<number>
+    possibleNull: ({ currentFields, store, modules }: PossibleNullFunctionProps) => number | Promise<number>
 }
 `
 

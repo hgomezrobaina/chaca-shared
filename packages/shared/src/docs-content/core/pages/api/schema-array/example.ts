@@ -5,7 +5,7 @@ import { CodeLanguage, CodeTab, CodeTabs } from "../../../../../content-model"
 
 const props = {
   url: "schema/10",
-  body: DEFAULT_API_SCHEMA,
+  body: { schema: DEFAULT_API_SCHEMA, seed: 42 },
 }
 
 export function buildExample(urls: ApiUrlBuilder): CodeTabs {

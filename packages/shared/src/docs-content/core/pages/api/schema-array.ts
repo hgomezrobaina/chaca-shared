@@ -82,8 +82,18 @@ export class SchemaArrayPage extends DocPage {
         new Text({ es: "En el cuerpo de esta petición debe definirse el ", en: "The " }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({
-          es: " a través del cual se generarán los documentos.",
-          en: " through which the documents will be generated must be defined on the request body.",
+          es: " a través del cual se generarán los documentos, dentro de la propiedad ",
+          en: " through which the documents will be generated must be defined on the request body, inside the ",
+        }),
+        new InlineCode("schema"),
+        new Text({
+          es: ". La propiedad opcional ",
+          en: " property. The optional ",
+        }),
+        new InlineCode("seed"),
+        new Text({
+          es: " hace reproducible la respuesta.",
+          en: " property makes the response reproducible.",
         }),
       ]),
       new Info({

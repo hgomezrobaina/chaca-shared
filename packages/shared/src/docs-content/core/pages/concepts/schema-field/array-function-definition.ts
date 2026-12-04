@@ -2,7 +2,7 @@ import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 {
-    isArray: ({ currentFields, store }: IsArrayFunctionProps) => ArrayLimitObject | number | Promise<ArrayLimitObject | number | undefined> | undefined
+    isArray: ({ currentFields, store, modules }: IsArrayFunctionProps) => ArrayLimitObject | number | Promise<ArrayLimitObject | number | undefined> | undefined
 }
 `
 

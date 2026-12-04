@@ -11,6 +11,7 @@ export const EXPECTED_DOC_ROUTES: string[][] = [
     "/docs/core-concepts/schema-field",
     "/docs/core-concepts/dataset",
     "/docs/core-concepts/dataset-store",
+    "/docs/core-concepts/seed",
   ],
   [
     "/docs/field-types/custom",

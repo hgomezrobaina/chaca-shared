@@ -127,8 +127,8 @@ La publicación la dispara un tag de git y la hace GitHub Actions
 ## Documentación
 
 Los specs que dieron forma al paquete están en la raíz del workspace:
-`docs/specs/finished/shared-content-library/` (la extracción del contenido) y
-`docs/specs/finished/single-shared-package/` (la fusión en un único paquete).
+`docs/specs/finished/9994-shared-content-library/` (la extracción del contenido) y
+`docs/specs/finished/9989-single-shared-package/` (la fusión en un único paquete).
 
 ## Licencia
 

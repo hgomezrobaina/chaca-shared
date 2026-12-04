@@ -2,7 +2,7 @@ import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 {
-    chance({ currentFields, store }: ChanceFunctionProps): number | Promise<number>
+    chance({ currentFields, store, modules }: ChanceFunctionProps): number | Promise<number>
 }
 `
 

@@ -17,6 +17,7 @@ import {
   SCHEMA_FIELD,
   DATASET,
   DATASET_STORE,
+  SEED,
 } from "../core/pages/concepts/concepts-section"
 import {
   CUSTOM,
@@ -80,7 +81,7 @@ export const GET_STARTED_SECTION = new DocSection({
 export const CONCEPTS_SECTION = new DocSection({
   url: "core-concepts",
   title: { en: "Core Concepts", es: "Conceptos" },
-  pages: [SCHEMA, SCHEMA_FIELD, DATASET, DATASET_STORE],
+  pages: [SCHEMA, SCHEMA_FIELD, DATASET, DATASET_STORE, SEED],
 })
 
 export const FIELD_TYPES_SECTION = new DocSection({

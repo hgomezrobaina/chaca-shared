@@ -2,7 +2,7 @@ import { CodeExample, CodeLanguage } from "../../../../../content-model"
 
 const code = `
 {
-    count({ currentFields, store }: PickCountFunctionProps): number | PickCountLimits | Promise<number | PickCountLimits>
+    count({ currentFields, store, modules }: PickCountFunctionProps): number | PickCountLimits | Promise<number | PickCountLimits>
 }
 `
 

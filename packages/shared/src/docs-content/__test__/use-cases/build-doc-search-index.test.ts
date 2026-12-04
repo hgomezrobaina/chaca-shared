@@ -88,6 +88,6 @@ describe("BuildDocSearchIndex", () => {
       return !item.url.includes("#")
     })
 
-    expect(pageUrls).toHaveLength(53)
+    expect(pageUrls).toHaveLength(54)
   })
 })

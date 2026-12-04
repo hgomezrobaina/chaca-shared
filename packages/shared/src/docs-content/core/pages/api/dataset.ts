@@ -56,8 +56,13 @@ export class DatasetPage extends DocPage {
       BODY,
       new Paragraph([
         new Text({
-          es: "El cuerpo de la petición debe ser un objeto donde en cada propiedad se define el ",
-          en: "The request body must be an object where each property defines the ",
+          es: "El cuerpo de la petición lleva un objeto ",
+          en: "The request body carries a ",
+        }),
+        new InlineCode("schemas"),
+        new Text({
+          es: " donde en cada propiedad se define el ",
+          en: " object where each property defines the ",
         }),
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({
