@@ -1,6 +1,6 @@
 {
   "name": "@chacajs/brand",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "La marca de chaca para el codigo: tokens de color, tipografia, tema claro y oscuro, logo, fuentes y constantes de correo, con el plugin de Vite que evita el parpadeo del tema.",
   "license": "MIT",
   "author": "Chacaponquin <hectorangel2001@gmail.com>",

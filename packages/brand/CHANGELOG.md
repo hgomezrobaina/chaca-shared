@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.0.1] - 2026-12-04
+
+### Fixed
+
+- `ThemeController` y el script anti-parpadeo siguen funcionando cuando `localStorage` lanza (modo
+  privado, cookies bloqueadas) o cuando no existe `matchMedia`: el tema cambia aunque no se pueda
+  guardar la preferencia.
+- El plugin `@chacajs/brand/vite` antepone el `base` de Vite a los enlaces del favicon, el icono de
+  Apple y el manifest, así que funcionan en apps servidas bajo una subruta.
+- `isThemePreference` recibe `string | null` en lugar de `unknown`.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
