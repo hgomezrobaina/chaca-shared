@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-04
 
 Acompaña a `chaca` 3.0.1 (semilla y determinismo) y a la API con el cuerpo nuevo. Ver
 `docs/specs/in-progress/9990-determinism-seed/` en la raíz del workspace.
@@ -24,6 +24,8 @@ Acompaña a `chaca` 3.0.1 (semilla y determinismo) y a la API con el cuerpo nuev
   `{ generation: { … }, filename, format }`.
 - Los ejemplos curl/axios unen la URL base y la ruta con una sola barra, venga la base con barra final o
   sin ella (`ApiUrlBuilder`).
+- La `peerDependency` `chaca` pasa a `^3.0.1`: la documentación de la semilla y de `utils` describe esa
+  versión.
 
 ### Removed
 
