@@ -26,8 +26,8 @@ describe("get started pages", () => {
       return block instanceof CodeExample
     })
 
-    expect(headings).toHaveLength(11)
-    expect(tables).toHaveLength(11)
+    expect(headings).toHaveLength(10)
+    expect(tables).toHaveLength(10)
     expect(examples).toHaveLength(10)
   })
 

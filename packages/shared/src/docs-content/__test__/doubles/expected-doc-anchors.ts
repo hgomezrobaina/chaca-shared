@@ -50,7 +50,6 @@ export const EXPECTED_DOC_ANCHORS: {
     redirect: "/docs/guides/utils",
     anchors: [
       "one-of-array",
-      "sum-date-range",
       "replace-symbols",
       "camel-case",
       "capital-case",

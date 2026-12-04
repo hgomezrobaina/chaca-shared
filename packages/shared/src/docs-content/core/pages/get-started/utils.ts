@@ -2,7 +2,6 @@ import { DocContent, InlineCode, PageLink, Paragraph, Text } from "../../../../c
 import { DocPage } from "../../base/doc-page"
 import { OVERVIEW } from "../modules/modules-section"
 import { ONE_OF_ARRAY_BLOCKS } from "./utils/one-of-array"
-import { SUM_DATE_RANGE_BLOCKS } from "./utils/sum-date-range"
 import { REPLACE_SYMBOLS_BLOCKS } from "./utils/replace-symbols"
 import { CAMEL_CASE_BLOCKS } from "./utils/camel-case"
 import { CAPITAL_CASE_BLOCKS } from "./utils/capital-case"
@@ -46,7 +45,6 @@ export class UtilsPage extends DocPage {
         }),
       ]),
       ...ONE_OF_ARRAY_BLOCKS,
-      ...SUM_DATE_RANGE_BLOCKS,
       ...REPLACE_SYMBOLS_BLOCKS,
       ...CAMEL_CASE_BLOCKS,
       ...CAPITAL_CASE_BLOCKS,

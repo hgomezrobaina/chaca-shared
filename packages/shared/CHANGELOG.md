@@ -4,7 +4,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
-Acompaña a `chaca` 3.1.0 (semilla y determinismo) y a la API con el cuerpo nuevo. Ver
+Acompaña a `chaca` 3.0.1 (semilla y determinismo) y a la API con el cuerpo nuevo. Ver
 `docs/specs/in-progress/9990-determinism-seed/` en la raíz del workspace.
 
 ### Added
@@ -24,6 +24,11 @@ Acompaña a `chaca` 3.1.0 (semilla y determinismo) y a la API con el cuerpo nuev
   `{ generation: { … }, filename, format }`.
 - Los ejemplos curl/axios unen la URL base y la ruta con una sola barra, venga la base con barra final o
   sin ella (`ApiUrlBuilder`).
+
+### Removed
+
+- La sección `sumDateRange` de la página *Utils* (`guides/utils`) y su ancla `#sum-date-range`: `chaca`
+  3.0.1 quitó `utils.sumDateRange`. Ver `docs/specs/in-progress/9987-remove-sum-date-range/`.
 
 ## [1.0.1] - 2026-11-30
 
