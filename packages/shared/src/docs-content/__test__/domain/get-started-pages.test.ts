@@ -26,9 +26,9 @@ describe("get started pages", () => {
       return block instanceof CodeExample
     })
 
-    expect(headings).toHaveLength(10)
+    expect(headings).toHaveLength(11)
     expect(tables).toHaveLength(10)
-    expect(examples).toHaveLength(10)
+    expect(examples).toHaveLength(11)
   })
 
   it("show every cli param with the double dash prefix", () => {

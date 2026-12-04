@@ -1,6 +1,7 @@
 import { DocContent, InlineCode, PageLink, Paragraph, Text } from "../../../../content-model"
 import { DocPage } from "../../base/doc-page"
 import { OVERVIEW } from "../modules/modules-section"
+import { NEXT_BLOCKS } from "./utils/next"
 import { ONE_OF_ARRAY_BLOCKS } from "./utils/one-of-array"
 import { REPLACE_SYMBOLS_BLOCKS } from "./utils/replace-symbols"
 import { CAMEL_CASE_BLOCKS } from "./utils/camel-case"
@@ -44,6 +45,7 @@ export class UtilsPage extends DocPage {
           en: " property, where the following methods can be found.",
         }),
       ]),
+      ...NEXT_BLOCKS,
       ...ONE_OF_ARRAY_BLOCKS,
       ...REPLACE_SYMBOLS_BLOCKS,
       ...CAMEL_CASE_BLOCKS,

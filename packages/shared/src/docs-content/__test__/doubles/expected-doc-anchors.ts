@@ -49,6 +49,7 @@ export const EXPECTED_DOC_ANCHORS: {
     slug: "utils",
     redirect: "/docs/guides/utils",
     anchors: [
+      "next",
       "one-of-array",
       "replace-symbols",
       "camel-case",

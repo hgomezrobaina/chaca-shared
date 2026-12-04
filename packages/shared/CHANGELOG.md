@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Sección `next` en la página *Utils* (`guides/utils#next`): `chaca.utils` la tiene desde `chaca` 3.0.0 y
+  no estaba documentada.
+
 ## [1.1.0] - 2026-12-04
 
 Acompaña a `chaca` 3.0.1 (semilla y determinismo) y a la API con el cuerpo nuevo. Ver
