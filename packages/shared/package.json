@@ -1,6 +1,6 @@
 {
   "name": "@chacajs/shared",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "El contenido compartido de chaca: el modelo de clases, los parametros de exportacion, el catalogo de modulos, la documentacion y el blog.",
   "license": "MIT",
   "author": "Chacaponquin <hectorangel2001@gmail.com>",
