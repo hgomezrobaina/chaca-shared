@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest"
 import { DOCS, FAKE_DOC_CONTEXT } from "../../../docs-content"
 import { BlogContext } from "../../core/blog-context"
 import { BLOG_POSTS } from "../../constants/blog-posts"
-import { FAKE_AUTHOR_IMAGE, FAKE_RELEASE_NOTES_VIDEO } from "../../testing/blog-context-fixtures"
+import { FAKE_AUTHOR_IMAGE, FAKE_POST_VIDEOS } from "../../testing/blog-context-fixtures"
 
 const context = new BlogContext({
-  releaseNotesVideo: FAKE_RELEASE_NOTES_VIDEO,
+  postVideos: FAKE_POST_VIDEOS,
   authorImage: FAKE_AUTHOR_IMAGE,
 })
 

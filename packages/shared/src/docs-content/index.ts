@@ -29,6 +29,9 @@ export { GetDocRoutes } from "./use-cases/get-doc-routes"
 export { SCHEMA, DATASET } from "./core/pages/concepts/concepts-section"
 export { NESTED_SCHEMA } from "./core/pages/concepts/schema"
 
+// La página de la semilla: la enlaza el post de Chaca 3 (`blog-content/core/posts/release-3-0.ts`).
+export { SEED } from "./core/pages/concepts/seed"
+
 // Páginas y encabezados que `chaca-web` enlaza desde fuera del módulo `docs` (el navbar, el
 // footer, los paneles de información de cada tipo de campo del dataset, el código de ejemplo del
 // editor, y los dos posts del blog que citan un benchmark o un formato de exportación).

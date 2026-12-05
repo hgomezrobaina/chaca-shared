@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest"
 import { BLOG_POSTS } from "../../constants/blog-posts"
 
 describe("BLOG_POSTS", () => {
-  it("has the four posts", () => {
-    expect(BLOG_POSTS).toHaveLength(4)
+  it("has the five posts", () => {
+    expect(BLOG_POSTS).toHaveLength(5)
   })
 
   it("sorts the posts by date, most recent first", () => {

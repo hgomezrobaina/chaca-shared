@@ -79,7 +79,7 @@ class Release23Post extends BlogPost {
         }),
       ]),
       new VideoFigure({
-        video: context.releaseNotesVideo,
+        video: context.video(this.id),
         label: {
           en: "Everything in Chaca 2.3 and 2.3.1, one beat per change",
           es: "Todo lo de Chaca 2.3 y 2.3.1, un tiempo por novedad",

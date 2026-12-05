@@ -2,6 +2,35 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.0.0] - sin publicar
+
+Acompaña al anuncio de `chaca` 3 (2.4.0, 3.0.0 y 3.0.1) en el blog.
+
+### Added
+
+- Post `chaca-3-0` («Chaca 3: los mismos datos cada vez que los pides»): la semilla de la 3.0.1, los idiomas
+  registrables de la 3.0.0, las distribuciones de la 2.4.0, los arreglos y qué revisar al actualizar. Enlaza la página `core-concepts/seed`.
+- `BlogContext.video(postId)` y el error `MissingPostVideoError`, que lanza cuando el contexto no tiene el
+  vídeo que pide un post.
+- `SEED` en las exportaciones de `docs-content`.
+- Fixtures `FAKE_POST_VIDEO` y `FAKE_POST_VIDEOS`.
+
+### Changed
+
+- **Rompe la API:** `BlogContext` recibe `postVideos` (un vídeo por `id` de post) en lugar de
+  `releaseNotesVideo`, y ese campo desaparece. Cada post de release pide el suyo con `context.video(this.id)`:
+
+  ```ts
+  // antes
+  new BlogContext({ releaseNotesVideo, authorImage })
+  // ahora
+  new BlogContext({ postVideos: { "chaca-2-3": release23, "chaca-3-0": release30 }, authorImage })
+  ```
+
+### Removed
+
+- Fixture `FAKE_RELEASE_NOTES_VIDEO` (sustituida por `FAKE_POST_VIDEO`).
+
 ## [1.1.1] - 2026-12-04
 
 ### Added

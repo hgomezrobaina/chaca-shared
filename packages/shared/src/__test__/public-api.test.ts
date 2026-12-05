@@ -64,7 +64,8 @@ const FROZEN_VALUES = [
   "FAKE_AUTHOR_IMAGE",
   "FAKE_CONTACT_US",
   "FAKE_DOC_CONTEXT",
-  "FAKE_RELEASE_NOTES_VIDEO",
+  "FAKE_POST_VIDEO",
+  "FAKE_POST_VIDEOS",
   "FALSO_LABEL",
   "Figure",
   "GetDocRoutes",
@@ -89,6 +90,7 @@ const FROZEN_VALUES = [
   "Module",
   "ModuleArgument",
   "ModuleArguments",
+  "MissingPostVideoError",
   "ModuleArgumentsValidator",
   "ModuleNotFoundError",
   "ModuleSection",
@@ -101,6 +103,7 @@ const FROZEN_VALUES = [
   "PROBABILITY",
   "PYTHON_DECLARATION",
   "PYTHON_PARAMS",
+  "SEED",
   "PageLink",
   "PageNotAttachedError",
   "Paragraph",
@@ -234,7 +237,7 @@ describe("the public API of @chacajs/shared", () => {
     expect(values).toEqual([...FROZEN_VALUES].sort())
   })
 
-  it("exports 153 names in total", () => {
-    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(153)
+  it("exports 156 names in total", () => {
+    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(156)
   })
 })
