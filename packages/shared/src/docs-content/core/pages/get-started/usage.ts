@@ -7,12 +7,13 @@ import {
   Figure,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   PageLink,
   Paragraph,
   Text,
-  Tip,
 } from "../../../../content-model"
 import {
   ALTERNATIVE_USER_AND_POST_DEFINITION_BLOCK,
@@ -260,7 +261,8 @@ export class UsagePage extends DocPage {
         new InlineCode("id"),
         new Text({ es: " de los usuarios creados.", en: " values of the created users." }),
       ]),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Otro enfoque de la relación", en: "Another approach to the relationship" },
         blocks: [
           new Paragraph([

@@ -1,14 +1,14 @@
 import { DocPage } from "../../base/doc-page"
 import {
-  Danger,
   DocContent,
+  Information,
+  InformationType,
   InlineCode,
   Literal,
   Localized,
   PageLink,
   Paragraph,
   Text,
-  Tip,
 } from "../../../../content-model"
 import { ARRAY_ENUM_BLOCK } from "./enum/array-enum"
 import { DEFINITION_BLOCK } from "./enum/definition"
@@ -91,7 +91,8 @@ export class EnumPage extends DocPage {
         }),
       ]),
       EXAMPLE_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Arreglo vacío", en: "Empty array" },
         blocks: [
           new Paragraph([
@@ -107,7 +108,8 @@ export class EnumPage extends DocPage {
           ]),
         ],
       }),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Valores repetidos", en: "Repeated values" },
         blocks: [
           new Paragraph([

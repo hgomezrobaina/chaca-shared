@@ -1,6 +1,13 @@
 import { DocPage } from "../../base/doc-page"
 import { DatasetSample } from "../../content/dataset-sample"
-import { CodeLanguage, DocContent, Paragraph, Text, Warning } from "../../../../content-model"
+import {
+  CodeLanguage,
+  DocContent,
+  Information,
+  InformationType,
+  Paragraph,
+  Text,
+} from "../../../../content-model"
 import { CSV_PARAMS_BLOCK } from "./csv/csv-params"
 import { DEFINITION_BLOCK } from "./csv/definition"
 import { ExportHeaderBuilder } from "./export-header-builder"
@@ -22,7 +29,8 @@ export class CsvPage extends DocPage {
       ExportHeaderBuilder.build({ extension: "csv", format: "csv" }),
       CSV_PARAMS_BLOCK,
       DEFINITION_BLOCK,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "¿Qué se puede exportar?", en: "What can be exported?" },
         blocks: [
           new Paragraph([

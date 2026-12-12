@@ -1,13 +1,12 @@
 import { DocPage } from "../../base/doc-page"
 import {
-  Danger,
   DocContent,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
   Text,
-  Tip,
 } from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./key/definition"
 import { FIELDS_LIST_BLOCK } from "./key/fields-list"
@@ -44,7 +43,9 @@ export class KeyPage extends DocPage {
         }),
       ]),
       FIELDS_LIST_BLOCK,
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -56,7 +57,8 @@ export class KeyPage extends DocPage {
       }),
       DEFINITION_BLOCK,
       PARAMS_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Valores nulos", en: "Null values" },
         blocks: [
           new Paragraph([
@@ -72,7 +74,8 @@ export class KeyPage extends DocPage {
           ]),
         ],
       }),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Exportar a PostgreSQL", en: "Export to PostgreSQL" },
         blocks: [
           new Paragraph([
@@ -95,7 +98,9 @@ export class KeyPage extends DocPage {
           ]),
         ],
       }),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -112,7 +117,9 @@ export class KeyPage extends DocPage {
           ]),
         ],
       }),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({

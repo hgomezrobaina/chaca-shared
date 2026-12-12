@@ -47,7 +47,6 @@ const FROZEN_VALUES = [
   "DATASET_STORE_PARAM",
   "DOCS",
   "DOCS_IMAGE",
-  "Danger",
   "DataTable",
   "DatasetSample",
   "DocBlock",
@@ -73,9 +72,10 @@ const FROZEN_VALUES = [
   "HeadingLevel",
   "HttpMethod",
   "INTRODUCTION",
-  "Info",
   "InlineCode",
   "InlineNode",
+  "Information",
+  "InformationType",
   "InvalidModuleArgumentError",
   "Italic",
   "JAVA_DECLARATION",
@@ -123,7 +123,6 @@ const FROZEN_VALUES = [
   "TS_PARAMS",
   "TableCell",
   "Text",
-  "Tip",
   "TryResult",
   "UTILS",
   "UnsupportedBlockError",
@@ -138,7 +137,6 @@ const FROZEN_VALUES = [
   "WEB_SORT_HEADER",
   "WEB_SORT_KEYS",
   "WEB_UNWIND_ARRAYS",
-  "Warning",
   "YAML_PARAMS",
   "buildDeclarationParam",
   "buildMeasurementSeries",
@@ -237,7 +235,7 @@ describe("the public API of @chacajs/shared", () => {
     expect(values).toEqual([...FROZEN_VALUES].sort())
   })
 
-  it("exports 156 names in total", () => {
-    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(156)
+  it("exports 154 names in total", () => {
+    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(154)
   })
 })

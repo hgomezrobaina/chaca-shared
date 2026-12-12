@@ -1,7 +1,8 @@
 import { DocPage } from "../../base/doc-page"
 import {
-  Danger,
   DocContent,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
@@ -39,7 +40,8 @@ export class SequentialPage extends DocPage {
       ]),
       DEFINITION_BLOCK,
       SEQ_PARAMS_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Valores insuficientes", en: "Insufficient values" },
         blocks: [
           new Paragraph([

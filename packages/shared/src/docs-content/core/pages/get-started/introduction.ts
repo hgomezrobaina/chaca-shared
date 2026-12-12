@@ -8,11 +8,12 @@ import {
   Figure,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   ListEntry,
   PageLink,
   Paragraph,
   Text,
-  Warning,
 } from "../../../../content-model"
 import { DocContext } from "../../base/doc-context"
 import { DocPage } from "../../base/doc-page"
@@ -223,7 +224,8 @@ export class IntroductionPage extends DocPage {
         }),
       ]),
       INSTALL_COMMANDS_BLOCK,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Cuidado con las dependencias", en: "Be careful with dependencies" },
         blocks: [
           new Paragraph([

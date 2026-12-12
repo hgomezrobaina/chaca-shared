@@ -3,16 +3,13 @@ import { TranslationConfig } from "../i18n/languages"
 import { BarChart } from "../content/blocks/bar-chart"
 import { BulletList } from "../content/blocks/bullet-list"
 import { DataTable } from "../content/blocks/data-table"
-import { Danger } from "../content/blocks/danger"
 import { DocBlock } from "../content/blocks/doc-block"
-import { Info } from "../content/blocks/info"
+import { Information } from "../content/blocks/information"
 import { ListEntry } from "../content/blocks/list-entry"
 import { NumberedList } from "../content/blocks/numbered-list"
 import { Paragraph } from "../content/blocks/paragraph"
 import { ParamsTable } from "../content/blocks/params-table"
 import { Quote } from "../content/blocks/quote"
-import { Tip } from "../content/blocks/tip"
-import { Warning } from "../content/blocks/warning"
 import { Bold } from "../content/inline/bold"
 import { InlineNode } from "../content/inline/inline-node"
 import { Italic } from "../content/inline/italic"
@@ -42,12 +39,7 @@ export class ContentWalker {
       }
     }
 
-    if (
-      block instanceof Info ||
-      block instanceof Tip ||
-      block instanceof Warning ||
-      block instanceof Danger
-    ) {
+    if (block instanceof Information) {
       this.walkBlocks(block.blocks)
     }
 

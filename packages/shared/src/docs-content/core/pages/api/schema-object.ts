@@ -5,6 +5,8 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   Literal,
@@ -12,8 +14,6 @@ import {
   PageLink,
   Paragraph,
   Text,
-  Tip,
-  Warning,
 } from "../../../../content-model"
 import { API_ROUTE_BLOCK } from "./schema-object/api-route"
 import { BODY_BLOCK } from "./schema-object/body"
@@ -231,7 +231,8 @@ export class SchemaObjectPage extends DocPage {
           en: ". Below are the parameters needed to configure each of these fields.",
         }),
       ]),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Acerca de los parámetros", en: "About parameters" },
         blocks: [
           new Paragraph([
@@ -256,7 +257,8 @@ export class SchemaObjectPage extends DocPage {
       MODULE_PARAMS_BLOCK,
       REF,
       REF_PARAMS_BLOCK,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Api id", en: "Api id" },
         blocks: [
           new Paragraph([

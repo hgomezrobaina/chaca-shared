@@ -1,10 +1,11 @@
 import {
   CodeExample,
   CodeLanguage,
+  Information,
+  InformationType,
   PageLink,
   Paragraph,
   Text,
-  Warning,
 } from "../../../../../content-model"
 import { SCHEMA } from "../../concepts/schema"
 
@@ -20,7 +21,8 @@ const movieSchema = chaca.schema({
 })
 `
 
-export const FIELD_DEPENDENCY_BLOCK = new Warning({
+export const FIELD_DEPENDENCY_BLOCK = new Information({
+  type: InformationType.Warning,
   title: { es: "Dependencia entre campos", en: "Dependency between fields" },
   blocks: [
     new Paragraph([

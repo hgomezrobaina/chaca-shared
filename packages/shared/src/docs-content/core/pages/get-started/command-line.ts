@@ -5,13 +5,13 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   PageLink,
   Paragraph,
   Text,
-  Tip,
-  Warning,
 } from "../../../../content-model"
 import { CONFIG_FILE_BLOCK } from "./command-line/config-file"
 import { CSV_PARAMS_BLOCK } from "./command-line/csv-params"
@@ -168,7 +168,8 @@ export class CommandLinePage extends DocPage {
         new InlineCode("chaca"),
         new Text({ es: ".", en: " executable." }),
       ]),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Configurar commonjs", en: "Configure commonjs" },
         blocks: [
           new Paragraph([
@@ -226,7 +227,8 @@ export class CommandLinePage extends DocPage {
           })
         }),
       ),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Documentación de formatos", en: "Formats documentation" },
         blocks: [
           new Paragraph([

@@ -1,6 +1,13 @@
-import { InlineCode, Paragraph, Text, Warning } from "../../../../content-model"
+import {
+  Information,
+  InformationType,
+  InlineCode,
+  Paragraph,
+  Text,
+} from "../../../../content-model"
 
-export const EXPORT_WARNING = new Warning({
+export const EXPORT_WARNING = new Information({
+  type: InformationType.Warning,
   title: { en: "export in the browser", es: "export en el navegador" },
   blocks: [
     new Paragraph([

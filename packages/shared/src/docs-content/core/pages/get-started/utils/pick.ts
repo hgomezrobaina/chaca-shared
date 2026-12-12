@@ -1,8 +1,9 @@
 import {
   CommonType,
-  Danger,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   Paragraph,
   Param,
   Text,
@@ -54,7 +55,8 @@ export const PICK_BLOCKS = UtilMethodBuilder.build({
         en: "Selects a specific number of values from an array, ensuring that the values do not repeat in the resulting array.",
       }),
     ]),
-    new Danger({
+    new Information({
+      type: InformationType.Danger,
       title: { es: "Cantidad de valores a escoger", en: "Number of values to select" },
       blocks: [
         new Paragraph([

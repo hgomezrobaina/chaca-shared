@@ -13,11 +13,25 @@ Acompaña al anuncio de `chaca` 3 (2.4.0, 3.0.0 y 3.0.1) en el blog.
 - `BlogContext.video(postId)` y el error `MissingPostVideoError`, que lanza cuando el contexto no tiene el
   vídeo que pide un post.
 - `SEED` en las exportaciones de `docs-content`.
-- `Info`, `Tip`, `Warning` y `Danger` aceptan un `id` opcional y lo exponen como `id: string | null`, para que
-  `chaca-web` pueda localizar un aviso concreto (p. ej. en una prueba end-to-end).
+- `Information`, el bloque de aviso único, con `InformationType` (`Info`, `Tip`, `Warning`, `Danger`) y un `id`
+  opcional que se expone como `id: string | null`, para que `chaca-web` pueda localizar un aviso concreto (p. ej.
+  en una prueba end-to-end).
 - Fixtures `FAKE_POST_VIDEO` y `FAKE_POST_VIDEOS`.
 
 ### Changed
+
+- **Rompe la API:** `Info`, `Tip`, `Warning` y `Danger` desaparecen y se unifican en `Information`, que lleva el
+  tipo en un enum y exige siempre un `title` (antes `Info` no tenía):
+
+  ```ts
+  // antes
+  new Warning({ title, blocks })
+  new Info({ blocks })
+
+  // después
+  new Information({ type: InformationType.Warning, title, blocks })
+  new Information({ type: InformationType.Info, title: { en: "Info", es: "Información" }, blocks })
+  ```
 
 - **Rompe la API:** `BlogContext` recibe `postVideos` (un vídeo por `id` de post) en lugar de
   `releaseNotesVideo`, y ese campo desaparece. Cada post de release pide el suyo con `context.video(this.id)`:

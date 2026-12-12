@@ -2,11 +2,11 @@ import { DocPage } from "../../base/doc-page"
 import {
   Bold,
   BulletList,
-  Danger,
   DocContent,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   Literal,
@@ -14,8 +14,6 @@ import {
   PageLink,
   Paragraph,
   Text,
-  Tip,
-  Warning,
 } from "../../../../content-model"
 import { ARRAY_FIELD_EXAMPLE_BLOCK } from "./schema-field/array-field-example"
 import { ARRAY_FUNCTION_DEFINITION_BLOCK } from "./schema-field/array-function-definition"
@@ -118,7 +116,8 @@ export class SchemaFieldPage extends DocPage {
         }),
       ]),
       DEFINITION_BLOCK,
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Tipos de campo configurables", en: "Configurable field types" },
         blocks: [
           new Paragraph([
@@ -164,7 +163,8 @@ export class SchemaFieldPage extends DocPage {
         new Text({ es: " definido.", en: " ." }),
       ]),
       ARRAY_FIELD_EXAMPLE_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Excepción", en: "Exception" },
         blocks: [
           new Paragraph([
@@ -195,7 +195,8 @@ export class SchemaFieldPage extends DocPage {
       ]),
       ARRAY_LIMIT_PARAMS_BLOCK,
       ARRAY_LIMIT_EXAMPLE_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Límites correctos", en: "Correct limits" },
         blocks: [
           new Paragraph([
@@ -312,7 +313,8 @@ export class SchemaFieldPage extends DocPage {
           ],
         }),
       ]),
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Excepción", en: "Exception" },
         blocks: [
           new Paragraph([
@@ -398,7 +400,8 @@ export class SchemaFieldPage extends DocPage {
           ],
         }),
       ]),
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: {
           es: "Valor de probabilidad fuera del límite",
           en: "Probability value out of bounds",
@@ -434,7 +437,9 @@ export class SchemaFieldPage extends DocPage {
           en: " is null in the documents, so in most cases this situation should happend.",
         }),
       ]),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -449,7 +454,8 @@ export class SchemaFieldPage extends DocPage {
           ]),
         ],
       }),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Probabilidades absolutas", en: "Absolute probabilities" },
         blocks: [
           new Paragraph([

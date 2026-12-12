@@ -4,12 +4,13 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   PageLink,
   Paragraph,
   Text,
-  Warning,
 } from "../../../../content-model"
 import { LIBRARY_EXAMPLE_BLOCK } from "./seed/library-example"
 import { SEEDED_EXAMPLE_BLOCK } from "./seed/seeded-example"
@@ -178,7 +179,8 @@ export class SeedPage extends DocPage {
       CLI_EXAMPLE_BLOCK,
       API_EXAMPLE_BLOCK,
       LIMITS,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Misma versión", en: "Same version" },
         blocks: [
           new Paragraph([

@@ -2,11 +2,12 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
   Text,
-  Warning,
 } from "../../../content-model"
 import { BENCHMARKS, BENCHMARKS_METHOD } from "../../../docs-content"
 import { BlogPost } from "../blog-post"
@@ -48,7 +49,8 @@ class BenchmarksVsFakerPost extends BlogPost {
           es: ". Este post explica cómo se hizo esa medición y qué salió de ella, incluidas las operaciones en las que Chaca no es la más rápida.",
         }),
       ]),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { en: "run by Chaca itself", es: "lo mide el propio Chaca" },
         blocks: [
           new Paragraph([

@@ -5,11 +5,12 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
   Text,
-  Tip,
 } from "../../../../content-model"
 import { buildExample } from "./dataset/example"
 import { PARAMS_BLOCK } from "./dataset/params"
@@ -72,7 +73,8 @@ export class DatasetPage extends DocPage {
         new PageLink({ target: SCHEMA, text: [new Text({ es: "schema", en: "schema" })] }),
         new Text({ es: " se definen los siguientes parámetros.", en: "." }),
       ]),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Nombres de schemas", en: "Schema names" },
         blocks: [
           new Paragraph([

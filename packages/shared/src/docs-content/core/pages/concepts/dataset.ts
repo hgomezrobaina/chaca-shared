@@ -2,13 +2,13 @@ import { DocPage } from "../../base/doc-page"
 import {
   Bold,
   BulletList,
-  Danger,
   DocContent,
   DocImage,
   Figure,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   Literal,
@@ -16,8 +16,6 @@ import {
   PageLink,
   Paragraph,
   Text,
-  Tip,
-  Warning,
 } from "../../../../content-model"
 import { CLIENT_SCHEMA_DEFINITION_BLOCK } from "./dataset/client-schema-definition"
 import { DATASET_DEFINITION_BLOCK } from "./dataset/dataset-definition"
@@ -145,7 +143,8 @@ export class DatasetPage extends DocPage {
       ]),
       DATASET_DEFINITION_BLOCK,
       DATASET_PARAMS_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Nombres para los schemas", en: "Schema names" },
         blocks: [
           new Paragraph([
@@ -188,7 +187,8 @@ export class DatasetPage extends DocPage {
       ]),
       USER_SCHEMA_DEFINITION_BLOCK,
       PRODUCT_SCHEMA_DEFINITION_BLOCK,
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Relación entre schemas", en: "Schema relations" },
         blocks: [
           new Paragraph([
@@ -308,7 +308,8 @@ export class DatasetPage extends DocPage {
         new Text({ es: " de la siguiente forma.", en: " as follows." }),
       ]),
       USER_CLIENT_DATASET_DEFINITION_BLOCK,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Obter datos del schema actual", en: "Get data from the current schema" },
         blocks: [
           new Paragraph([
@@ -370,7 +371,9 @@ export class DatasetPage extends DocPage {
       FORMATS_LIST,
       EXPORT_DEFINITION_BLOCK,
       EXPORT_PARAMS_BLOCK,
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -462,7 +465,9 @@ export class DatasetPage extends DocPage {
           en: " until the data needed for the field is available.",
         }),
       ]),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -551,7 +556,8 @@ export class DatasetPage extends DocPage {
         }),
       ]),
       new Figure({ image: new DocImage(DOCS_IMAGE.STACKS_DEPENS), full: true }),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Dependencias completadas", en: "Completed Dependencies" },
         blocks: [
           new Paragraph([
@@ -878,7 +884,8 @@ export class DatasetPage extends DocPage {
         }),
       ]),
       new Figure({ image: new DocImage(DOCS_IMAGE.CIRCULAR_DEPENDENCY), full: true }),
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Dependencia cíclica", en: "Cyclic dependency" },
         blocks: [
           new Paragraph([

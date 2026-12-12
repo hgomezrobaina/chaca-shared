@@ -1,15 +1,15 @@
 import { DocPage } from "../../base/doc-page"
 import {
   Bold,
-  Danger,
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
   Text,
-  Tip,
 } from "../../../../content-model"
 import { CURRENT_DEFINITION_BLOCK } from "./dataset-store/current-definition"
 import { GET_DEFINITION_BLOCK } from "./dataset-store/get-definition"
@@ -113,7 +113,8 @@ export class DatasetStorePage extends DocPage {
         new Text({ es: ".", en: "." }),
       ]),
       GET_EXAMPLE_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Acceder al propio schema", en: "Accessing the schema itself" },
         blocks: [
           new Paragraph([
@@ -171,7 +172,8 @@ export class DatasetStorePage extends DocPage {
         new Text({ es: ".", en: "." }),
       ]),
       CURRENT_DEFINITION_BLOCK,
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Utilizar el documento actual", en: "Use the current document" },
         blocks: [
           new Paragraph([

@@ -1,8 +1,9 @@
-import { Paragraph, Text, Warning } from "../../../../../content-model"
+import { Information, InformationType, Paragraph, Text } from "../../../../../content-model"
 
 /** Regla de negocio 5: tanto esta página como el post dicen que el benchmark lo mide el propio
  * proyecto y que no es independiente. */
-export const DISCLOSURE_WARNING_BLOCK = new Warning({
+export const DISCLOSURE_WARNING_BLOCK = new Information({
+  type: InformationType.Warning,
   title: {
     en: "This benchmark is run by the Chaca project itself",
     es: "Este benchmark lo mide el propio proyecto Chaca",

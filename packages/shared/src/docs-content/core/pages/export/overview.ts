@@ -3,10 +3,11 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   Paragraph,
   Text,
-  Tip,
 } from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./overview/definition"
 import { EXAMPLE_CODE_BLOCK } from "./overview/example-code"
@@ -87,7 +88,8 @@ export class OverviewPage extends DocPage {
           en: "This method transpiles data passed as a parameter to any of the defined formats. It returns an array of objects where the name of the created file and the generated code are stored.",
         }),
       ]),
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Utilidad", en: "Utility" },
         blocks: [
           new Paragraph([

@@ -4,7 +4,8 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
@@ -65,7 +66,9 @@ export class SchemaArrayPage extends DocPage {
       ]),
       PARAMS,
       QUERY_PARAMS_BLOCK,
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -96,7 +99,9 @@ export class SchemaArrayPage extends DocPage {
           en: " property makes the response reproducible.",
         }),
       ]),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({ es: "La definición de un ", en: "The definition of a " }),

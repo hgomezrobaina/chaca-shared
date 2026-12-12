@@ -3,12 +3,13 @@ import {
   ExternalUrl,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   Italic,
   Paragraph,
   Text,
   VideoFigure,
-  Warning,
 } from "../../../content-model"
 import { BlogContext } from "../blog-context"
 import { BlogPost } from "../blog-post"
@@ -332,7 +333,8 @@ class Release23Post extends BlogPost {
         new Text({ en: " prints them again.", es: " las vuelve a imprimir." }),
       ]),
       UPGRADE,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { en: "before you upgrade", es: "antes de actualizar" },
         blocks: [
           new Paragraph([

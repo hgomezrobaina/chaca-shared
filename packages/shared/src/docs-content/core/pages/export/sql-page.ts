@@ -9,7 +9,8 @@ import {
   ExternalUrl,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   Literal,
   Localized,
@@ -18,7 +19,6 @@ import {
   ParamsTable,
   TableCell,
   Text,
-  Warning,
   TranslationConfig,
 } from "../../../../content-model"
 import { ARRAY_TRANSFORMATION_BLOCK } from "./sql/array-transformation"
@@ -102,7 +102,8 @@ export class SqlPage extends DocPage {
   content(): DocContent {
     return new DocContent([
       ExportHeaderBuilder.build({ extension: "sql", format: this.dialect.format }),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: {
           es: "¿Qué tipo de dato se puede exportar?",
           en: "What type of data can be exported?",
@@ -117,7 +118,8 @@ export class SqlPage extends DocPage {
         ],
       }),
       this.paramsBlock(),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "PRIMARY KEYS", en: "PRIMARY KEYS" },
         blocks: [
           new Paragraph([
@@ -144,7 +146,9 @@ export class SqlPage extends DocPage {
       }),
       this.definitionBlock(),
       new DatasetSample({ format: this.dialect.format, language: CodeLanguage.Sql }),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({ es: "Al exportar un ", en: "When exporting a " }),
@@ -168,7 +172,8 @@ export class SqlPage extends DocPage {
           ]),
         ],
       }),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Palabras reservadas", en: "Reserved words" },
         blocks: [
           new Paragraph([
@@ -268,7 +273,8 @@ export class SqlPage extends DocPage {
         }),
       ]),
       SCHEMA_TRANSFORMATION_BLOCK,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Campo llave inexistente", en: "Key field does not exist" },
         blocks: [
           new Paragraph([
@@ -303,7 +309,8 @@ export class SqlPage extends DocPage {
           ]),
         ],
       }),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Uniformidad en los datos", en: "Uniformity on your data" },
         blocks: [
           new Paragraph([

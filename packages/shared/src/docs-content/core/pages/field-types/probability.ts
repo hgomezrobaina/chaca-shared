@@ -1,11 +1,11 @@
 import { DocPage } from "../../base/doc-page"
 import {
   Bold,
-  Danger,
   DocContent,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
@@ -60,7 +60,8 @@ export class ProbabilityPage extends DocPage {
       ]),
       DEFINITION_BLOCK,
       PROB_PARAMS_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Excepción", en: "Exception" },
         blocks: [
           new Paragraph([
@@ -96,7 +97,9 @@ export class ProbabilityPage extends DocPage {
         new Text({ es: ".", en: "." }),
       ]),
       VALUE_EXAMPLE_BLOCK,
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({

@@ -3,12 +3,13 @@ import {
   ExternalUrl,
   Heading,
   HeadingLevel,
+  Information,
+  InformationType,
   InlineCode,
   PageLink,
   Paragraph,
   Text,
   VideoFigure,
-  Warning,
 } from "../../../content-model"
 import { SEED } from "../../../docs-content"
 import { BlogContext } from "../blog-context"
@@ -258,7 +259,8 @@ class Release30Post extends BlogPost {
         new InlineCode("require"),
         new Text({ en: ".", es: " esa búsqueda podía fallar." }),
       ]),
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { en: "where it stops", es: "hasta dónde llega" },
         blocks: [
           new Paragraph([
@@ -416,7 +418,8 @@ class Release30Post extends BlogPost {
       FIXES,
       FIXES_LIST,
       UPGRADE,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { en: "before you upgrade", es: "antes de actualizar" },
         blocks: [
           new Paragraph([
@@ -452,4 +455,3 @@ export const RELEASE_3_0_POST = new Release30Post({
     es: "Con Chaca 3.0.1, una semilla hace que un esquema, un dataset o una exportación den siempre los mismos datos, y añadir un campo no cambia los valores de los demás. La 3.0.0 convirtió los idiomas en algo que se registra: el español está completo y 40 métodos aceptan language. La 2.4.0, que salió sin anunciarse, añadió distribuciones estadísticas y arregló las probabilidades pequeñas. Chaca 3 también quita utils.sumDateRange y trae cambios que hay que revisar antes de actualizar.",
   },
 })
-

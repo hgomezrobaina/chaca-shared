@@ -7,7 +7,8 @@ import {
   DocContent,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   ListEntry,
   PageLink,
@@ -205,7 +206,9 @@ axios.post(
         },
       }),
 
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({
@@ -301,7 +304,9 @@ axios.post(
         new Text({ es: ").", en: ")." }),
       ]),
 
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({

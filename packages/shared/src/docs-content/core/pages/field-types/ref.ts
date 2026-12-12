@@ -1,18 +1,16 @@
 import { DocPage } from "../../base/doc-page"
 import {
-  Danger,
   DocContent,
   Heading,
   HeadingLevel,
-  Info,
+  Information,
+  InformationType,
   InlineCode,
   Literal,
   Localized,
   PageLink,
   Paragraph,
   Text,
-  Tip,
-  Warning,
 } from "../../../../content-model"
 import { DEFINITION_BLOCK } from "./ref/definition"
 import { FIRST_NULL_EXAMPLE_BLOCK } from "./ref/first-null-example"
@@ -75,7 +73,8 @@ export class RefPage extends DocPage {
       ]),
       DEFINITION_BLOCK,
       REF_PARAMS_BLOCK,
-      new Tip({
+      new Information({
+        type: InformationType.Tip,
         title: { es: "Referenciar campos llave", en: "Referencing key fields" },
         blocks: [
           new Paragraph([
@@ -88,7 +87,9 @@ export class RefPage extends DocPage {
           ]),
         ],
       }),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({ es: "Un campo ", en: "A " }),
@@ -109,7 +110,8 @@ export class RefPage extends DocPage {
         }),
       ]),
       REF_EXAMPLE_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "Referencia errónea", en: "Bad reference" },
         blocks: [
           new Paragraph([
@@ -242,7 +244,8 @@ export class RefPage extends DocPage {
           en: " has unique values for each document.",
         }),
       ]),
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: {
           es: "Documentos suficientes para referenciar",
           en: "Enough documents to reference",
@@ -337,7 +340,8 @@ export class RefPage extends DocPage {
         }),
       ]),
       OWN_REF_EXAMPLE_BLOCK,
-      new Warning({
+      new Information({
+        type: InformationType.Warning,
         title: { es: "Referencias nulas", en: "Null References" },
         blocks: [
           new Paragraph([
@@ -358,7 +362,9 @@ export class RefPage extends DocPage {
           FIRST_NULL_EXAMPLE_BLOCK,
         ],
       }),
-      new Info({
+      new Information({
+        type: InformationType.Info,
+        title: { en: "Info", es: "Información" },
         blocks: [
           new Paragraph([
             new Text({

@@ -1,5 +1,12 @@
 import { DocPage } from "../../base/doc-page"
-import { CodeLanguage, Danger, DocContent, Paragraph, Text } from "../../../../content-model"
+import {
+  CodeLanguage,
+  DocContent,
+  Information,
+  InformationType,
+  Paragraph,
+  Text,
+} from "../../../../content-model"
 import { DatasetSample } from "../../content/dataset-sample"
 import { DEFINITION_BLOCK } from "./yaml/definition"
 import { YAML_PARAMS_BLOCK } from "./yaml/yaml-params"
@@ -22,7 +29,8 @@ export class YamlPage extends DocPage {
       ExportHeaderBuilder.build({ extension: "yml", format: "yaml" }),
       YAML_PARAMS_BLOCK,
       DEFINITION_BLOCK,
-      new Danger({
+      new Information({
+        type: InformationType.Danger,
         title: { es: "¿Qué se puede exportar?", en: "What can be exported?" },
         blocks: [
           new Paragraph([

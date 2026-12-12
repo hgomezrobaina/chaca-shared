@@ -1,6 +1,7 @@
-import { Paragraph, Text, Tip } from "../../../../../content-model"
+import { Information, InformationType, Paragraph, Text } from "../../../../../content-model"
 
-export const FORMAT_TIP_BLOCK = new Tip({
+export const FORMAT_TIP_BLOCK = new Information({
+  type: InformationType.Tip,
   title: { es: "Configuración de formatos", en: "Format configuration" },
   blocks: [
     new Paragraph([
