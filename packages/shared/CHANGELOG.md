@@ -13,6 +13,8 @@ Acompaña al anuncio de `chaca` 3 (2.4.0, 3.0.0 y 3.0.1) en el blog.
 - `BlogContext.video(postId)` y el error `MissingPostVideoError`, que lanza cuando el contexto no tiene el
   vídeo que pide un post.
 - `SEED` en las exportaciones de `docs-content`.
+- `Info`, `Tip`, `Warning` y `Danger` aceptan un `id` opcional y lo exponen como `id: string | null`, para que
+  `chaca-web` pueda localizar un aviso concreto (p. ej. en una prueba end-to-end).
 - Fixtures `FAKE_POST_VIDEO` y `FAKE_POST_VIDEOS`.
 
 ### Changed

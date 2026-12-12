@@ -5,16 +5,19 @@ import { Heading } from "./heading"
 interface TipProps {
   title: TranslationConfig
   blocks: DocBlock[]
+  id?: string
 }
 
 export class Tip extends DocBlock {
   readonly title: TranslationConfig
   readonly blocks: DocBlock[]
+  readonly id: string | null
 
-  constructor({ title, blocks }: TipProps) {
+  constructor({ title, blocks, id }: TipProps) {
     super()
     this.title = title
     this.blocks = blocks
+    this.id = id ?? null
   }
 
   headings(): Heading[] {
