@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [2.0.0] - sin publicar
+## [2.0.0] - 2026-12-13
 
 Acompaña al anuncio de `chaca` 3 (2.4.0, 3.0.0 y 3.0.1) en el blog.
 
