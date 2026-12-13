@@ -88,7 +88,7 @@ const SPANISH_VALUE_CHECKS: Record<string, (value: unknown) => void> = {
     expect(es.date.months).toContain(value)
   },
   "date.time_ago": (value) => {
-    expect(value).toMatch(/^hace \d+ (años|segundos|minutos|días|horas|meses)$/)
+    expect(value).toMatch(/^hace \d+ (años?|segundos?|minutos?|días?|horas?|mes|meses)$/)
   },
   "date.weekday": (value) => {
     expect(es.date.weekDays).toContain(value)
