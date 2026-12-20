@@ -138,7 +138,10 @@ class PrivacyDocument extends LegalDocument {
             ),
             cell("Contract and legitimate interest", "Contrato e interés legítimo"),
             cell("Email, topic, title and message", "Correo, motivo, título y mensaje"),
-            cell("Until the matter is closed", "Hasta cerrar el asunto"),
+            cell(
+              "3 years after we answer, then deleted",
+              "3 años desde que respondemos, y después se eliminan",
+            ),
           ],
           [
             cell(
