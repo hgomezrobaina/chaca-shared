@@ -1,0 +1,8 @@
+export { ABOUT_PAGE } from "../core/pages/about"
+export { ACCEPTABLE_USE_DOCUMENT } from "../core/pages/acceptable-use"
+export { COOKIES_DOCUMENT } from "../core/pages/cookies"
+export { LEGAL_NOTICE_DOCUMENT } from "../core/pages/legal-notice"
+export { PRIVACY_DOCUMENT } from "../core/pages/privacy"
+export { REFUNDS_DOCUMENT } from "../core/pages/refunds"
+export { SUBPROCESSORS_DOCUMENT } from "../core/pages/subprocessors"
+export { TERMS_DOCUMENT } from "../core/pages/terms"

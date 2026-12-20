@@ -13,6 +13,23 @@ import * as publicApi from "../index"
 // Exportaciones que existen en tiempo de ejecución: clases, funciones, constantes y enums.
 const FROZEN_VALUES = [
   "ApiEndpoint",
+  "ABOUT_PAGE",
+  "ACCEPTABLE_USE_DOCUMENT",
+  "COOKIES_DOCUMENT",
+  "CardGrid",
+  "ContentCard",
+  "ContentIcon",
+  "FAKE_LEGAL_CONTEXT",
+  "InformationPage",
+  "LEGAL_DOCUMENT_VERSIONS",
+  "LEGAL_NOTICE_DOCUMENT",
+  "LegalContext",
+  "LegalDocument",
+  "LegalDocumentId",
+  "PRIVACY_DOCUMENT",
+  "REFUNDS_DOCUMENT",
+  "SUBPROCESSORS_DOCUMENT",
+  "TERMS_DOCUMENT",
   "ApiPlayground",
   "ApiUrlBuilder",
   "ArgumentType",
@@ -149,6 +166,8 @@ const FROZEN_VALUES = [
 // Exportaciones que solo existen para el compilador: interfaces y alias de tipo.
 const FROZEN_TYPES = [
   "ArgumentBooleanConfig",
+  "InformationPageProps",
+  "LegalHolder",
   "ArgumentConfig",
   "ArgumentDateConfig",
   "ArgumentNumberConfig",
@@ -235,7 +254,7 @@ describe("the public API of @chacajs/shared", () => {
     expect(values).toEqual([...FROZEN_VALUES].sort())
   })
 
-  it("exports 154 names in total", () => {
-    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(154)
+  it("exports 173 names in total", () => {
+    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(173)
   })
 })

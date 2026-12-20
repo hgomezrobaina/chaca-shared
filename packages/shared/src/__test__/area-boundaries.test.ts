@@ -3,7 +3,7 @@ import { resolve } from "path"
 import { ESLint } from "eslint"
 
 /**
- * Las cinco áreas de `packages/shared/src` y la dirección de sus dependencias. Antes la garantizaban los
+ * Las seis áreas de `packages/shared/src` y la dirección de sus dependencias. Antes la garantizaban los
  * `package.json` de cinco paquetes; ahora la garantiza `import/no-restricted-paths` en
  * `eslint.config.mjs`. Este test le pasa a ESLint, con la config real del repo, un import de cada
  * tipo y comprueba que lo rechace o lo acepte: así la regla no puede apagarse en silencio.
@@ -18,6 +18,7 @@ enum Area {
   ModulesCatalog = "modules-catalog",
   DocsContent = "docs-content",
   BlogContent = "blog-content",
+  InformationContent = "information-content",
 }
 
 interface Direction {
@@ -32,6 +33,7 @@ const INNER_FILE: Record<Area, string> = {
   [Area.ModulesCatalog]: "module",
   [Area.DocsContent]: "constants/http-method",
   [Area.BlogContent]: "core/blog-post",
+  [Area.InformationContent]: "core/information-page",
 }
 
 const FORBIDDEN: Direction[] = [
@@ -39,14 +41,23 @@ const FORBIDDEN: Direction[] = [
   { from: Area.ContentModel, to: Area.ModulesCatalog },
   { from: Area.ContentModel, to: Area.DocsContent },
   { from: Area.ContentModel, to: Area.BlogContent },
+  { from: Area.ContentModel, to: Area.InformationContent },
   { from: Area.ParamDefinitions, to: Area.ModulesCatalog },
   { from: Area.ParamDefinitions, to: Area.DocsContent },
   { from: Area.ParamDefinitions, to: Area.BlogContent },
+  { from: Area.ParamDefinitions, to: Area.InformationContent },
   { from: Area.ModulesCatalog, to: Area.ParamDefinitions },
   { from: Area.ModulesCatalog, to: Area.DocsContent },
   { from: Area.ModulesCatalog, to: Area.BlogContent },
+  { from: Area.ModulesCatalog, to: Area.InformationContent },
   { from: Area.DocsContent, to: Area.BlogContent },
+  { from: Area.DocsContent, to: Area.InformationContent },
   { from: Area.BlogContent, to: Area.ModulesCatalog },
+  { from: Area.BlogContent, to: Area.InformationContent },
+  { from: Area.InformationContent, to: Area.ParamDefinitions },
+  { from: Area.InformationContent, to: Area.ModulesCatalog },
+  { from: Area.InformationContent, to: Area.DocsContent },
+  { from: Area.InformationContent, to: Area.BlogContent },
 ]
 
 const ALLOWED: Direction[] = [
@@ -58,6 +69,7 @@ const ALLOWED: Direction[] = [
   { from: Area.BlogContent, to: Area.ContentModel },
   { from: Area.BlogContent, to: Area.DocsContent },
   { from: Area.BlogContent, to: Area.ParamDefinitions },
+  { from: Area.InformationContent, to: Area.ContentModel },
 ]
 
 const eslint = new ESLint({ cwd: REPO_ROOT })

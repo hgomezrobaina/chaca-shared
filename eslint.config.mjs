@@ -4,7 +4,7 @@ import importPlugin from "eslint-plugin-import"
 import prettierRecommended from "eslint-plugin-prettier/recommended"
 import { fileURLToPath, URL } from "node:url"
 
-// Las cinco áreas de `packages/shared/src` y quién puede importar de quién. Antes lo garantizaban
+// Las seis áreas de `packages/shared/src` y quién puede importar de quién. Antes lo garantizaban
 // los `package.json` de cinco paquetes separados; ahora lo garantiza esta regla (requirements.md,
 // regla 3). La dirección de cada área es la de las dependencias de entonces.
 const AREAS = [
@@ -13,24 +13,35 @@ const AREAS = [
   "modules-catalog",
   "docs-content",
   "blog-content",
+  "information-content",
 ]
 const BARREL = ["./index.ts"]
 
 const FORBIDDEN_DIRECTIONS = [
   {
     target: "./content-model",
-    from: ["./param-definitions", "./modules-catalog", "./docs-content", "./blog-content"],
+    from: [
+      "./param-definitions",
+      "./modules-catalog",
+      "./docs-content",
+      "./blog-content",
+      "./information-content",
+    ],
   },
   {
     target: "./param-definitions",
-    from: ["./modules-catalog", "./docs-content", "./blog-content"],
+    from: ["./modules-catalog", "./docs-content", "./blog-content", "./information-content"],
   },
   {
     target: "./modules-catalog",
-    from: ["./param-definitions", "./docs-content", "./blog-content"],
+    from: ["./param-definitions", "./docs-content", "./blog-content", "./information-content"],
   },
-  { target: "./docs-content", from: ["./blog-content"] },
-  { target: "./blog-content", from: ["./modules-catalog"] },
+  { target: "./docs-content", from: ["./blog-content", "./information-content"] },
+  { target: "./blog-content", from: ["./modules-catalog", "./information-content"] },
+  {
+    target: "./information-content",
+    from: ["./param-definitions", "./modules-catalog", "./docs-content", "./blog-content"],
+  },
 ]
 
 // Lo que cada área sí puede consumir de otra, pero solo por su barrel (`index.ts`), nunca por un
@@ -44,6 +55,7 @@ const BARREL_ONLY_DIRECTIONS = [
   { target: "./blog-content", from: "./content-model" },
   { target: "./blog-content", from: "./docs-content" },
   { target: "./blog-content", from: "./param-definitions" },
+  { target: "./information-content", from: "./content-model" },
 ]
 
 // Ningún área importa la entrada única (`src/index.ts`): por ahí se llega a cualquier otra área sin

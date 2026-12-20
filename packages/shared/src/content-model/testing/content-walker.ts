@@ -2,6 +2,7 @@ import { Param } from "../param"
 import { TranslationConfig } from "../i18n/languages"
 import { BarChart } from "../content/blocks/bar-chart"
 import { BulletList } from "../content/blocks/bullet-list"
+import { CardGrid } from "../content/blocks/card-grid"
 import { DataTable } from "../content/blocks/data-table"
 import { DocBlock } from "../content/blocks/doc-block"
 import { Information } from "../content/blocks/information"
@@ -49,6 +50,13 @@ export class ContentWalker {
 
     if (block instanceof DataTable) {
       this.walkTable(block)
+    }
+
+    if (block instanceof CardGrid) {
+      for (const card of block.cards) {
+        this.pushTranslation(card.title)
+        this.pushTranslation(card.description)
+      }
     }
 
     if (block instanceof BarChart) {

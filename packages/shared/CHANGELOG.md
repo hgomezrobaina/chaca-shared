@@ -2,6 +2,26 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.1.0] - 2026-12-20
+
+Acompaña al plan `launch-legal-compliance`: las páginas de información pasan a escribirse con el modelo de contenido.
+
+### Added
+
+- Área `information-content`: `InformationPage`, `LegalDocument`, `LegalContext` y `LegalHolder` (los datos del
+  titular los inyecta la web: el paquete no lleva datos personales), y las ocho páginas (`ABOUT_PAGE`,
+  `TERMS_DOCUMENT`, `PRIVACY_DOCUMENT`, `COOKIES_DOCUMENT`, `REFUNDS_DOCUMENT`, `ACCEPTABLE_USE_DOCUMENT`,
+  `SUBPROCESSORS_DOCUMENT` y `LEGAL_NOTICE_DOCUMENT`), en español y en inglés.
+- `LEGAL_DOCUMENT_VERSIONS` y el enum `LegalDocumentId`: la versión vigente de cada documento legal, como fecha
+  `AAAA-MM-DD`. El servidor guarda la de Términos y Privacidad al registrar una cuenta.
+- Bloque `CardGrid`, con `ContentCard` y el enum `ContentIcon`, para las tarjetas de About.
+- Fixture `FAKE_LEGAL_CONTEXT`.
+
+### Changed
+
+- Textos legales reescritos para pago único, créditos de IA y desistimiento de 14 días; ley española y edad
+  mínima de 14 años.
+
 ## [2.0.0] - 2026-12-13
 
 Acompaña al anuncio de `chaca` 3 (2.4.0, 3.0.0 y 3.0.1) en el blog.
