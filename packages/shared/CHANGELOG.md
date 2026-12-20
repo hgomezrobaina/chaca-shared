@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.1.1] - 2026-12-20
+
+### Changed
+
+- Privacidad: el plazo de conservación de los mensajes de contacto, desistimientos y peticiones de
+  privacidad pasa de «hasta cerrar el asunto» a 3 años desde que se responden.
+
 ## [2.1.0] - 2026-12-20
 
 Acompaña al plan `launch-legal-compliance`: las páginas de información pasan a escribirse con el modelo de contenido.
