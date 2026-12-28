@@ -26,6 +26,7 @@ export class ImageSection extends ModuleSection {
       name: "Image",
       id: "image",
       method: "image",
+      constants: [],
       options: [
         new ThreeD(),
         new Animal(),

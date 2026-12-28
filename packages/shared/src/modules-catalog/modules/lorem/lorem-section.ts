@@ -13,6 +13,7 @@ export class LoremSection extends ModuleSection {
       name: "Lorem",
       id: "lorem",
       method: "lorem",
+      constants: [],
       options: [
         new Paragraph(),
         new Paragraphs(),

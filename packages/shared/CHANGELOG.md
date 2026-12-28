@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.2.0] - 2026-12-28
+
+Acompaña al plan `editor-unknown-calls`: el editor de código de la web valida las constantes de `$modules`.
+
+### Added
+
+- `ModuleSection.constants`: las claves del `constants` del módulo de chaca (`[]` si no tiene), para que la web
+  valide `$modules.<módulo>.constants.<clave>`. Las claves se copian tal cual, también las mal escritas
+  (`ceteceans`, `cocodrilas`, `hourses`, `ordinalDirection`, `domainSuffixs`, `phonePrefixs`), porque son la API real.
+
 ## [2.1.1] - 2026-12-20
 
 ### Changed

@@ -9,6 +9,7 @@ export class PhoneSection extends ModuleSection {
       name: "Phone",
       id: "phone",
       method: "phone",
+      constants: ["phonePrefixs"],
       options: [new CallDuration(), new Number(), new Prefix()],
     })
   }

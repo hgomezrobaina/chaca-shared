@@ -13,6 +13,7 @@ export class WordSection extends ModuleSection {
       name: "Word",
       id: "word",
       method: "word",
+      constants: ["words"],
       options: [
         new Adjective(),
         new Adverb(),

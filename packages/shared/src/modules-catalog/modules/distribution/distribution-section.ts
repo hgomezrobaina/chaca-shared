@@ -14,6 +14,7 @@ export class DistributionSection extends ModuleSection {
       name: "Distribution",
       id: "distribution",
       method: "distribution",
+      constants: [],
       options: [
         new Binomial(),
         new Exponential(),

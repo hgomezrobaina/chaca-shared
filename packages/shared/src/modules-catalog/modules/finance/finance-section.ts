@@ -21,6 +21,14 @@ export class FinanceSection extends ModuleSection {
       name: "Finance",
       id: "finance",
       method: "finance",
+      constants: [
+        "ibans",
+        "moneyInfo",
+        "accountTypes",
+        "transactionTypes",
+        "subscriptionPlans",
+        "currencyNames",
+      ],
       options: [
         new AccountType(),
         new Amount(),

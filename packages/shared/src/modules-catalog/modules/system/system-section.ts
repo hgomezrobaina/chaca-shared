@@ -13,6 +13,7 @@ export class SystemSection extends ModuleSection {
       name: "System",
       id: "system",
       method: "system",
+      constants: ["fileExtensions", "mimeTypes"],
       options: [
         new Cron(),
         new DirectoryPath(),

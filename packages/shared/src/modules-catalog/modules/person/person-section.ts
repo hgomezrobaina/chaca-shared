@@ -16,6 +16,16 @@ export class PersonSection extends ModuleSection {
       name: "Person",
       id: "person",
       method: "person",
+      constants: [
+        "jobLevels",
+        "jobAreas",
+        "genders",
+        "names",
+        "languages",
+        "prefixes",
+        "zodiacSigns",
+        "sexs",
+      ],
       options: [
         new FirstName(),
         new FullName(),

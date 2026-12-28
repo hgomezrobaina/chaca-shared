@@ -20,6 +20,13 @@ export class DatatypeSection extends ModuleSection {
       name: "Datatype",
       id: "datatype",
       method: "datatype",
+      constants: [
+        "upperCharacters",
+        "lowerCharacters",
+        "mixedCharacters",
+        "specialCharacters",
+        "numbers",
+      ],
       options: [
         new Alphanumeric(),
         new Bigint(),

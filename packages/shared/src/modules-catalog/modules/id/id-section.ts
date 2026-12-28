@@ -11,6 +11,7 @@ export class IdSection extends ModuleSection {
       name: "Id",
       id: "id",
       method: "id",
+      constants: [],
       options: [new Cuid(), new MongodbId(), new Nanoid(), new Ulid(), new Uuid()],
     })
   }

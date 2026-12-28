@@ -26,6 +26,17 @@ export class InternetSection extends ModuleSection {
       name: "Internet",
       id: "internet",
       method: "internet",
+      constants: [
+        "emojis",
+        "domainSuffixs",
+        "httpStatus",
+        "httpMethods",
+        "protocols",
+        "oauthProviders",
+        "locales",
+        "emailProviders",
+        "browsers",
+      ],
       options: [
         new Browser(),
         new DomainName(),

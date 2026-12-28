@@ -13,6 +13,7 @@ export class VehicleSection extends ModuleSection {
       name: "Vehicle",
       id: "vehicle",
       method: "vehicle",
+      constants: ["manufacturers", "models", "wmi", "bicycles", "fuels", "vehicleTypes"],
       options: [
         new Bicycle(),
         new Fuel(),

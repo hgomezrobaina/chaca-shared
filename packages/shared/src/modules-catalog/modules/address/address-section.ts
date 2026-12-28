@@ -14,6 +14,13 @@ export class AddressSection extends ModuleSection {
       name: "Address",
       id: "address",
       method: "address",
+      constants: [
+        "timeZones",
+        "countriesCode",
+        "countries",
+        "cardinalDirections",
+        "ordinalDirection",
+      ],
       options: [
         new CardinalDirection(),
         new Country(),

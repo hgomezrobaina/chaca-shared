@@ -15,6 +15,7 @@ export class ColorSection extends ModuleSection {
       name: "Color",
       id: "color",
       method: "color",
+      constants: ["cssFunctions", "cssSpaces", "human"],
       options: [
         new Cmyk(),
         new ColorByCssColorSpace(),

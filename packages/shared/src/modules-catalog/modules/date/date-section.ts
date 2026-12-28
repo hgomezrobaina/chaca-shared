@@ -15,6 +15,7 @@ export class DateSection extends ModuleSection {
       name: "Date",
       id: "date",
       method: "date",
+      constants: ["weekDays", "months"],
       options: [
         new Anytime(),
         new Between(),

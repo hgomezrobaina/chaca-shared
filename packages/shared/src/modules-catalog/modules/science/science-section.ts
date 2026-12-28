@@ -8,6 +8,7 @@ export class ScienceSection extends ModuleSection {
       name: "Science",
       id: "science",
       method: "science",
+      constants: ["units", "periodicTableElements", "unitNames", "elementNames"],
       options: [new PeriodicTableElement(), new Unit()],
     })
   }
