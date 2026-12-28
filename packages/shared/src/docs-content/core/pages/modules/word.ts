@@ -25,7 +25,7 @@ export const ADVERB = new Heading({
 export const CONJUCTION = new Heading({
   level: HeadingLevel.Two,
   id: "conjuction",
-  title: { en: "conjuction", es: "conjuction" },
+  title: { en: "conjunction", es: "conjunction" },
   code: true,
 })
 

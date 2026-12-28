@@ -1,3 +1,3 @@
 export const CONJUCTION_CODE = `
-modules.word.conjuction() // 'but'
+modules.word.conjunction() // 'but'
 `

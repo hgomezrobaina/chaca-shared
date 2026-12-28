@@ -10,7 +10,8 @@ export class Conjuction extends Module {
     super({
       name: "Conjuction",
       id: "conjuction",
-      method: "conjuction",
+      // El id se conserva (está guardado en los datasets); el método es el de chaca, no su alias deprecado.
+      method: "conjunction",
       args: [
         new ModuleArgument({
           name: "language",
@@ -26,6 +27,6 @@ export class Conjuction extends Module {
   }
 
   generate(args: ModuleArguments): ModuleValue {
-    return modules.word.conjuction({ language: args.select("language") as Language | undefined })
+    return modules.word.conjunction({ language: args.select("language") as Language | undefined })
   }
 }

@@ -2,6 +2,21 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.2.1] - 2026-12-28
+
+Acompaña al plan `editor-unknown-calls`: el editor de código de la web arma `$modules` con `method`.
+
+### Fixed
+
+- `word.conjuction`: su `method` pasa a ser `conjunction`, el nombre de chaca (`conjuction` es un alias
+  deprecado con la errata). El `id` sigue siendo `conjuction`, porque está guardado en los datasets.
+  El editor de código de la web ya no marca `$modules.word.conjunction()` como inexistente.
+- La página de documentación de `word` muestra `conjunction` en el título y en el ejemplo; su ancla no cambia.
+
+### Added
+
+- Un test que comprueba que el `method` de cada módulo existe en el módulo de chaca de su sección.
+
 ## [2.2.0] - 2026-12-28
 
 Acompaña al plan `editor-unknown-calls`: el editor de código de la web valida las constantes de `$modules`.
