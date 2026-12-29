@@ -102,6 +102,45 @@ describe("legal document versions", () => {
   })
 })
 
+function writtenOf(page: InformationPage): string {
+  return JSON.stringify(page.content(FAKE_LEGAL_CONTEXT))
+}
+
+describe("the bot verification notice", () => {
+  const LEGAL_LANGUAGES = ["en", "es"] as const
+
+  it.each(LEGAL_LANGUAGES)("names Cloudflare Turnstile in the subprocessors in %s", (language) => {
+    const written = writtenOf(SUBPROCESSORS_DOCUMENT)
+
+    expect(written).toContain("Turnstile")
+    expect(written).toContain("Cloudflare")
+    expect(written).toContain(language === "en" ? "bot verification" : "verificación anti-bot")
+  })
+
+  it.each(LEGAL_LANGUAGES)("mentions Turnstile in the cookies page in %s", (language) => {
+    const written = writtenOf(COOKIES_DOCUMENT)
+
+    expect(written).toContain("Turnstile")
+    expect(written).toContain(language === "en" ? "bot verification" : "verificación anti-bot")
+  })
+
+  it.each(LEGAL_LANGUAGES)(
+    "states the legitimate interest in the privacy policy in %s",
+    (language) => {
+      const written = writtenOf(PRIVACY_DOCUMENT)
+
+      expect(written).toContain(language === "en" ? "art. 6.1.f GDPR" : "art. 6.1.f RGPD")
+    },
+  )
+
+  it.each([LegalDocumentId.Subprocessors, LegalDocumentId.Cookies, LegalDocumentId.Privacy])(
+    "bumps the version of %s past the previous release",
+    (id) => {
+      expect(LEGAL_DOCUMENT_VERSIONS[id] > "2026-12-20").toBe(true)
+    },
+  )
+})
+
 describe("the holder", () => {
   it("is read from the context, not written in the legal notice", () => {
     const content = LEGAL_NOTICE_DOCUMENT.content(FAKE_LEGAL_CONTEXT)

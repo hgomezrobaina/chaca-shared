@@ -37,12 +37,12 @@ const PROVIDERS: ProviderRow[] = [
   {
     name: "Cloudflare",
     purpose: {
-      en: "DNS and storage of backups",
-      es: "DNS y almacenamiento de copias de seguridad",
+      en: "DNS, storage of backups and bot verification of the public forms (Turnstile)",
+      es: "DNS, almacenamiento de copias de seguridad y verificación anti-bot de los formularios públicos (Turnstile)",
     },
     data: {
-      en: "Backups of the database, domain traffic",
-      es: "Copias de seguridad de la base de datos, tráfico del dominio",
+      en: "Backups of the database, domain traffic, IP address and browser signals when the bot verification is solved",
+      es: "Copias de seguridad de la base de datos, tráfico del dominio, dirección IP y señales del navegador al resolver la verificación anti-bot",
     },
     location: US_SCC,
   },

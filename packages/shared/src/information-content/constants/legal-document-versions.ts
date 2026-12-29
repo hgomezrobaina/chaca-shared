@@ -7,9 +7,9 @@ import { LegalDocumentId } from "./legal-document-id"
 export const LEGAL_DOCUMENT_VERSIONS: Record<LegalDocumentId, string> = {
   [LegalDocumentId.LegalNotice]: "2026-12-20",
   [LegalDocumentId.Terms]: "2026-12-20",
-  [LegalDocumentId.Privacy]: "2026-12-20",
-  [LegalDocumentId.Cookies]: "2026-12-20",
+  [LegalDocumentId.Privacy]: "2026-12-29",
+  [LegalDocumentId.Cookies]: "2026-12-29",
   [LegalDocumentId.Refunds]: "2026-12-20",
   [LegalDocumentId.AcceptableUse]: "2026-12-20",
-  [LegalDocumentId.Subprocessors]: "2026-12-20",
+  [LegalDocumentId.Subprocessors]: "2026-12-29",
 }

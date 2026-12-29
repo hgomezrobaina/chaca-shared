@@ -155,6 +155,17 @@ class CookiesDocument extends LegalDocument {
         }),
         new Text({ en: ".", es: "." }),
       ]),
+      mixed([
+        new Text({
+          en: "The sign-up, sign-in, password recovery, code resend and contact forms load a bot verification from Cloudflare (Turnstile). Cloudflare states that the signals it reads, such as the IP address and the browser, are strictly necessary to detect and block bots and are not used to identify, profile or target anyone. We do not add any cookie of our own for it, but Cloudflare may set its strictly necessary bot detection cookies (such as __cf_bm or cf_clearance). It describes them in its ",
+          es: "Los formularios de registro, inicio de sesión, recuperación de contraseña, reenvío del código y contacto cargan una verificación anti-bot de Cloudflare (Turnstile). Cloudflare indica que las señales que lee, como la dirección IP y el navegador, son estrictamente necesarias para detectar y bloquear bots y que no se usan para identificar, perfilar ni dirigirse a nadie. Nosotros no añadimos ninguna cookie propia por ello, pero Cloudflare puede poner sus cookies de detección de bots, estrictamente necesarias (como __cf_bm o cf_clearance). Las describe en su ",
+        }),
+        new ExternalUrl({
+          url: "https://www.cloudflare.com/cookie-policy/",
+          text: { en: "cookie policy", es: "política de cookies" },
+        }),
+        new Text({ en: ".", es: "." }),
+      ]),
       COOKIES_MANAGE,
       text({
         en: "You can delete what the website stores from your browser settings. If you delete the technical items, you will be signed out.",

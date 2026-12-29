@@ -158,6 +158,21 @@ class PrivacyDocument extends LegalDocument {
               "Mientras sea necesario para la seguridad y para acreditar lo enviado",
             ),
           ],
+          [
+            cell(
+              "Check that a person, not a bot, sends the public forms (sign-up, sign-in, password recovery, code resend and contact) to prevent fraud and abuse of the Service",
+              "Comprobar que una persona, y no un bot, envía los formularios públicos (registro, inicio de sesión, recuperación de contraseña, reenvío del código y contacto) para prevenir el fraude y el abuso del Servicio",
+            ),
+            cell("Legitimate interest (art. 6.1.f GDPR)", "Interés legítimo (art. 6.1.f RGPD)"),
+            cell(
+              "IP address and browser signals read by Cloudflare (Turnstile) when the check is solved; we keep only whether it passed",
+              "Dirección IP y señales del navegador que lee Cloudflare (Turnstile) al resolver la comprobación; nosotros solo conservamos si se superó",
+            ),
+            cell(
+              "Cloudflare acts on our behalf; we do not store the result",
+              "Cloudflare actúa por nuestra cuenta; no guardamos el resultado",
+            ),
+          ],
         ],
       }),
       PRIVACY_RECIPIENTS,

@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.3.0] - 2026-12-30
+
+Acompaña al plan `turnstile-anti-abuse`: la web y el backoffice verifican con Cloudflare Turnstile que quien envía un formulario no es un bot.
+
+### Changed
+
+- Subencargados: la fila de Cloudflare menciona la verificación anti-bot de Turnstile entre sus finalidades y datos.
+- Cookies: nuevo párrafo sobre la verificación anti-bot de Cloudflare, que puede guardar cookies estrictamente necesarias (`__cf_bm`, `cf_clearance`), con enlace a su política de cookies.
+- Privacidad: nueva finalidad «verificar que quien envía un formulario no es un bot», con base en el interés legítimo (art. 6.1.f RGPD).
+- Las versiones de los documentos de subencargados, cookies y privacidad pasan a `2026-12-29`.
+
 ## [2.2.1] - 2026-12-28
 
 Acompaña al plan `editor-unknown-calls`: el editor de código de la web arma `$modules` con `method`.
