@@ -5,7 +5,7 @@ export const BRAND_DATA = {
   name: "Chaca",
   shortName: "Chaca",
   slug: "chaca",
-  version: "1.0.0",
+  version: "1.1.0",
   tagline: "Fake data. Real relationships.",
 } as const
 
@@ -158,10 +158,10 @@ export const TYPOGRAPHY = {
     },
     {
       id: "body",
-      family: "Instrument Sans",
+      family: "Hanken Grotesk",
       weights: [400, 500, 600, 700],
       fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-      files: ["instrument-sans/InstrumentSans.ttf", "instrument-sans/InstrumentSans-Italic.ttf"],
+      files: ["hanken-grotesk/HankenGrotesk.ttf", "hanken-grotesk/HankenGrotesk-Italic.ttf"],
     },
     {
       id: "mono",

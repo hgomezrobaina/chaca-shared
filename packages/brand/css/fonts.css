@@ -11,19 +11,17 @@
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../assets/fonts/InstrumentSans.woff2") format("woff2");
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/HankenGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../assets/fonts/InstrumentSans-Italic.woff2") format("woff2");
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/HankenGrotesk-Italic.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }

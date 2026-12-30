@@ -16,14 +16,8 @@ const FACES = [
     weight: "200 800",
     stretch: "75% 100%",
   },
-  { family: "Instrument Sans", file: "InstrumentSans", weight: "400 700", stretch: "75% 100%" },
-  {
-    family: "Instrument Sans",
-    file: "InstrumentSans-Italic",
-    weight: "400 700",
-    stretch: "75% 100%",
-    style: "italic",
-  },
+  { family: "Hanken Grotesk", file: "HankenGrotesk", weight: "100 900" },
+  { family: "Hanken Grotesk", file: "HankenGrotesk-Italic", weight: "100 900", style: "italic" },
   { family: "JetBrains Mono", file: "JetBrainsMono", weight: "100 800" },
 ]
 

@@ -7,8 +7,8 @@ import { dirname, join } from "node:path"
  */
 const FONT_FILES = [
   "bricolage-grotesque/BricolageGrotesque",
-  "instrument-sans/InstrumentSans",
-  "instrument-sans/InstrumentSans-Italic",
+  "hanken-grotesk/HankenGrotesk",
+  "hanken-grotesk/HankenGrotesk-Italic",
   "jetbrains-mono/JetBrainsMono",
 ]
 
@@ -41,7 +41,7 @@ function copyPlan() {
     [`assets/fonts/${file}.woff2`, `fonts/${file.split("/")[1]}.woff2`],
     [`assets/fonts/${file}.ttf`, `fonts/${file.split("/")[1]}.ttf`],
   ])
-  const licenses = ["bricolage-grotesque", "instrument-sans", "jetbrains-mono"].map((dir) => [
+  const licenses = ["bricolage-grotesque", "hanken-grotesk", "jetbrains-mono"].map((dir) => [
     `assets/fonts/${dir}/OFL.txt`,
     `fonts/OFL-${dir}.txt`,
   ])

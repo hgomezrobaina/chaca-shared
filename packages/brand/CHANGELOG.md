@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- La fuente de texto e interfaz pasa de Instrument Sans a **Hanken Grotesk** (marca v1.1.0 de
+  `chaca-brand`): `--font-body` en `css/theme.css`, las `@font-face` de `css/fonts.css` y
+  `TYPOGRAPHY.families`. Las clases (`font-body`, `font-display`, `font-mono`) no cambian, así que
+  las apps solo tienen que actualizar el paquete.
+
+### Removed
+
+- `assets/fonts/InstrumentSans*.{ttf,woff2}` y su licencia. Quien los referencie por ruta tiene que
+  pasar a `assets/fonts/HankenGrotesk*.{ttf,woff2}`.
+
 ## [1.0.1] - 2026-12-04
 
 ### Fixed
