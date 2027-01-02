@@ -88,6 +88,7 @@
     0 var(--brand-chamfer-sm)
   );
   border-radius: 0;
+  outline-offset: -4px;
 }
 
 @utility chamfer-md {
@@ -99,6 +100,7 @@
     0 var(--brand-chamfer-md)
   );
   border-radius: 0;
+  outline-offset: -4px;
 }
 
 @utility chamfer-lg {
@@ -110,4 +112,5 @@
     0 var(--brand-chamfer-lg)
   );
   border-radius: 0;
+  outline-offset: -4px;
 }

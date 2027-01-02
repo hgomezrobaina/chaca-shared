@@ -47,7 +47,7 @@ describe("marketing register tokens", () => {
     expect(TOKENS_CSS).toContain("--brand-chamfer-md: 12px;")
   })
 
-  it("ships one chamfer utility per size, cutting the top left corner without a radius", () => {
+  it("ships one chamfer utility per size, cutting the top left corner without a radius and with the focus ring inside", () => {
     // Prettier decide cómo parte el polígono: se compara sin saltos ni espacios junto al paréntesis.
     const flatTheme = THEME_CSS.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")")
 
@@ -59,6 +59,8 @@ describe("marketing register tokens", () => {
       expect(start).toBeGreaterThan(-1)
       expect(utility).toContain(`polygon(${token} 0, 100% 0, 100% 100%, 0 100%, 0 ${token})`)
       expect(utility).toContain("border-radius: 0;")
+      // el recorte se comería un anillo de foco exterior
+      expect(utility).toContain("outline-offset: -4px;")
     }
   })
 })

@@ -129,8 +129,11 @@ function fontStacks({ typography }) {
 /**
  * La esquina de inglete: el chaflán a 45° de la esquina superior izquierda, la del símbolo. Anula
  * el radio porque la marca no los mezcla en un mismo elemento. El recorte también corta las
- * sombras y los contornos exteriores: el foco de una pieza con chaflán va por dentro.
+ * sombras y los contornos exteriores, así que la utilidad mete el contorno de foco hacia dentro;
+ * quien quiera otra distancia la cambia con `-outline-offset-*`.
  */
+const CHAMFER_FOCUS_INSET_PX = 4
+
 function chamferUtilities({ chamfer }) {
   return Object.keys(chamfer)
     .map((name) => {
@@ -140,6 +143,7 @@ function chamferUtilities({ chamfer }) {
         `@utility chamfer-${name} {`,
         `  clip-path: polygon(${size} 0, 100% 0, 100% 100%, 0 100%, 0 ${size});`,
         "  border-radius: 0;",
+        `  outline-offset: -${CHAMFER_FOCUS_INSET_PX}px;`,
         "}",
       ].join("\n")
     })

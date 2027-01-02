@@ -15,7 +15,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
     `shadow-hard` y `shadow-hard-sm`. Sobre el plano se les cambia el color con `shadow-hard-plane`.
   - La esquina de inglete: variables `--brand-chamfer-{sm,md,lg}` (8, 12 y 18 px) y las clases
     `chamfer-sm`, `chamfer-md` y `chamfer-lg`, que cortan la esquina superior izquierda y anulan el
-    radio. El recorte también corta sombras y contornos exteriores: el foco va por dentro.
+    radio. El recorte también corta sombras y contornos exteriores, así que la clase mete el
+    contorno de foco 4 px hacia dentro (`outline-offset`); otra distancia, con `-outline-offset-*`.
+    Un `border` CSS no sigue el corte: la diagonal de una pieza con chaflán queda sin trazo.
+  - `ELEVATION` (la geometría de la sombra dura) y `CHAMFER` (los tres tamaños del chaflán) se
+    exportan desde `@chacajs/brand`, para quien no usa Tailwind (correos, vídeos).
   - Radio `--radius-xl` (16 px, el de las tarjetas): clase `rounded-xl`. **Ojo:** pisa el
     `rounded-xl` por defecto de Tailwind (12 px) en las apps que importan `css/theme.css`.
 

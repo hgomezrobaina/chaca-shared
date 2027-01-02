@@ -7,9 +7,11 @@ describe("public API", () => {
     expect(Object.keys(brand).sort()).toEqual(
       [
         "BRAND",
+        "CHAMFER",
         "CODE_THEME",
         "COLOR_MODE",
         "CONTRAST_PAIRS",
+        "ELEVATION",
         "EMAIL_THEME",
         "LOGO_PATHS",
         "MOTION",
