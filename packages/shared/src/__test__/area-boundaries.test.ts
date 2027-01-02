@@ -3,7 +3,7 @@ import { resolve } from "path"
 import { ESLint } from "eslint"
 
 /**
- * Las seis áreas de `packages/shared/src` y la dirección de sus dependencias. Antes la garantizaban los
+ * Las siete áreas de `packages/shared/src` y la dirección de sus dependencias. Antes la garantizaban los
  * `package.json` de cinco paquetes; ahora la garantiza `import/no-restricted-paths` en
  * `eslint.config.mjs`. Este test le pasa a ESLint, con la config real del repo, un import de cada
  * tipo y comprueba que lo rechace o lo acepte: así la regla no puede apagarse en silencio.
@@ -19,6 +19,7 @@ enum Area {
   DocsContent = "docs-content",
   BlogContent = "blog-content",
   InformationContent = "information-content",
+  Community = "community",
 }
 
 interface Direction {
@@ -34,6 +35,7 @@ const INNER_FILE: Record<Area, string> = {
   [Area.DocsContent]: "constants/http-method",
   [Area.BlogContent]: "core/blog-post",
   [Area.InformationContent]: "core/information-page",
+  [Area.Community]: "reserved-handles",
 }
 
 const FORBIDDEN: Direction[] = [
@@ -58,6 +60,18 @@ const FORBIDDEN: Direction[] = [
   { from: Area.InformationContent, to: Area.ModulesCatalog },
   { from: Area.InformationContent, to: Area.DocsContent },
   { from: Area.InformationContent, to: Area.BlogContent },
+  { from: Area.ContentModel, to: Area.Community },
+  { from: Area.ParamDefinitions, to: Area.Community },
+  { from: Area.ModulesCatalog, to: Area.Community },
+  { from: Area.DocsContent, to: Area.Community },
+  { from: Area.BlogContent, to: Area.Community },
+  { from: Area.InformationContent, to: Area.Community },
+  { from: Area.Community, to: Area.ContentModel },
+  { from: Area.Community, to: Area.ParamDefinitions },
+  { from: Area.Community, to: Area.ModulesCatalog },
+  { from: Area.Community, to: Area.DocsContent },
+  { from: Area.Community, to: Area.BlogContent },
+  { from: Area.Community, to: Area.InformationContent },
 ]
 
 const ALLOWED: Direction[] = [

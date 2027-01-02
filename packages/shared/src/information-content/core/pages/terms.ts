@@ -25,6 +25,10 @@ export const TERMS_ACCEPTABLE_USE = section("acceptable-use", {
   en: "Acceptable use",
   es: "Uso aceptable",
 })
+export const TERMS_COMMUNITY = section("community", {
+  en: "Public content and the community",
+  es: "Contenido público y comunidad",
+})
 export const TERMS_LIABILITY = section("liability", {
   en: "Warranties and liability",
   es: "Garantías y responsabilidad",
@@ -142,6 +146,33 @@ class TermsDocument extends LegalDocument {
           en: ". Breaking them can lead to limits, suspension or termination.",
           es: ". Incumplirlas puede llevar a límites, suspensión o terminación.",
         }),
+      ]),
+      TERMS_COMMUNITY,
+      text({
+        en: "Chaca has a public community where anyone, with or without an account, can see the datasets that have been made public: their schemas, a sample of generated data and the handle, display name and profile image of their author.",
+        es: "Chaca tiene una comunidad pública donde cualquiera, con o sin cuenta, puede ver los datasets que se han hecho públicos: sus esquemas, una muestra de datos generados y el handle, el nombre visible y la imagen de perfil de su autor.",
+      }),
+      bullets([
+        {
+          en: "Whether a dataset can be private depends on your plan. If your plan does not include private datasets, such as the Free plan, every dataset you create is public, including the ones you create with AI or by cloning. If your plan includes them, new datasets are private and you decide when to publish each one.",
+          es: "Que un dataset pueda ser privado depende de tu plan. Si tu plan no incluye datasets privados, como el plan Free, todo dataset que crees es público, también los que crees con IA o clonando. Si tu plan los incluye, los datasets nuevos son privados y tú decides cuándo publicar cada uno.",
+        },
+        {
+          en: "When a dataset is public, you allow Chaca to show it to anyone, in the community and at its own address, and you allow any account to clone it and use the copy. You keep ownership of what you publish.",
+          es: "Cuando un dataset es público, permites que Chaca lo muestre a cualquiera, en la comunidad y en su propia dirección, y que cualquier cuenta lo clone y use la copia. Conservas la titularidad de lo que publicas.",
+        },
+        {
+          en: "Any account can report a public dataset from its page, choosing a reason (spam, offensive content, personal data, copyright, malicious code or another reason) and explaining it. Without an account, you can report it through the Contact page.",
+          es: "Cualquier cuenta puede reportar un dataset público desde su página, eligiendo un motivo (spam, contenido ofensivo, datos personales, derechos de autor, código malicioso u otro motivo) y explicándolo. Sin cuenta, puedes reportarlo desde la página de Contacto.",
+        },
+        {
+          en: "We may withdraw a public dataset from the community if it breaks these terms or the Acceptable Use Policy. We tell its author by email, with the reason. A withdrawn dataset stays in its author's account and can still be edited, but it cannot be made public again until we lift the withdrawal.",
+          es: "Podemos retirar un dataset público de la comunidad si incumple estos términos o la Política de uso aceptable. Se lo comunicamos a su autor por correo, con el motivo. Un dataset retirado sigue en la cuenta de su autor y se puede seguir editando, pero no puede volver a ser público hasta que levantemos la retirada.",
+        },
+        {
+          en: "If you delete a public dataset, make it private or delete your account, the original stops being public. Copies that other accounts have already cloned are not removed.",
+          es: "Si borras un dataset público, lo pasas a privado o eliminas tu cuenta, el original deja de ser público. Las copias que otras cuentas ya hayan clonado no se eliminan.",
+        },
       ]),
       TERMS_LIABILITY,
       text({

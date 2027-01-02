@@ -141,6 +141,44 @@ describe("the bot verification notice", () => {
   )
 })
 
+describe("the community notice", () => {
+  function headingIdsOf(page: InformationPage): string[] {
+    return page
+      .content(FAKE_LEGAL_CONTEXT)
+      .headings()
+      .map((heading) => {
+        return heading.id
+      })
+  }
+
+  it("adds the public content section to the terms", () => {
+    expect(headingIdsOf(TERMS_DOCUMENT)).toContain("community")
+  })
+
+  it("adds what anyone can see to the privacy policy", () => {
+    expect(headingIdsOf(PRIVACY_DOCUMENT)).toContain("public-profile")
+  })
+
+  it("links the acceptable use policy to the public content section of the terms", () => {
+    const walker = new ContentWalker()
+
+    walker.walkBlocks(ACCEPTABLE_USE_DOCUMENT.content().blocks)
+
+    const redirects = walker.links.map((link) => {
+      return link.redirect
+    })
+
+    expect(redirects).toContain("/terms#community")
+  })
+
+  it.each([LegalDocumentId.Terms, LegalDocumentId.Privacy, LegalDocumentId.AcceptableUse])(
+    "bumps the version of %s past the bot verification release",
+    (id) => {
+      expect(LEGAL_DOCUMENT_VERSIONS[id] > "2026-12-29").toBe(true)
+    },
+  )
+})
+
 describe("the holder", () => {
   it("is read from the context, not written in the legal notice", () => {
     const content = LEGAL_NOTICE_DOCUMENT.content(FAKE_LEGAL_CONTEXT)

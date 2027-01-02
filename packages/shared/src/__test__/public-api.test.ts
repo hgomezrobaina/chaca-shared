@@ -30,6 +30,7 @@ const FROZEN_VALUES = [
   "REFUNDS_DOCUMENT",
   "SUBPROCESSORS_DOCUMENT",
   "TERMS_DOCUMENT",
+  "RESERVED_HANDLES",
   "ApiPlayground",
   "ApiUrlBuilder",
   "ArgumentType",
@@ -254,7 +255,7 @@ describe("the public API of @chacajs/shared", () => {
     expect(values).toEqual([...FROZEN_VALUES].sort())
   })
 
-  it("exports 173 names in total", () => {
-    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(173)
+  it("exports 174 names in total", () => {
+    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(174)
   })
 })

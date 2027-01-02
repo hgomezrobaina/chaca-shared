@@ -2,6 +2,26 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.4.0] - 2027-01-02
+
+Acompaña al plan `community-datasets`: la web publica una comunidad con los datasets públicos, y cada cuenta tiene un
+handle que forma su dirección (`/<handle>`).
+
+### Added
+
+- Área `community` con `RESERVED_HANDLES`: los handles que ninguna cuenta puede tomar (el primer segmento de cada
+  ruta y carpeta pública de la web, y nombres reservados para rutas futuras). La leen el servidor y la web.
+
+### Changed
+
+- Términos: nueva sección «Contenido público y comunidad» (`#community`): en un plan sin datasets privados lo que se
+  crea es público, el permiso que concede quien publica (mostrarlo y que cualquier cuenta lo clone y use la copia),
+  cómo se reporta, la retirada con aviso motivado y que borrar, despublicar o darse de baja no elimina los clones.
+- Privacidad: nueva sección «Qué puede ver cualquiera» (`#public-profile`): el handle, el nombre visible, la imagen de
+  perfil, la fecha de alta y los datasets públicos son visibles para cualquiera y pueden aparecer en buscadores.
+- Uso aceptable: sus reglas valen también para los datasets públicos, con enlace a la sección nueva de los Términos.
+- Las versiones de los Términos, la Privacidad y el Uso aceptable pasan a `2027-01-02`.
+
 ## [2.3.0] - 2026-12-30
 
 Acompaña al plan `turnstile-anti-abuse`: la web y el backoffice verifican con Cloudflare Turnstile que quien envía un formulario no es un bot.

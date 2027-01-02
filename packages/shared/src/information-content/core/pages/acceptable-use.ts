@@ -1,7 +1,8 @@
-import { DocContent } from "../../../content-model"
+import { DocContent, PageLink, Text } from "../../../content-model"
 import { LegalDocumentId } from "../../constants/legal-document-id"
-import { bullets, section, text } from "../../helpers/blocks"
+import { bullets, mixed, section, text } from "../../helpers/blocks"
 import { LegalDocument } from "../legal-document"
+import { TERMS_COMMUNITY, TERMS_DOCUMENT } from "./terms"
 
 export const ACCEPTABLE_USE_OVERVIEW = section("overview", { en: "Overview", es: "Generalidades" })
 export const ACCEPTABLE_USE_PROHIBITED = section("prohibited-uses", {
@@ -72,6 +73,26 @@ class AcceptableUseDocument extends LegalDocument {
         en: "Chaca is meant to generate mock and test data. Do not use it to generate, store or distribute real personal data or sensitive data, or to impersonate real people.",
         es: "Chaca está pensado para generar datos de prueba y simulados. No lo uses para generar, almacenar o distribuir datos personales reales o datos sensibles, ni para suplantar a personas reales.",
       }),
+      mixed([
+        new Text({
+          en: "These rules also apply to the datasets you make public. What publishing means, and how public content is reported and withdrawn, is explained in ",
+          es: "Estas reglas también se aplican a los datasets que haces públicos. Qué significa publicar, y cómo se reporta y se retira el contenido público, se explica en ",
+        }),
+        new PageLink({
+          target: () => TERMS_DOCUMENT,
+          anchor: () => TERMS_COMMUNITY,
+          text: [
+            new Text({
+              en: "Public content and the community",
+              es: "Contenido público y comunidad",
+            }),
+          ],
+        }),
+        new Text({
+          en: ", in the Terms of Service.",
+          es: ", en los Términos de Servicio.",
+        }),
+      ]),
       ACCEPTABLE_USE_SECURITY,
       text({
         en: "Do not disrupt or overload the Service, try to gain unauthorised access to it or its infrastructure, probe or scan for vulnerabilities without authorisation, or interfere with other users.",

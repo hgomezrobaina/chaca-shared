@@ -22,6 +22,10 @@ export const PRIVACY_PURPOSES = section("purposes", {
   en: "What we use your data for",
   es: "Para qué usamos tus datos",
 })
+export const PRIVACY_PUBLIC_PROFILE = section("public-profile", {
+  en: "What anyone can see",
+  es: "Qué puede ver cualquiera",
+})
 export const PRIVACY_RECIPIENTS = section("recipients", {
   en: "Who receives your data",
   es: "Quién recibe tus datos",
@@ -174,6 +178,11 @@ class PrivacyDocument extends LegalDocument {
             ),
           ],
         ],
+      }),
+      PRIVACY_PUBLIC_PROFILE,
+      text({
+        en: "Your handle (the @name shown on your profile, which is also part of its address), your display name, your profile image and the date you joined are public: anyone, with or without an account, can see them on your profile page and next to your public datasets, and they can appear in search engines. Your public datasets, with their schemas and a sample of generated data, are visible to anyone as well. We never show your email address.",
+        es: "Tu handle (el @nombre que se ve en tu perfil y que forma parte de su dirección), tu nombre visible, tu imagen de perfil y la fecha en que te registraste son públicos: cualquiera, con o sin cuenta, puede verlos en tu página de perfil y junto a tus datasets públicos, y pueden aparecer en buscadores. Tus datasets públicos, con sus esquemas y una muestra de datos generados, también son visibles para cualquiera. Nunca mostramos tu correo.",
       }),
       PRIVACY_RECIPIENTS,
       mixed([
