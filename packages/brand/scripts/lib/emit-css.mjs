@@ -34,6 +34,11 @@ const INTERFACE_ROLE_IDS = new Set([
 
 const FONT_VARIABLES = { display: "--font-display", body: "--font-body", mono: "--font-mono" }
 
+/** Una longitud en píxeles; el cero va sin unidad. */
+function px(value) {
+  return value === 0 ? "0" : `${value}px`
+}
+
 function declarations({ values, prefix }) {
   return Object.entries(values)
     .map(([name, value]) => `  --${prefix}${name}: ${value};`)
@@ -125,6 +130,13 @@ function themeCss({ data }) {
     .filter(([name]) => name !== "none")
     .map(([name, px]) => `  --radius-${name}: ${px}px;`)
     .join("\n")
+  // El color sale del rol `hard`; `shadow-hard-plane` lo cambia sobre el plano.
+  const shadows = Object.entries(data.elevation)
+    .map(
+      ([name, { x, y, blur, spread }]) =>
+        `  --shadow-${name}: ${px(x)} ${px(y)} ${px(blur)} ${px(spread)} var(--brand-hard);`,
+    )
+    .join("\n")
   const { durations, easing } = data.motion
   const motion = [
     ...Object.entries(durations).map(([name, ms]) => `  --duration-${name}: ${ms}ms;`),
@@ -148,6 +160,8 @@ function themeCss({ data }) {
     scale,
     "",
     radii,
+    "",
+    shadows,
     "",
     motion,
     "}",

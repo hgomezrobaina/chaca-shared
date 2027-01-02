@@ -18,6 +18,7 @@ const EXPORTS = [
   ["LOGO_PATHS", "logoPaths"],
   ["TYPOGRAPHY", "typography"],
   ["RADII", "radii"],
+  ["ELEVATION", "elevation"],
   ["MOTION", "motion"],
   ["CONTRAST_PAIRS", "contrastPairs"],
 ]

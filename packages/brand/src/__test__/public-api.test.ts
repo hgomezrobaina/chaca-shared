@@ -28,7 +28,7 @@ describe("public API", () => {
 
   it("keeps the brand name and version", () => {
     expect(brand.BRAND.name).toBe("Chaca")
-    expect(brand.BRAND.version).toBe("1.1.0")
+    expect(brand.BRAND.version).toBe("1.2.0")
   })
 
   it("keeps the three pieces of the symbol", () => {

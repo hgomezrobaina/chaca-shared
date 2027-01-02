@@ -1,5 +1,37 @@
 import { mix } from "./color.mjs"
 
+/** La única capa de una sombra de `brand.json → elevation`; falla si el nivel no existe. */
+function shadowLayer({ brand, level }) {
+  const layer = brand.elevation?.[level]?.[0]
+
+  if (!layer) {
+    throw new Error(`brand.json no tiene la sombra '${level}' en elevation`)
+  }
+
+  return layer
+}
+
+/**
+ * La sombra dura del registro de marketing (marca v1.2.0): una sola geometría, sin desenfoque, y
+ * su versión de móvil con la mitad de desplazamiento. El color no va aquí: es el rol `hard`.
+ */
+export function buildElevation({ brand }) {
+  const { x, y, blur, spread } = shadowLayer({ brand, level: "hard" })
+
+  for (const level of ["hard-dark", "hard-dark-plane"]) {
+    const other = shadowLayer({ brand, level })
+
+    if (other.x !== x || other.y !== y || other.blur !== blur || other.spread !== spread) {
+      throw new Error(`La sombra '${level}' de brand.json no tiene la geometría de 'hard'`)
+    }
+  }
+
+  return {
+    hard: { x, y, blur, spread },
+    "hard-sm": { x: x / 2, y: y / 2, blur, spread },
+  }
+}
+
 /**
  * Los roles de interfaz en claro y en oscuro, la tabla de `design.md § Tokens que ve Tailwind`.
  * Todo sale de `brand.json`: lo que no está en la paleta se deriva con las fórmulas del diseño.
@@ -61,6 +93,17 @@ export function buildRoles({ brand }) {
     accent: { light: pick("amber"), dark: pick("amber") },
     "on-accent": { light: light["on-accent"], dark: dark["on-accent"] },
     focus: { light: pick("orchid"), dark: pick("orchid-400") },
+    // Registro de marketing: el plano de color y la sombra dura con su borde. Sobre el plano, en
+    // oscuro, la sombra cambia de color (`hard-plane`) para no fundirse con él.
+    plane: { light: pick("orchid"), dark: pick("orchid-700") },
+    hard: {
+      light: shadowLayer({ brand, level: "hard" }).color,
+      dark: shadowLayer({ brand, level: "hard-dark" }).color,
+    },
+    "hard-plane": {
+      light: shadowLayer({ brand, level: "hard" }).color,
+      dark: shadowLayer({ brand, level: "hard-dark-plane" }).color,
+    },
     success: { light: light.success, dark: dark.success },
     danger: { light: light.danger, dark: dark.danger },
     info: { light: light.info, dark: dark.info },

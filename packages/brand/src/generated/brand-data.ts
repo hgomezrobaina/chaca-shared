@@ -5,7 +5,7 @@ export const BRAND_DATA = {
   name: "Chaca",
   shortName: "Chaca",
   slug: "chaca",
-  version: "1.1.0",
+  version: "1.2.0",
   tagline: "Fake data. Real relationships.",
 } as const
 
@@ -55,6 +55,9 @@ export const ROLES = {
   accent: { light: "#ffb000", dark: "#ffb000" },
   "on-accent": { light: "#1d1424", dark: "#1d1424" },
   focus: { light: "#a13fc4", dark: "#d176f4" },
+  plane: { light: "#a13fc4", dark: "#7f1ba0" },
+  hard: { light: "#1d1424", dark: "#7f1ba0" },
+  "hard-plane": { light: "#1d1424", dark: "#221b27" },
   success: { light: "#2a7d57", dark: "#75bfab" },
   danger: { light: "#ba0d01", dark: "#ec5a63" },
   info: { light: "#00476c", dark: "#8ae3ff" },
@@ -201,7 +204,12 @@ export const TYPOGRAPHY = {
   },
 } as const
 
-export const RADII = { none: 0, sm: 4, md: 6, lg: 10, full: 9999 } as const
+export const RADII = { none: 0, sm: 4, md: 6, lg: 10, xl: 16, full: 9999 } as const
+
+export const ELEVATION = {
+  hard: { x: 16, y: 16, blur: 0, spread: 0 },
+  "hard-sm": { x: 8, y: 8, blur: 0, spread: 0 },
+} as const
 
 export const MOTION = {
   durations: { fast: 120, base: 200, slow: 320 },

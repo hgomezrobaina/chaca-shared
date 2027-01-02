@@ -38,6 +38,9 @@
   --brand-accent: #ffb000;
   --brand-on-accent: #1d1424;
   --brand-focus: #a13fc4;
+  --brand-plane: #a13fc4;
+  --brand-hard: #1d1424;
+  --brand-hard-plane: #1d1424;
   --brand-success: #2a7d57;
   --brand-danger: #ba0d01;
   --brand-info: #00476c;
@@ -66,6 +69,9 @@
   --brand-accent: #ffb000;
   --brand-on-accent: #1d1424;
   --brand-focus: #d176f4;
+  --brand-plane: #7f1ba0;
+  --brand-hard: #7f1ba0;
+  --brand-hard-plane: #221b27;
   --brand-success: #75bfab;
   --brand-danger: #ec5a63;
   --brand-info: #8ae3ff;

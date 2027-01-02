@@ -36,6 +36,7 @@ describe("interface roles", () => {
     { fg: "link", bg: "surface", min: TEXT },
     { fg: "on-primary", bg: "primary", min: TEXT },
     { fg: "on-primary", bg: "primary-hover", min: TEXT },
+    { fg: "on-primary", bg: "plane", min: TEXT },
     { fg: "on-accent", bg: "accent", min: TEXT },
     { fg: "focus", bg: "bg", min: UI },
     { fg: "border-strong", bg: "bg", min: UI },

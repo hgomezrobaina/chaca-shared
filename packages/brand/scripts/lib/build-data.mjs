@@ -1,5 +1,11 @@
 import { buildLogoPaths } from "./logo-paths.mjs"
-import { buildCodeTheme, buildEmailTheme, buildRoles, buildSeriesColors } from "./build-roles.mjs"
+import {
+  buildCodeTheme,
+  buildElevation,
+  buildEmailTheme,
+  buildRoles,
+  buildSeriesColors,
+} from "./build-roles.mjs"
 
 function resolveContrastPairs({ brand, palette }) {
   return brand.colors.pairs.map((pair) => {
@@ -55,6 +61,7 @@ export function buildData({ source }) {
     logoPaths: buildLogoPaths({ source }),
     typography: buildTypography({ brand }),
     radii: brand.radii,
+    elevation: buildElevation({ brand }),
     motion: { durations: brand.motion.durations, easing: brand.motion.easing },
     contrastPairs: resolveContrastPairs({ brand, palette }),
   }

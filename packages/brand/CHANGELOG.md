@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.2.0] - 2027-01-02
+
+### Added
+
+- Los tokens del **registro de marketing** de la marca v1.2.0 de `chaca-brand` («Bloques que
+  encajan»). Solo añaden: ningún rol existente cambia de valor.
+  - Roles `plane` (el plano de color: orquídea en claro, orquídea 700 en oscuro), `hard` (la sombra
+    dura y su borde: tinta en claro, orquídea 700 en oscuro) y `hard-plane` (la misma sombra cuando
+    la pieza va sobre el plano). En Tailwind: `bg-plane`, `border-hard`, `border-hard-plane`.
+  - Sombras `--shadow-hard` (16 px, sin desenfoque) y `--shadow-hard-sm` (8 px, para móvil): clases
+    `shadow-hard` y `shadow-hard-sm`. Sobre el plano se les cambia el color con `shadow-hard-plane`.
+  - Radio `--radius-xl` (16 px, el de las tarjetas): clase `rounded-xl`. **Ojo:** pisa el
+    `rounded-xl` por defecto de Tailwind (12 px) en las apps que importan `css/theme.css`.
+
 ## [1.1.0] - 2026-12-30
 
 ### Changed

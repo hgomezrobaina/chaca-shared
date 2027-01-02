@@ -22,6 +22,9 @@
   --color-accent: var(--brand-accent);
   --color-on-accent: var(--brand-on-accent);
   --color-focus: var(--brand-focus);
+  --color-plane: var(--brand-plane);
+  --color-hard: var(--brand-hard);
+  --color-hard-plane: var(--brand-hard-plane);
   --color-success: var(--brand-success);
   --color-danger: var(--brand-danger);
   --color-info: var(--brand-info);
@@ -49,7 +52,11 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
+
+  --shadow-hard: 16px 16px 0 0 var(--brand-hard);
+  --shadow-hard-sm: 8px 8px 0 0 var(--brand-hard);
 
   --duration-fast: 120ms;
   --duration-base: 200ms;
