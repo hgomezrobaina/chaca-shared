@@ -23,6 +23,17 @@ function resolveContrastPairs({ brand, palette }) {
   })
 }
 
+/** Los tamaños del chaflán de `brand.json → graphics.chaflan`; falla si la marca no los trae. */
+function buildChamfer({ brand }) {
+  const size = brand.graphics?.chaflan?.size
+
+  if (!size) {
+    throw new Error("brand.json no tiene graphics.chaflan.size")
+  }
+
+  return size
+}
+
 function buildTypography({ brand }) {
   const { families, scale, ratio, hierarchy } = brand.typography
 
@@ -62,7 +73,7 @@ export function buildData({ source }) {
     typography: buildTypography({ brand }),
     radii: brand.radii,
     elevation: buildElevation({ brand }),
-    chamfer: brand.graphics.chaflan.size,
+    chamfer: buildChamfer({ brand }),
     motion: { durations: brand.motion.durations, easing: brand.motion.easing },
     contrastPairs: resolveContrastPairs({ brand, palette }),
   }

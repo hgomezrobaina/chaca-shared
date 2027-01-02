@@ -48,16 +48,17 @@ describe("marketing register tokens", () => {
   })
 
   it("ships one chamfer utility per size, cutting the top left corner without a radius", () => {
-    // Prettier parte el polígono en varias líneas: se compara sin saltos.
-    const flatTheme = THEME_CSS.replace(/\s+/g, " ")
+    // Prettier decide cómo parte el polígono: se compara sin saltos ni espacios junto al paréntesis.
+    const flatTheme = THEME_CSS.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")")
 
     for (const size of Object.keys(CHAMFER)) {
       const token = `var(--brand-chamfer-${size})`
+      const start = flatTheme.indexOf(`@utility chamfer-${size} {`)
+      const utility = flatTheme.slice(start, flatTheme.indexOf("}", start))
 
-      expect(THEME_CSS).toContain(`@utility chamfer-${size} {`)
-      expect(flatTheme).toContain(`polygon( ${token} 0, 100% 0, 100% 100%, 0 100%, 0 ${token} )`)
+      expect(start).toBeGreaterThan(-1)
+      expect(utility).toContain(`polygon(${token} 0, 100% 0, 100% 100%, 0 100%, 0 ${token})`)
+      expect(utility).toContain("border-radius: 0;")
     }
-
-    expect(THEME_CSS.match(/border-radius: 0;/g)).toHaveLength(Object.keys(CHAMFER).length)
   })
 })

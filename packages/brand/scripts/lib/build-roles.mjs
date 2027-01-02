@@ -8,6 +8,13 @@ function shadowLayer({ brand, level }) {
     throw new Error(`brand.json no tiene la sombra '${level}' en elevation`)
   }
 
+  // El color de la sombra sale tal cual como rol: una transparencia se perdería sin avisar.
+  if ((layer.alpha ?? 1) !== 1) {
+    throw new Error(
+      `La sombra '${level}' de brand.json tiene alpha ${layer.alpha}: solo se admite 1`,
+    )
+  }
+
   return layer
 }
 
