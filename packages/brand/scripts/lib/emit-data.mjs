@@ -19,6 +19,7 @@ const EXPORTS = [
   ["TYPOGRAPHY", "typography"],
   ["RADII", "radii"],
   ["ELEVATION", "elevation"],
+  ["CHAMFER", "chamfer"],
   ["MOTION", "motion"],
   ["CONTRAST_PAIRS", "contrastPairs"],
 ]

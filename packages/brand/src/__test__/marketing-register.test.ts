@@ -2,12 +2,11 @@ import { readFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { ELEVATION, RADII, ROLES } from "../generated/brand-data"
+import { CHAMFER, ELEVATION, RADII, ROLES } from "../generated/brand-data"
 
-const THEME_CSS = readFileSync(
-  resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "css", "theme.css"),
-  "utf8",
-)
+const CSS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "css")
+const THEME_CSS = readFileSync(resolve(CSS_DIR, "theme.css"), "utf8")
+const TOKENS_CSS = readFileSync(resolve(CSS_DIR, "tokens.css"), "utf8")
 
 describe("marketing register tokens", () => {
   it("paints the plane with orchid in light mode and orchid 700 in dark mode", () => {
@@ -41,5 +40,24 @@ describe("marketing register tokens", () => {
 
     expect(RADII.xl).toBe(16)
     expect(THEME_CSS).toContain("--radius-xl: 16px;")
+  })
+
+  it("keeps the three chamfer sizes of the brand", () => {
+    expect(CHAMFER).toEqual({ sm: 8, md: 12, lg: 18 })
+    expect(TOKENS_CSS).toContain("--brand-chamfer-md: 12px;")
+  })
+
+  it("ships one chamfer utility per size, cutting the top left corner without a radius", () => {
+    // Prettier parte el polígono en varias líneas: se compara sin saltos.
+    const flatTheme = THEME_CSS.replace(/\s+/g, " ")
+
+    for (const size of Object.keys(CHAMFER)) {
+      const token = `var(--brand-chamfer-${size})`
+
+      expect(THEME_CSS).toContain(`@utility chamfer-${size} {`)
+      expect(flatTheme).toContain(`polygon( ${token} 0, 100% 0, 100% 100%, 0 100%, 0 ${token} )`)
+    }
+
+    expect(THEME_CSS.match(/border-radius: 0;/g)).toHaveLength(Object.keys(CHAMFER).length)
   })
 })

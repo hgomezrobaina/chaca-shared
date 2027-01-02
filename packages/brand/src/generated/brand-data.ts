@@ -211,6 +211,8 @@ export const ELEVATION = {
   "hard-sm": { x: 8, y: 8, blur: 0, spread: 0 },
 } as const
 
+export const CHAMFER = { sm: 8, md: 12, lg: 18 } as const
+
 export const MOTION = {
   durations: { fast: 120, base: 200, slow: 320 },
   easing: { standard: [0.2, 0, 0, 1], exit: [0.4, 0, 1, 1] },

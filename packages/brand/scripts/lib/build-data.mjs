@@ -62,6 +62,7 @@ export function buildData({ source }) {
     typography: buildTypography({ brand }),
     radii: brand.radii,
     elevation: buildElevation({ brand }),
+    chamfer: brand.graphics.chaflan.size,
     motion: { durations: brand.motion.durations, easing: brand.motion.easing },
     contrastPairs: resolveContrastPairs({ brand, palette }),
   }

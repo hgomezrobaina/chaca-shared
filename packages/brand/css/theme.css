@@ -78,3 +78,36 @@
     font-variant-ligatures: none;
   }
 }
+
+@utility chamfer-sm {
+  clip-path: polygon(
+    var(--brand-chamfer-sm) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--brand-chamfer-sm)
+  );
+  border-radius: 0;
+}
+
+@utility chamfer-md {
+  clip-path: polygon(
+    var(--brand-chamfer-md) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--brand-chamfer-md)
+  );
+  border-radius: 0;
+}
+
+@utility chamfer-lg {
+  clip-path: polygon(
+    var(--brand-chamfer-lg) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--brand-chamfer-lg)
+  );
+  border-radius: 0;
+}

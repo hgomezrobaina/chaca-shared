@@ -50,6 +50,9 @@
   --brand-series-faker: #976000;
   --brand-series-chance: #00476c;
   --brand-series-falso: #2a7d57;
+  --brand-chamfer-sm: 8px;
+  --brand-chamfer-md: 12px;
+  --brand-chamfer-lg: 18px;
 }
 
 :root.dark {

@@ -65,6 +65,12 @@ function tokensCss({ data }) {
       prefix: "brand-palette-",
     }),
     modeRoles("light"),
+    declarations({
+      values: Object.fromEntries(
+        Object.entries(data.chamfer).map(([name, size]) => [name, px(size)]),
+      ),
+      prefix: "brand-chamfer-",
+    }),
     "}",
     "",
     ":root.dark {",
@@ -118,6 +124,26 @@ function fontStacks({ typography }) {
       return `  ${FONT_VARIABLES[family.id]}: ${stack.join(", ")};`
     })
     .join("\n")
+}
+
+/**
+ * La esquina de inglete: el chaflán a 45° de la esquina superior izquierda, la del símbolo. Anula
+ * el radio porque la marca no los mezcla en un mismo elemento. El recorte también corta las
+ * sombras y los contornos exteriores: el foco de una pieza con chaflán va por dentro.
+ */
+function chamferUtilities({ chamfer }) {
+  return Object.keys(chamfer)
+    .map((name) => {
+      const size = `var(--brand-chamfer-${name})`
+
+      return [
+        `@utility chamfer-${name} {`,
+        `  clip-path: polygon(${size} 0, 100% 0, 100% 100%, 0 100%, 0 ${size});`,
+        "  border-radius: 0;",
+        "}",
+      ].join("\n")
+    })
+    .join("\n\n")
 }
 
 function themeCss({ data }) {
@@ -179,6 +205,8 @@ function themeCss({ data }) {
     "    font-variant-ligatures: none;",
     "  }",
     "}",
+    "",
+    chamferUtilities({ chamfer: data.chamfer }),
     "",
   ].join("\n")
 }

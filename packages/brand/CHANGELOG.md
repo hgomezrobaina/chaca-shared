@@ -13,6 +13,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
     la pieza va sobre el plano). En Tailwind: `bg-plane`, `border-hard`, `border-hard-plane`.
   - Sombras `--shadow-hard` (16 px, sin desenfoque) y `--shadow-hard-sm` (8 px, para móvil): clases
     `shadow-hard` y `shadow-hard-sm`. Sobre el plano se les cambia el color con `shadow-hard-plane`.
+  - La esquina de inglete: variables `--brand-chamfer-{sm,md,lg}` (8, 12 y 18 px) y las clases
+    `chamfer-sm`, `chamfer-md` y `chamfer-lg`, que cortan la esquina superior izquierda y anulan el
+    radio. El recorte también corta sombras y contornos exteriores: el foco va por dentro.
   - Radio `--radius-xl` (16 px, el de las tarjetas): clase `rounded-xl`. **Ojo:** pisa el
     `rounded-xl` por defecto de Tailwind (12 px) en las apps que importan `css/theme.css`.
 
