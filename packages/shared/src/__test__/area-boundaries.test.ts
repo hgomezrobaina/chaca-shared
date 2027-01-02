@@ -3,7 +3,7 @@ import { resolve } from "path"
 import { ESLint } from "eslint"
 
 /**
- * Las siete áreas de `packages/shared/src` y la dirección de sus dependencias. Antes la garantizaban los
+ * Las ocho áreas de `packages/shared/src` y la dirección de sus dependencias. Antes la garantizaban los
  * `package.json` de cinco paquetes; ahora la garantiza `import/no-restricted-paths` en
  * `eslint.config.mjs`. Este test le pasa a ESLint, con la config real del repo, un import de cada
  * tipo y comprueba que lo rechace o lo acepte: así la regla no puede apagarse en silencio.
@@ -20,6 +20,7 @@ enum Area {
   BlogContent = "blog-content",
   InformationContent = "information-content",
   Community = "community",
+  Notifications = "notifications",
 }
 
 interface Direction {
@@ -36,6 +37,7 @@ const INNER_FILE: Record<Area, string> = {
   [Area.BlogContent]: "core/blog-post",
   [Area.InformationContent]: "core/information-page",
   [Area.Community]: "reserved-handles",
+  [Area.Notifications]: "constants/notification-type",
 }
 
 const FORBIDDEN: Direction[] = [
@@ -72,6 +74,19 @@ const FORBIDDEN: Direction[] = [
   { from: Area.Community, to: Area.DocsContent },
   { from: Area.Community, to: Area.BlogContent },
   { from: Area.Community, to: Area.InformationContent },
+  { from: Area.ContentModel, to: Area.Notifications },
+  { from: Area.ParamDefinitions, to: Area.Notifications },
+  { from: Area.ModulesCatalog, to: Area.Notifications },
+  { from: Area.DocsContent, to: Area.Notifications },
+  { from: Area.BlogContent, to: Area.Notifications },
+  { from: Area.InformationContent, to: Area.Notifications },
+  { from: Area.Community, to: Area.Notifications },
+  { from: Area.Notifications, to: Area.ParamDefinitions },
+  { from: Area.Notifications, to: Area.ModulesCatalog },
+  { from: Area.Notifications, to: Area.DocsContent },
+  { from: Area.Notifications, to: Area.BlogContent },
+  { from: Area.Notifications, to: Area.InformationContent },
+  { from: Area.Notifications, to: Area.Community },
 ]
 
 const ALLOWED: Direction[] = [
@@ -84,6 +99,7 @@ const ALLOWED: Direction[] = [
   { from: Area.BlogContent, to: Area.DocsContent },
   { from: Area.BlogContent, to: Area.ParamDefinitions },
   { from: Area.InformationContent, to: Area.ContentModel },
+  { from: Area.Notifications, to: Area.ContentModel },
 ]
 
 const eslint = new ESLint({ cwd: REPO_ROOT })

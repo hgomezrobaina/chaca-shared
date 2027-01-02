@@ -31,6 +31,17 @@ const FROZEN_VALUES = [
   "SUBPROCESSORS_DOCUMENT",
   "TERMS_DOCUMENT",
   "RESERVED_HANDLES",
+  "NotificationCategory",
+  "NotificationCategoryResolver",
+  "NotificationChannel",
+  "NotificationChannelAvailability",
+  "NotificationChannelPolicy",
+  "NotificationContent",
+  "NotificationContentBuilder",
+  "NotificationDateText",
+  "NotificationMoneyText",
+  "NotificationType",
+  "NotificationTypeParser",
   "ApiPlayground",
   "ApiUrlBuilder",
   "ArgumentType",
@@ -169,6 +180,27 @@ const FROZEN_TYPES = [
   "ArgumentBooleanConfig",
   "InformationPageProps",
   "LegalHolder",
+  "ApiKeyExpiringData",
+  "ApiKeyExpiringPayload",
+  "DatasetActivity",
+  "DatasetActivityData",
+  "DatasetClonedPayload",
+  "DatasetLikedPayload",
+  "DatasetLink",
+  "NotificationPayload",
+  "PlanEndedData",
+  "PlanEndedPayload",
+  "PlanGrantedData",
+  "PlanGrantedPayload",
+  "PlanOfferedData",
+  "PlanOfferedPayload",
+  "PurchaseRefundedData",
+  "PurchaseRefundedPayload",
+  "PurchaseWithdrawnData",
+  "PurchaseWithdrawnPayload",
+  "QuotaData",
+  "QuotaReachedPayload",
+  "QuotaWarningPayload",
   "ArgumentConfig",
   "ArgumentDateConfig",
   "ArgumentNumberConfig",
@@ -255,7 +287,7 @@ describe("the public API of @chacajs/shared", () => {
     expect(values).toEqual([...FROZEN_VALUES].sort())
   })
 
-  it("exports 174 names in total", () => {
-    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(174)
+  it("exports 206 names in total", () => {
+    expect(FROZEN_VALUES.length + FROZEN_TYPES.length).toBe(206)
   })
 })

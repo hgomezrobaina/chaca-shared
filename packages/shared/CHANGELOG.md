@@ -2,6 +2,23 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.5.0] - 2027-01-02
+
+Acompaña al plan `notification-system`: el servidor manda cada aviso como un tipo y sus datos, y quien lo pinta (la
+web, su toast y el backoffice) sabe cómo se lee.
+
+### Added
+
+- Área `notifications` con el contrato de los avisos: `NotificationType` (diez tipos), `NotificationCategory`,
+  `NotificationChannel` y `NotificationChannelAvailability`; los datos de cada tipo y la unión `NotificationPayload`,
+  etiquetada por `type`.
+- `NotificationContentBuilder`: devuelve el título, la descripción y la categoría de cada aviso en los dos idiomas, y
+  `null` con un tipo que esta versión no conoce.
+- `NotificationTypeParser`, `NotificationCategoryResolver` y `NotificationChannelPolicy` (qué canal de qué categoría
+  puede apagar el usuario).
+- `NotificationMoneyText` y `NotificationDateText`: importes y fechas de los avisos con `Intl`, en los dos idiomas. Las
+  fechas se leen en UTC.
+
 ## [2.4.0] - 2027-01-02
 
 Acompaña al plan `community-datasets`: la web publica una comunidad con los datasets públicos, y cada cuenta tiene un

@@ -15,6 +15,7 @@ const AREAS = [
   "blog-content",
   "information-content",
   "community",
+  "notifications",
 ]
 const BARREL = ["./index.ts"]
 
@@ -28,6 +29,7 @@ const FORBIDDEN_DIRECTIONS = [
       "./blog-content",
       "./information-content",
       "./community",
+      "./notifications",
     ],
   },
   {
@@ -38,6 +40,7 @@ const FORBIDDEN_DIRECTIONS = [
       "./blog-content",
       "./information-content",
       "./community",
+      "./notifications",
     ],
   },
   {
@@ -48,10 +51,17 @@ const FORBIDDEN_DIRECTIONS = [
       "./blog-content",
       "./information-content",
       "./community",
+      "./notifications",
     ],
   },
-  { target: "./docs-content", from: ["./blog-content", "./information-content", "./community"] },
-  { target: "./blog-content", from: ["./modules-catalog", "./information-content", "./community"] },
+  {
+    target: "./docs-content",
+    from: ["./blog-content", "./information-content", "./community", "./notifications"],
+  },
+  {
+    target: "./blog-content",
+    from: ["./modules-catalog", "./information-content", "./community", "./notifications"],
+  },
   {
     target: "./information-content",
     from: [
@@ -60,6 +70,7 @@ const FORBIDDEN_DIRECTIONS = [
       "./docs-content",
       "./blog-content",
       "./community",
+      "./notifications",
     ],
   },
   // `community` solo guarda constantes para el servidor y la web: no depende de nadie ni al revés.
@@ -72,6 +83,19 @@ const FORBIDDEN_DIRECTIONS = [
       "./docs-content",
       "./blog-content",
       "./information-content",
+      "./notifications",
+    ],
+  },
+  // `notifications` es el contrato de los avisos: solo usa los textos en dos idiomas de `content-model`.
+  {
+    target: "./notifications",
+    from: [
+      "./param-definitions",
+      "./modules-catalog",
+      "./docs-content",
+      "./blog-content",
+      "./information-content",
+      "./community",
     ],
   },
 ]
@@ -88,6 +112,7 @@ const BARREL_ONLY_DIRECTIONS = [
   { target: "./blog-content", from: "./docs-content" },
   { target: "./blog-content", from: "./param-definitions" },
   { target: "./information-content", from: "./content-model" },
+  { target: "./notifications", from: "./content-model" },
 ]
 
 // Ningún área importa la entrada única (`src/index.ts`): por ahí se llega a cualquier otra área sin
